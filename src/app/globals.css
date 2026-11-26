@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN SYSTEM - PEKMA XII: FORTIS SPECTRA (MAGICAL ACADEMIA)
+   ========================================================================== */
+
+/* 1. Registrasi @font-face Lokal (dengan Fallback Serif Klasik) */
+@font-face {
+  font-family: 'Magic School One';
+  src: url('/fonts/MagicSchoolOne.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel Decorative';
+  src: url('/fonts/CinzelDecorative-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel Decorative';
+  src: url('/fonts/CinzelDecorative-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel Decorative';
+  src: url('/fonts/CinzelDecorative-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apple Garamond';
+  src: url('/fonts/AppleGaramond.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apple Garamond';
+  src: url('/fonts/AppleGaramond-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apple Garamond';
+  src: url('/fonts/AppleGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apple Garamond';
+  src: url('/fonts/AppleGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apple Garamond';
+  src: url('/fonts/AppleGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* 2. Token Desain (CSS Custom Properties) */
+:root {
+  /* Netral Utama */
+  --bg-main: #131B2E;
+  --surface-card: #1B243B;
+  --surface-card-alt: #242D32;
+  --gold-accent: #C3A372;
+  --gold-dark: #856429;
+  --border-subtle: #444D56;
+  --text-main: #E7ECF3;
+  --text-muted: #9AA7B7;
+
+  /* 4 Klan */
+  --solarix-pri: #750504;
+  --solarix-sec: #D5564C;
+  --patronix-pri: #0B375A;
+  --patronix-sec: #4C91BA;
+  --vyridian-pri: #364025;
+  --vyridian-sec: #83965B;
+  --levastra-pri: #522900;
+  --levastra-sec: #B5743C;
+}
+
+/* 3. Utility Kelas Tipografi Sesuai Pedoman */
+.font-magic {
+  font-family: 'Magic School One', 'Cinzel Decorative', Georgia, serif;
+  letter-spacing: 0.06em;
+}
+
+.font-display {
+  font-family: 'Cinzel Decorative', 'Times New Roman', serif;
+  letter-spacing: 0.03em;
+}
+
+.font-body {
+  font-family: 'Apple Garamond', 'EB Garamond', Garamond, 'Times New Roman', serif;
+}
+
+/* 4. Base HTML & Body */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Apple Garamond', 'EB Garamond', Garamond, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.65;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* 5. Tekstur Grain Halus Magical Academia */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 6. Komponen Bingkai Geometris Akademik */
+.academic-frame {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(27, 36, 59, 0.85) 0%, rgba(19, 27, 46, 0.95) 100%);
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.5);
+}
+
+.academic-frame::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(195, 163, 114, 0.15);
+  pointer-events: none;
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(195, 163, 114, 0.4), transparent);
+}
+
+/* 7. Scrollbar Halus & Text Selection */
+::selection {
+  background-color: rgba(195, 163, 114, 0.3);
+  color: #C3A372;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #131B2E;
+}
+::-webkit-scrollbar-thumb {
+  background: #242D32;
+  border: 1px solid #444D56;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C3A372;
+}
