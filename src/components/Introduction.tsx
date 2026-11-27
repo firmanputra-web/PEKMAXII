@@ -83,7 +83,7 @@ export default function Introduction() {
                 {val.trans}
               </p>
             </div>
-            <p className="text-xs sm:text-sm text-[#9AA7B7] font-body leading-relaxed">
+            <p className="text-base text-[#9AA7B7] font-body leading-relaxed">
               {val.description}
             </p>
           </article>

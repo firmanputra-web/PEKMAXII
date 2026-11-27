@@ -12,7 +12,7 @@ export default function HomePage() {
       {/* 2. Seksi Pengenalan PEKMA XII & 4 Kartu Nilai Utama */}
       <Introduction />
 
-      {/* 3. Profil 4 Klan (Solarix, Patronix, Vyridian, Levastra) Setara */}
+      {/* 3. Profil 4 Klan — pratinjau di beranda, link ke /klan */}
       <ClanSection />
 
       {/* 4. Seksi Pintasan 3 Pilar Cabang Lomba */}

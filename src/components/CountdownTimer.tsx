@@ -10,21 +10,14 @@ interface TimeLeft {
 }
 
 export default function CountdownTimer({ targetDate }: { targetDate?: string }) {
-  const [mounted, setMounted] = useState(false);
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
-    setMounted(true);
     // Tanggal default Hari-H PEKMA XII: Fortis Spectra
-    const eventTime = targetDate ? new Date(targetDate).getTime() : new Date('2026-10-24T08:00:00+07:00').getTime();
+    const eventTime = targetDate ? new Date(targetDate).getTime() : new Date('2026-12-12T08:00:00+07:00').getTime();
 
     const calculateTime = () => {
-      const now = new Date().getTime();
+      const now = Date.now();
       const difference = eventTime - now;
 
       if (difference > 0) {
@@ -39,12 +32,15 @@ export default function CountdownTimer({ targetDate }: { targetDate?: string }) 
       }
     };
 
-    calculateTime();
+    const initialTimer = setTimeout(calculateTime, 0);
     const interval = setInterval(calculateTime, 1000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
   }, [targetDate]);
 
-  if (!mounted) {
+  if (!timeLeft) {
     return (
       <div className="w-full max-w-xl mx-auto grid grid-cols-4 gap-2 sm:gap-4 my-6 opacity-60">
         {['Hari', 'Jam', 'Menit', 'Detik'].map((unit, idx) => (

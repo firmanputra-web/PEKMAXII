@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CLANS_DATA } from '@/data/clans';
 import ClanCard from './ClanCard';
 
@@ -22,7 +23,8 @@ export default function ClanSection() {
           <span className="w-1.5 h-1.5 rotate-45 bg-[#C3A372]" />
         </div>
         <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto">
-          Representasi setara dari empat program studi di PKN STAN yang siap berlaga dengan sportivitas dan kehormatan.
+          Representasi setara dari empat program studi di PKN STAN yang siap berlaga dengan
+          sportivitas dan kehormatan.
         </p>
       </div>
 
@@ -31,6 +33,17 @@ export default function ClanSection() {
         {CLANS_DATA.map((clan) => (
           <ClanCard key={clan.id} clan={clan} />
         ))}
+      </div>
+
+      {/* Tombol menuju halaman profil klan lengkap */}
+      <div className="text-center mt-10 sm:mt-12">
+        <Link
+          href="/klan"
+          className="inline-flex items-center gap-2 px-7 py-3 rounded-sm border border-[#C3A372]/70 bg-[#1B243B] text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-all font-display text-xs sm:text-sm tracking-widest uppercase font-semibold focus:outline-none focus:ring-1 focus:ring-[#C3A372]"
+        >
+          <span>Lihat Profil Klan Lengkap</span>
+          <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );

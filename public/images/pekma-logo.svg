@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Logo Sementara PEKMA XII: Fortis Spectra">
+  <rect x="6" y="6" width="108" height="108" rx="8" fill="#1B243B" stroke="#C3A372" stroke-width="2.5"/>
+  <rect x="14" y="14" width="92" height="92" rx="4" stroke="#856429" stroke-width="1" stroke-opacity="0.7"/>
+  <polygon points="60,20 100,60 60,100 20,60" stroke="#C3A372" stroke-width="1.5" stroke-opacity="0.5" fill="#131B2E" fill-opacity="0.75"/>
+  <text x="60" y="67" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" letter-spacing="2" fill="#C3A372">XII</text>
+  <text x="60" y="86" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="8" letter-spacing="3" fill="#E7ECF3">PEKMA</text>
+</svg>

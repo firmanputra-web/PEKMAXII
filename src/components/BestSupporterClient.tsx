@@ -1,0 +1,403 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { CLANS_DATA, Clan } from '@/data/clans';
+import {
+  CompetitionSupporterSummary,
+  GOOGLE_SHEETS_CSV_URL,
+  MOCK_SUPPORTER_CSV,
+  SupporterCategory,
+  parseSupporterCsv,
+} from '@/data/supporter';
+
+const CATEGORIES: ('Semua' | SupporterCategory)[] = [
+  'Semua',
+  'Opening',
+  'Akademik',
+  'Olahraga',
+  'Seni',
+  'Closing',
+];
+
+function formatNumber(val: number): string {
+  return Number.isInteger(val) ? String(val) : val.toFixed(1);
+}
+
+export default function BestSupporterClient() {
+  const [summaries, setSummaries] = useState<CompetitionSupporterSummary[]>(() =>
+    parseSupporterCsv(MOCK_SUPPORTER_CSV)
+  );
+  const [dataSource, setDataSource] = useState<'mock' | 'sheets'>('mock');
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const [selectedCategory, setSelectedCategory] = useState<'Semua' | SupporterCategory>('Semua');
+  const [selectedCompId, setSelectedCompId] = useState<string>('');
+
+  const fetchSheetsData = useCallback(async () => {
+    if (!GOOGLE_SHEETS_CSV_URL) {
+      setSummaries(parseSupporterCsv(MOCK_SUPPORTER_CSV));
+      setDataSource('mock');
+      return;
+    }
+
+    setIsLoading(true);
+    setErrorMsg(null);
+    try {
+      const response = await fetch(GOOGLE_SHEETS_CSV_URL, { cache: 'no-store' });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const csvText = await response.text();
+      const parsed = parseSupporterCsv(csvText);
+      if (parsed.length === 0) {
+        throw new Error('Data CSV kosong atau format kolom tidak sesuai.');
+      }
+      setSummaries(parsed);
+      setDataSource('sheets');
+    } catch {
+      setErrorMsg(
+        'Gagal memuat data langsung dari Google Sheets. Menampilkan data simulasi lokal sementara.'
+      );
+      setSummaries(parseSupporterCsv(MOCK_SUPPORTER_CSV));
+      setDataSource('mock');
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!GOOGLE_SHEETS_CSV_URL) return;
+    let cancelled = false;
+
+    const loadInitial = async () => {
+      try {
+        const response = await fetch(GOOGLE_SHEETS_CSV_URL, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const csvText = await response.text();
+        const parsed = parseSupporterCsv(csvText);
+        if (parsed.length === 0) {
+          throw new Error('Data CSV kosong atau format kolom tidak sesuai.');
+        }
+        if (!cancelled) {
+          setSummaries(parsed);
+          setDataSource('sheets');
+          setErrorMsg(null);
+        }
+      } catch {
+        if (!cancelled) {
+          setErrorMsg(
+            'Gagal memuat data langsung dari Google Sheets. Menampilkan data pratinjau lokal.'
+          );
+          setSummaries(parseSupporterCsv(MOCK_SUPPORTER_CSV));
+          setDataSource('mock');
+        }
+      }
+    };
+
+    void loadInitial();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const filteredCompetitions = useMemo(() => {
+    if (selectedCategory === 'Semua') return summaries;
+    return summaries.filter((item) => item.category === selectedCategory);
+  }, [summaries, selectedCategory]);
+
+  // Pastikan selalu ada mata lomba yang terpilih saat kategori berubah
+  const activeCompetition = useMemo(() => {
+    const found = filteredCompetitions.find((c) => c.id === selectedCompId);
+    return found || filteredCompetitions[0] || null;
+  }, [filteredCompetitions, selectedCompId]);
+
+  const getClanValue = (
+    metrics: { solarix: number; patronix: number; vyridian: number; levastra: number },
+    clanId: Clan['id']
+  ) => metrics[clanId];
+
+  return (
+    <section
+      aria-labelledby="heading-best-supporter"
+      className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      {/* Header Halaman */}
+      <header className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
+        <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
+          Transparansi Kehadiran Suporter
+        </span>
+        <h1
+          id="heading-best-supporter"
+          className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#E7ECF3] font-bold tracking-wide"
+        >
+          Best Supporter
+        </h1>
+        <div className="w-36 gold-divider mx-auto my-4">
+          <span className="w-1.5 h-1.5 rotate-45 bg-[#C3A372]" />
+        </div>
+        <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto">
+          Rekapitulasi terbuka kehadiran suporter keempat klan pada setiap mata lomba, termasuk Opening dan Closing Ceremony PEKMA XII.
+        </p>
+
+        {/* Status Sumber Data */}
+        <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-sm border border-[#444D56] bg-[#1B243B]/80 text-base font-body">
+          <span className="flex items-center gap-2 text-[#E7ECF3]">
+            <span
+              className={`w-2 h-2 rounded-full ${
+                dataSource === 'sheets' ? 'bg-[#83965B]' : 'bg-[#C3A372]'
+              }`}
+            />
+            {dataSource === 'sheets'
+              ? 'Terhubung ke Google Sheets Resmi'
+              : 'Coming Soon — Menunggu Data Google Sheets Resmi (Pratinjau UI)'}
+          </span>
+          {GOOGLE_SHEETS_CSV_URL && (
+            <button
+              type="button"
+              onClick={fetchSheetsData}
+              disabled={isLoading}
+              className="px-2.5 py-0.5 rounded-sm border border-[#C3A372]/60 text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-colors font-display text-[11px] uppercase tracking-wider disabled:opacity-50"
+            >
+              {isLoading ? 'Memuat...' : 'Muat Ulang'}
+            </button>
+          )}
+        </div>
+
+        {errorMsg && (
+          <p role="alert" className="mt-3 text-sm font-body text-[#D5564C]">
+            {errorMsg}
+          </p>
+        )}
+      </header>
+
+      {/* 1. Filter Kategori */}
+      <div
+        role="group"
+        aria-label="Filter Kategori Best Supporter"
+        className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6"
+      >
+        {CATEGORIES.map((cat) => {
+          const isSelected = selectedCategory === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => {
+                setSelectedCategory(cat);
+                setSelectedCompId('');
+              }}
+              aria-pressed={isSelected}
+              className={`px-4 py-1.5 rounded-full text-sm font-body border transition-colors focus:outline-none focus:ring-1 focus:ring-[#C3A372] ${
+                isSelected
+                  ? 'border-[#C3A372] bg-[#C3A372] text-[#131B2E] font-semibold'
+                  : 'border-[#444D56] bg-[#1B243B]/60 text-[#9AA7B7] hover:border-[#C3A372]/60 hover:text-[#E7ECF3]'
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Pilihan Mata Lomba dalam Kategori */}
+      {filteredCompetitions.length > 0 && (
+        <div className="max-w-3xl mx-auto mb-10">
+          <label
+            htmlFor="select-lomba-supporter"
+            className="block text-xs font-display uppercase tracking-widest text-[#C3A372] text-center mb-2"
+          >
+            Pilih Mata Lomba / Rangkaian Acara
+          </label>
+          <select
+            id="select-lomba-supporter"
+            value={activeCompetition?.id || ''}
+            onChange={(e) => setSelectedCompId(e.target.value)}
+            className="w-full px-4 py-3 rounded-sm border border-[#444D56] bg-[#1B243B] text-[#E7ECF3] font-body text-base sm:text-lg focus:outline-none focus:border-[#C3A372]"
+          >
+            {filteredCompetitions.map((comp) => (
+              <option key={comp.id} value={comp.id}>
+                [{comp.category}] {comp.competitionName}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {/* Konten Utama Mata Lomba Terpilih */}
+      {activeCompetition ? (
+        <div className="space-y-8">
+          {/* 2. Visualisasi Progress Bar Horizontal Persentase Suporter */}
+          <article className="academic-frame rounded-sm p-6 sm:p-8">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#444D56]/60 pb-4 mb-6">
+              <div>
+                <span className="text-xs font-display uppercase tracking-widest text-[#C3A372]">
+                  {activeCompetition.category}
+                </span>
+                <h2 className="font-display text-xl sm:text-2xl text-[#E7ECF3] font-bold tracking-wide mt-0.5">
+                  {activeCompetition.competitionName}
+                </h2>
+              </div>
+              <span className="text-sm font-body text-[#9AA7B7]">
+                Persentase Suporter per Klan
+              </span>
+            </div>
+
+            <div className="space-y-5">
+              {CLANS_DATA.map((clan) => {
+                const percentage = getClanValue(activeCompetition.percentages, clan.id);
+                const clampedWidth = Math.max(0, Math.min(100, percentage));
+
+                return (
+                  <div key={clan.id} className="space-y-1.5">
+                    <div className="flex items-center justify-between text-base font-body">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className="w-3 h-3 rounded-full border border-black/40"
+                          style={{ backgroundColor: clan.secondaryColor }}
+                        />
+                        <span className="font-display text-sm sm:text-base font-semibold text-[#E7ECF3]">
+                          {clan.name}
+                        </span>
+                        <span className="text-xs text-[#9AA7B7]">({clan.prodiCode})</span>
+                      </div>
+                      <span
+                        className="font-display text-sm sm:text-base font-bold"
+                        style={{ color: clan.secondaryColor }}
+                      >
+                        {percentage.toFixed(1)}%
+                      </span>
+                    </div>
+
+                    {/* Track & Bar */}
+                    <div
+                      className="w-full h-3.5 rounded-sm bg-[#131B2E] border border-[#444D56]/70 overflow-hidden"
+                      role="progressbar"
+                      aria-valuenow={percentage}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`Persentase suporter ${clan.name}`}
+                    >
+                      <div
+                        className="h-full transition-all duration-500"
+                        style={{
+                          width: `${clampedWidth}%`,
+                          background: `linear-gradient(90deg, ${clan.primaryColor} 0%, ${clan.secondaryColor} 100%)`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </article>
+
+          {/* 3. Kartu Detail: Total Kehadiran, Jumlah Sesi, dan Rata-Rata per Klan */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {CLANS_DATA.map((clan) => {
+              const total = getClanValue(activeCompetition.totals, clan.id);
+              const sessions = getClanValue(activeCompetition.sessions, clan.id);
+              const average = getClanValue(activeCompetition.averages, clan.id);
+
+              return (
+                <article
+                  key={clan.id}
+                  className="academic-frame rounded-sm p-5 flex flex-col justify-between"
+                  style={{ borderTop: `3px solid ${clan.secondaryColor}` }}
+                >
+                  <div className="flex items-center justify-between border-b border-[#444D56]/50 pb-3 mb-4">
+                    <h3 className="font-display text-lg font-bold text-[#E7ECF3]">
+                      {clan.name}
+                    </h3>
+                    <span
+                      className="text-[11px] font-display uppercase tracking-widest px-2 py-0.5 rounded-sm border"
+                      style={{
+                        backgroundColor: `${clan.primaryColor}33`,
+                        borderColor: `${clan.secondaryColor}66`,
+                        color: clan.secondaryColor,
+                      }}
+                    >
+                      {clan.prodiCode}
+                    </span>
+                  </div>
+
+                  <dl className="space-y-3 font-body text-base">
+                    <div className="flex items-center justify-between">
+                      <dt className="text-[#9AA7B7]">Total Kehadiran</dt>
+                      <dd className="font-display font-bold text-[#E7ECF3]">
+                        {formatNumber(total)}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <dt className="text-[#9AA7B7]">Jumlah Sesi</dt>
+                      <dd className="font-display font-semibold text-[#E7ECF3]">
+                        {formatNumber(sessions)}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between pt-2 border-t border-[#444D56]/40">
+                      <dt className="text-[#C3A372]">Rata-Rata / Sesi</dt>
+                      <dd className="font-display font-bold text-[#C3A372]">
+                        {formatNumber(average)}
+                      </dd>
+                    </div>
+                  </dl>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Rincian Kehadiran Harian */}
+          {activeCompetition.dailyRecords.length > 0 && (
+            <article className="academic-frame rounded-sm overflow-hidden">
+              <div className="px-5 py-4 border-b border-[#444D56]/60 bg-[#131B2E]/80">
+                <h3 className="font-display text-sm sm:text-base uppercase tracking-widest text-[#C3A372]">
+                  Rincian Kehadiran Harian
+                </h3>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-[#444D56] bg-[#131B2E]/50 font-display text-xs uppercase tracking-widest text-[#9AA7B7]">
+                      <th className="py-3 px-5">Tanggal</th>
+                      <th className="py-3 px-4 text-right text-[#D5564C]">Solarix</th>
+                      <th className="py-3 px-4 text-right text-[#4C91BA]">Patronix</th>
+                      <th className="py-3 px-4 text-right text-[#83965B]">Vyridian</th>
+                      <th className="py-3 px-5 text-right text-[#B5743C]">Levastra</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#444D56]/40 font-body text-base">
+                    {activeCompetition.dailyRecords.map((row, idx) => (
+                      <tr key={`${row.date}-${idx}`} className="hover:bg-[#1B243B]/50">
+                        <td className="py-3 px-5 text-[#E7ECF3]">{row.date}</td>
+                        <td className="py-3 px-4 text-right text-[#E7ECF3]">
+                          {formatNumber(row.counts.solarix)}
+                        </td>
+                        <td className="py-3 px-4 text-right text-[#E7ECF3]">
+                          {formatNumber(row.counts.patronix)}
+                        </td>
+                        <td className="py-3 px-4 text-right text-[#E7ECF3]">
+                          {formatNumber(row.counts.vyridian)}
+                        </td>
+                        <td className="py-3 px-5 text-right text-[#E7ECF3]">
+                          {formatNumber(row.counts.levastra)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          )}
+        </div>
+      ) : (
+        <div className="academic-frame rounded-sm p-8 text-center">
+          <p className="text-lg font-body text-[#9AA7B7]">
+            Belum ada data kehadiran suporter untuk kategori ini.
+          </p>
+        </div>
+      )}
+    </section>
+  );
+}

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import CountdownTimer from './CountdownTimer';
 import Link from 'next/link';
 
@@ -15,6 +16,18 @@ export default function Hero() {
       </div>
 
       <div className="max-w-4xl mx-auto flex flex-col items-center z-10">
+        {/* Placeholder Logo Resmi PEKMA XII (mudah diganti di public/images/pekma-logo.svg) */}
+        <div className="relative w-16 h-16 sm:w-20 sm:h-20 mb-4">
+          <Image
+            src="/images/pekma-logo.svg"
+            alt="Logo Sementara PEKMA XII: Fortis Spectra"
+            fill
+            sizes="80px"
+            className="object-contain"
+            priority
+          />
+        </div>
+
         {/* Emblem Kecil Atas */}
         <div className="mb-4 inline-flex items-center gap-2 px-3 py-1 rounded border border-[#C3A372]/40 bg-[#1B243B]/80 text-[#C3A372]">
           <span className="w-1.5 h-1.5 bg-[#C3A372] rotate-45" />
@@ -26,7 +39,7 @@ export default function Hero() {
 
         {/* Lockup Judul Utama */}
         <h1 className="flex flex-col items-center">
-          <span className="font-magic text-6xl sm:text-8xl md:text-9xl text-[#C3A372] font-normal leading-none tracking-widest drop-shadow-sm select-none">
+          <span className="font-magic text-6xl sm:text-8xl md:text-9xl text-[#C3A372] font-normal leading-none tracking-widest select-none">
             PEKMA XII
           </span>
           <span className="font-display text-2xl sm:text-4xl md:text-5xl text-[#E7ECF3] tracking-[0.18em] font-semibold mt-1">
@@ -55,13 +68,13 @@ export default function Hero() {
         {/* Navigasi Aksi Cepat */}
         <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mt-4 w-full sm:w-auto">
           <Link
-            href="#klan"
+            href="/klan"
             className="w-full sm:w-auto px-6 py-3 rounded-sm border border-[#C3A372] bg-[#1B243B] text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-all font-display text-xs sm:text-sm tracking-widest uppercase font-semibold text-center"
           >
             Mengenal 4 Klan
           </Link>
           <Link
-            href="#lomba"
+            href="/lomba"
             className="w-full sm:w-auto px-6 py-3 rounded-sm border border-[#444D56] bg-transparent text-[#E7ECF3] hover:border-[#C3A372]/60 hover:text-[#C3A372] transition-colors font-display text-xs sm:text-sm tracking-widest uppercase text-center"
           >
             Cabang Lomba

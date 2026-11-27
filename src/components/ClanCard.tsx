@@ -50,8 +50,8 @@ export default function ClanCard({ clan }: ClanCardProps) {
     <article
       className="relative flex flex-col justify-between rounded-sm p-5 sm:p-6 transition-all duration-300 group academic-frame"
       style={{
-        borderTop: `3px solid ${clan.secondaryColor}`,
-        borderColor: '#444D56',
+        borderTopWidth: '3px',
+        borderTopColor: clan.secondaryColor,
       }}
     >
       <div>
@@ -101,7 +101,7 @@ export default function ClanCard({ clan }: ClanCardProps) {
           <h3 className="font-display text-xl sm:text-2xl text-[#E7ECF3] font-bold tracking-wider">
             {clan.name}
           </h3>
-          <p className="text-sm text-[#9AA7B7] font-body mt-0.5">
+          <p className="text-base text-[#9AA7B7] font-body mt-0.5">
             {clan.prodiFullName}
           </p>
         </div>
@@ -109,7 +109,7 @@ export default function ClanCard({ clan }: ClanCardProps) {
 
       {/* Identitas Warna Klan */}
       <div className="pt-3 border-t border-[#444D56]/50 mt-2">
-        <div className="flex items-center justify-between text-xs font-body text-[#9AA7B7]">
+        <div className="flex items-center justify-between text-base font-body text-[#9AA7B7]">
           <span>Identitas Warna:</span>
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5">
