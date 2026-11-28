@@ -71,10 +71,10 @@ export default function Hero() {
         {/* Lockup Judul Utama */}
         <h1 className="flex flex-col items-center">
           <span
-            className="font-magic text-[65px] sm:text-[101px] md:text-[133px] text-[#C3A372] font-normal leading-none tracking-widest select-none"
+            className="font-magic text-[65px] sm:text-[101px] md:text-[133px] text-[#C3A372] font-normal leading-none tracking-widest select-none antialiased"
             style={{
               textShadow:
-                '0 0 18px rgba(195, 163, 114, 0.28), 0 0 6px rgba(242, 207, 130, 0.16)',
+                '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
             }}
           >
             PEKMA XII
