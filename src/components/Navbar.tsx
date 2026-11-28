@@ -16,7 +16,7 @@ const NAV_ITEMS: NavItem[] = [
   { name: 'Competition', href: '/lomba' },
   { name: 'Schedule', href: '/jadwal' },
   { name: 'Best Supporter', href: '/best-supporter' },
-  { name: 'FAQ', href: '/faq' },
+  { name: 'FAQ', href: '/#faq' },
 ];
 
 export default function Navbar() {
@@ -30,9 +30,12 @@ export default function Navbar() {
 
     const handleScroll = () => {
       const klanEl = document.getElementById('klan');
+      const faqEl = document.getElementById('faq');
       const offset = 160;
 
-      if (klanEl && klanEl.getBoundingClientRect().top <= offset) {
+      if (faqEl && faqEl.getBoundingClientRect().top <= offset) {
+        setHomeActiveHref('/#faq');
+      } else if (klanEl && klanEl.getBoundingClientRect().top <= offset) {
         setHomeActiveHref('/#klan');
       } else {
         setHomeActiveHref('/');
@@ -51,9 +54,10 @@ export default function Navbar() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setIsOpen(false);
-    if (href === '/#klan' && pathname === '/') {
+    if ((href === '/#klan' || href === '/#faq') && pathname === '/') {
       e.preventDefault();
-      document.getElementById('klan')?.scrollIntoView({ behavior: 'smooth' });
+      const targetId = href.slice(2);
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 

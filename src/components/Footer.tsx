@@ -47,7 +47,7 @@ export default function Footer() {
           <Link href="/best-supporter" className="hover:text-[#C3A372] transition-colors">
             Best Supporter
           </Link>
-          <Link href="/faq" className="hover:text-[#C3A372] transition-colors">
+          <Link href="/#faq" className="hover:text-[#C3A372] transition-colors">
             FAQ
           </Link>
         </nav>

@@ -12,20 +12,21 @@ export default function FaqClient() {
 
   return (
     <section
+      id="faq"
       aria-labelledby="heading-faq"
-      className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
+      className="scroll-mt-20 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
     >
-      {/* Header Halaman */}
+      {/* Header Bagian */}
       <header className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
         <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
           Pusat Informasi &amp; Bantuan
         </span>
-        <h1
+        <h2
           id="heading-faq"
-          className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#E7ECF3] font-bold tracking-wide"
+          className="font-display text-2xl sm:text-4xl text-[#E7ECF3] font-bold tracking-wide"
         >
           FAQ &amp; Narahubung
-        </h1>
+        </h2>
         <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
           Jawaban atas pertanyaan umum seputar aturan penonton, lokasi venue, serta kanal resmi komunikasi panitia PEKMA XII.
         </p>
@@ -45,7 +46,7 @@ export default function FaqClient() {
                 isOpen ? 'border-[#C3A372]/70' : 'border-[#444D56]'
               }`}
             >
-              <h2>
+              <h3>
                 <button
                   id={buttonId}
                   type="button"
@@ -71,7 +72,7 @@ export default function FaqClient() {
                     +
                   </span>
                 </button>
-              </h2>
+              </h3>
 
               {isOpen && (
                 <div
