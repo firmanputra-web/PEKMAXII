@@ -5,7 +5,7 @@ const WHATSAPP_CONTACTS = ['Awan', 'Willman'] as const;
 function PhoneIcon() {
   return (
     <svg
-      className="w-4 h-4 shrink-0 text-[#C3A372]"
+      className="w-4 h-4 shrink-0"
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1.75"
@@ -45,15 +45,18 @@ export default function FaqClient() {
       aria-labelledby="heading-narahubung"
       className="scroll-mt-20 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
     >
-      {/* Seksi Narahubung Panitia */}
+      {/* Seksi Narahubung */}
       <div>
-        <div className="text-center mb-8">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
-            Layanan Informasi Resmi
+        <div className="text-center mb-10 sm:mb-12">
+          <span className="text-[15px] uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
+            PUSAT INFORMASI
           </span>
           <h2
             id="heading-narahubung"
-            className="font-display text-2xl sm:text-3xl text-[#E7ECF3] font-bold tracking-wide"
+            className="font-display text-[39px] sm:text-[51px] text-[#E7ECF3] font-bold tracking-wide"
+            style={{
+              textShadow: '0 0 4px rgba(246, 224, 166, 0.75), 0 0 12px rgba(195, 163, 114, 0.5)',
+            }}
           >
             Narahubung
           </h2>
@@ -63,34 +66,34 @@ export default function FaqClient() {
           {CONTACT_CHANNELS.map((channel) => (
             <article
               key={channel.id}
-              className="academic-frame rounded-sm p-6 flex flex-col justify-between hover:border-[#C3A372]/60 transition-colors"
+              className="rounded-lg bg-[#C3A372] border-4 border-[#856429] p-6 sm:p-7 shadow-md flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
             >
               <div>
-                <span className="text-xs font-display uppercase tracking-widest text-[#C3A372] block mb-1">
+                <span className="text-xs font-display uppercase tracking-widest text-[#131B2E]/80 block mb-1">
                   {channel.type === 'whatsapp' ? 'Pesan Langsung' : 'Media Sosial'}
                 </span>
-                <h3 className="font-display text-xl text-[#E7ECF3] font-bold tracking-wide">
+                <h3 className="font-display text-xl text-[#131B2E] font-bold tracking-wide">
                   {channel.label}
                 </h3>
                 {channel.handle && (
-                  <p className="text-base font-body text-[#C3A372] mt-1">
+                  <p className="text-base font-body text-[#131B2E] mt-1">
                     {channel.handle}
                   </p>
                 )}
                 {channel.description && (
-                  <p className="text-base font-body text-[#9AA7B7] mt-2 leading-relaxed">
+                  <p className="text-base font-body text-[#131B2E]/85 mt-2 leading-relaxed">
                     {channel.description}
                   </p>
                 )}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#444D56]/40">
+              <div className="mt-6 pt-4 border-t border-[#131B2E]/20">
                 {channel.href ? (
                   <a
                     href={channel.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 rounded-sm border border-[#C3A372] bg-[#131B2E] text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-colors font-display text-xs sm:text-sm tracking-widest font-semibold"
+                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs sm:text-sm tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
                   >
                     {channel.type === 'instagram' ? (
                       <>
@@ -109,7 +112,7 @@ export default function FaqClient() {
                     {WHATSAPP_CONTACTS.map((name) => (
                       <div
                         key={name}
-                        className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-sm border border-[#C3A372]/60 bg-[#131B2E] text-[#C3A372] font-display text-xs sm:text-sm uppercase tracking-widest font-semibold"
+                        className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-[#131B2E] text-white font-display text-xs sm:text-sm uppercase tracking-widest font-semibold"
                       >
                         <PhoneIcon />
                         <span>{name}</span>
@@ -117,7 +120,7 @@ export default function FaqClient() {
                     ))}
                   </div>
                 ) : (
-                  <span className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 rounded-sm border border-[#444D56] bg-[#131B2E]/60 text-[#9AA7B7] font-display text-xs sm:text-sm uppercase tracking-widest cursor-not-allowed">
+                  <span className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 rounded-md bg-[#131B2E] text-white/70 font-display text-xs sm:text-sm uppercase tracking-widest cursor-not-allowed">
                     Coming Soon
                   </span>
                 )}
