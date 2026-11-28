@@ -69,14 +69,17 @@ export default function CompetitionsClient() {
     >
       {/* Header Halaman */}
       <header className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-        <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
+        <span className="text-[15px] uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
           24 Mata Lomba Resmi
         </span>
         <h1
           id="heading-cabang-lomba"
-          className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#E7ECF3] font-bold tracking-wide"
+          className="font-display text-[39px] sm:text-[51px] text-[#E7ECF3] font-bold tracking-wide"
+          style={{
+            textShadow: '0 0 4px rgba(246, 224, 166, 0.75), 0 0 12px rgba(195, 163, 114, 0.5)',
+          }}
         >
-          Cabang Lomba
+          🏆CABANG LOMBA🏆
         </h1>
         <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
           Pilih cabang utama dan kategori di bawah untuk melihat jadwal pelaksanaan, lokasi venue, serta dokumen guidebook resmi masing-masing mata lomba.
