@@ -33,16 +33,16 @@ export default function Footer() {
           className="flex flex-wrap justify-center gap-4 sm:gap-6 my-6 text-sm font-body"
         >
           <Link href="/" className="hover:text-[#C3A372] transition-colors">
-            Beranda
+            Home
           </Link>
-          <Link href="/klan" className="hover:text-[#C3A372] transition-colors">
-            4 Klan
+          <Link href="/#klan" className="hover:text-[#C3A372] transition-colors">
+            Clans
           </Link>
           <Link href="/lomba" className="hover:text-[#C3A372] transition-colors">
-            Cabang Lomba
+            Competition
           </Link>
           <Link href="/jadwal" className="hover:text-[#C3A372] transition-colors">
-            Jadwal
+            Schedule
           </Link>
           <Link href="/best-supporter" className="hover:text-[#C3A372] transition-colors">
             Best Supporter

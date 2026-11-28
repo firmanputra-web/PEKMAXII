@@ -11,10 +11,10 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { name: 'Beranda', href: '/' },
-  { name: '4 Klan', href: '/klan' },
-  { name: 'Cabang Lomba', href: '/lomba' },
-  { name: 'Jadwal', href: '/jadwal' },
+  { name: 'Home', href: '/' },
+  { name: 'Clans', href: '/#klan' },
+  { name: 'Competition', href: '/lomba' },
+  { name: 'Schedule', href: '/jadwal' },
   { name: 'Best Supporter', href: '/best-supporter' },
   { name: 'FAQ', href: '/faq' },
 ];
@@ -36,7 +36,7 @@ export default function Navbar() {
       if (lombaEl && lombaEl.getBoundingClientRect().top <= offset) {
         setHomeActiveHref('/lomba');
       } else if (klanEl && klanEl.getBoundingClientRect().top <= offset) {
-        setHomeActiveHref('/klan');
+        setHomeActiveHref('/#klan');
       } else {
         setHomeActiveHref('/');
       }
@@ -51,6 +51,14 @@ export default function Navbar() {
   }, [pathname]);
 
   const activeHref = pathname === '/' ? homeActiveHref : pathname;
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setIsOpen(false);
+    if (href === '/#klan' && pathname === '/') {
+      e.preventDefault();
+      document.getElementById('klan')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#0B101D]/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.35)]">
@@ -91,6 +99,7 @@ export default function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`px-3 py-2 text-sm lg:text-base transition-colors font-body relative group ${
                     isActive ? 'text-[#C3A372]' : 'text-[#9AA7B7] hover:text-[#C3A372]'
@@ -155,7 +164,7 @@ export default function Navbar() {
               <Link
                 key={item.name}
                 href={item.href}
-                onClick={() => setIsOpen(false)}
+                onClick={(e) => handleNavClick(e, item.href)}
                 aria-current={isActive ? 'page' : undefined}
                 className={`block px-3 py-2.5 rounded text-[17px] transition-colors font-body ${
                   isActive

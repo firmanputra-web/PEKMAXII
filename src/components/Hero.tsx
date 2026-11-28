@@ -100,7 +100,7 @@ export default function Hero() {
         {/* Navigasi Aksi Cepat */}
         <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mt-4 w-full sm:w-auto">
           <Link
-            href="/klan"
+            href="/#klan"
             className="w-full sm:w-auto px-7 py-3 rounded-sm border border-[#C3A372] bg-[#1B243B] text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-all font-display text-sm tracking-wider font-semibold text-center"
           >
             Mengenal 4 Klan
