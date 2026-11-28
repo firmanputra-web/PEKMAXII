@@ -146,9 +146,6 @@ export default function ClanCard({ clan }: ClanCardProps) {
           <h3 className="font-display text-xl sm:text-2xl text-[#E7ECF3] font-bold tracking-wider">
             {clan.name}
           </h3>
-          <p className="text-base text-[#9AA7B7] font-body mt-0.5">
-            {clan.prodiFullName}
-          </p>
         </div>
       </div>
 

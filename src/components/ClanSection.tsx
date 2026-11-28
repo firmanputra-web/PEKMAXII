@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { CLANS_DATA } from '@/data/clans';
 import ClanCard from './ClanCard';
 
@@ -32,15 +31,41 @@ export default function ClanSection() {
         ))}
       </div>
 
-      {/* Tombol menuju halaman profil klan lengkap */}
-      <div className="text-center mt-10 sm:mt-12">
-        <Link
-          href="/klan"
-          className="inline-flex items-center gap-2 px-7 py-3 rounded-sm border border-[#C3A372]/70 bg-[#1B243B] text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-all font-display text-xs sm:text-sm tracking-widest uppercase font-semibold focus:outline-none focus:ring-1 focus:ring-[#C3A372]"
-        >
-          <span>Lihat Profil Klan Lengkap</span>
-          <span aria-hidden="true">→</span>
-        </Link>
+      {/* Spektrum Empat Kekuatan Menuju Satu Cahaya */}
+      <div className="mt-12 sm:mt-16 max-w-4xl mx-auto">
+        <div className="academic-frame rounded-sm p-6 sm:p-8 text-center mb-6">
+          <h3 className="font-display text-lg sm:text-2xl text-[#E7ECF3] font-bold tracking-wide mb-2">
+            Spektrum Satu Cahaya
+          </h3>
+          <p className="font-body text-base sm:text-lg text-[#9AA7B7] max-w-2xl mx-auto leading-relaxed">
+            Setiap klan menjaga emblem dan energi elemennya sendiri—Api, Air, Tanah, dan Petir—yang berpadu dalam satu spektrum untuk menyalakan cahaya bersama di PEKMA XII.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {CLANS_DATA.map((clan) => (
+            <div
+              key={clan.id}
+              className="p-4 rounded-sm border text-center"
+              style={{
+                borderColor: `${clan.secondaryColor}50`,
+                backgroundColor: `${clan.primaryColor}20`,
+              }}
+            >
+              <span
+                className="block font-display text-base font-bold tracking-wider mb-1"
+                style={{ color: clan.secondaryColor }}
+              >
+                {clan.name}
+              </span>
+              <span className="block text-base font-body text-[#9AA7B7]">
+                Emblem: {clan.emblem}
+              </span>
+              <span className="block text-base font-body text-[#9AA7B7]">
+                Elemen: {clan.element}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
