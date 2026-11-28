@@ -65,13 +65,13 @@ export default function ScheduleClient() {
       </header>
 
       {/* Panel Filter */}
-      <div className="academic-frame rounded-sm p-4 sm:p-6 mb-8">
+      <div className="rounded-lg bg-[#C3A372] border-4 border-[#856429] p-4 sm:p-6 mb-8 shadow-md">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Filter Tanggal */}
           <div>
             <label
               htmlFor="filter-tanggal"
-              className="block text-xs font-display uppercase tracking-widest text-[#C3A372] mb-2"
+              className="block text-xs font-display uppercase tracking-widest text-[#131B2E] font-semibold mb-2"
             >
               Tanggal
             </label>
@@ -89,7 +89,7 @@ export default function ScheduleClient() {
           <div>
             <label
               htmlFor="filter-cabang"
-              className="block text-xs font-display uppercase tracking-widest text-[#C3A372] mb-2"
+              className="block text-xs font-display uppercase tracking-widest text-[#131B2E] font-semibold mb-2"
             >
               Cabang Lomba
             </label>
@@ -111,7 +111,7 @@ export default function ScheduleClient() {
           <div>
             <label
               htmlFor="filter-klan"
-              className="block text-xs font-display uppercase tracking-widest text-[#C3A372] mb-2"
+              className="block text-xs font-display uppercase tracking-widest text-[#131B2E] font-semibold mb-2"
             >
               Klan yang Bertanding
             </label>
