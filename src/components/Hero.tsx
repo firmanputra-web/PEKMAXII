@@ -68,15 +68,6 @@ export default function Hero() {
           />
         </div>
 
-        {/* Emblem Kecil Atas */}
-        <div className="mb-4 inline-flex items-center gap-2.5 px-4 py-1 rounded-sm border border-[#C3A372]/40 bg-[#1B243B]/85 text-[#C3A372]">
-          <span className="w-1.5 h-1.5 bg-[#C3A372] rotate-45" />
-          <span className="font-display text-xs sm:text-sm tracking-[0.2em]">
-            Pekan Mahasiswa PKN STAN
-          </span>
-          <span className="w-1.5 h-1.5 bg-[#C3A372] rotate-45" />
-        </div>
-
         {/* Lockup Judul Utama */}
         <h1 className="flex flex-col items-center">
           <span className="font-magic text-6xl sm:text-8xl md:text-9xl text-[#C3A372] font-normal leading-none tracking-widest select-none">
