@@ -30,12 +30,9 @@ export default function Navbar() {
 
     const handleScroll = () => {
       const klanEl = document.getElementById('klan');
-      const lombaEl = document.getElementById('lomba');
       const offset = 160;
 
-      if (lombaEl && lombaEl.getBoundingClientRect().top <= offset) {
-        setHomeActiveHref('/lomba');
-      } else if (klanEl && klanEl.getBoundingClientRect().top <= offset) {
+      if (klanEl && klanEl.getBoundingClientRect().top <= offset) {
         setHomeActiveHref('/#klan');
       } else {
         setHomeActiveHref('/');
