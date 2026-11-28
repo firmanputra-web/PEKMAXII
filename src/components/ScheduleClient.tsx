@@ -47,14 +47,17 @@ export default function ScheduleClient() {
     >
       {/* Header Halaman */}
       <header className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-        <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
+        <span className="text-[15px] uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
           Agenda &amp; Hasil Pertandingan
         </span>
         <h1
           id="heading-jadwal"
-          className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#E7ECF3] font-bold tracking-wide"
+          className="font-display text-[39px] sm:text-[51px] text-[#E7ECF3] font-bold tracking-wide"
+          style={{
+            textShadow: '0 0 4px rgba(246, 224, 166, 0.75), 0 0 12px rgba(195, 163, 114, 0.5)',
+          }}
         >
-          Jadwal Pertandingan
+          📅Jadwal Pertandingan📅
         </h1>
         <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
           Pantau jadwal laga, lokasi venue, serta pembaruan status dan skor pertandingan dari seluruh cabang PEKMA XII.
