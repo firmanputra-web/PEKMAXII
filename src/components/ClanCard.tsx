@@ -59,15 +59,15 @@ export default function ClanCard({ clan }: ClanCardProps) {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className="flex flex-col items-center justify-between rounded-lg bg-[#C3A372] border border-[#444D56] p-6 sm:p-7 shadow-md transition-transform duration-300 hover:-translate-y-1">
+    <article className="flex flex-col items-center justify-between rounded-lg bg-[#C3A372] border-2 border-white p-6 sm:p-7 shadow-md transition-transform duration-300 hover:-translate-y-1">
       {/* Logo Klan */}
-      <div className="relative w-32 h-32 sm:w-36 sm:h-36 mx-auto my-2 flex items-center justify-center">
+      <div className="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto my-2 flex items-center justify-center">
         {!imageError ? (
           <Image
             src={clan.logoUrl}
             alt={`Emblem resmi klan ${clan.name}`}
             fill
-            sizes="(max-width: 640px) 128px, 144px"
+            sizes="(max-width: 640px) 144px, 176px"
             className="object-contain"
             onError={() => setImageError(true)}
             priority={false}

@@ -10,18 +10,14 @@ export default function ClanSection() {
     >
       <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
         <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
-          Empat Kekuatan, Satu Sinar
+          ~Four Forces, One Light~
         </span>
         <h2
           id="heading-klan"
-          className="font-display text-2xl sm:text-4xl text-[#E7ECF3] font-bold tracking-wide"
+          className="font-display text-[29px] sm:text-[41px] text-[#E7ECF3] font-bold tracking-wide"
         >
-          Profil 4 Klan
+          THE CLANS
         </h2>
-        <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
-          Representasi setara dari empat program studi di PKN STAN yang siap berlaga dengan
-          sportivitas dan kehormatan.
-        </p>
       </div>
 
       {/* Grid 4 Klan Setara: 1 kolom di HP, 2 kolom di Tablet, 4 kolom di Desktop */}
