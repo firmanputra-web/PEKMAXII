@@ -1,11 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-const FOOTER_YEAR = 2026;
-
 export default function Footer() {
-  const year = FOOTER_YEAR;
-
   return (
     <footer className="w-full bg-[#0B101D] text-[#9AA7B7] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
@@ -21,7 +17,7 @@ export default function Footer() {
         </div>
 
         <h2 className="font-display text-lg sm:text-xl text-[#E7ECF3] font-bold tracking-wider">
-          PEKMA XII: FORTIS SPECTRA
+          PEKMA XII: AETERNA FATI TENTATIO
         </h2>
         <p className="font-body italic text-sm text-[#C3A372] mt-0.5">
           &ldquo;FORGED IN TRIALS, BOUND FOR ETERNITY&rdquo;
@@ -52,11 +48,8 @@ export default function Footer() {
           </Link>
         </nav>
 
-        <p className="text-xs text-[#9AA7B7]/80 font-body mt-2">
-          Portal Informasi Resmi Pekan Mahasiswa XII &bull; Politeknik Keuangan Negara STAN
-        </p>
-        <p className="text-[11px] text-[#444D56] font-body mt-1">
-          &copy; {year} Panitia PEKMA XII &mdash; Dikelola untuk kepentingan informasi dan dokumentasi internal mahasiswa.
+        <p className="text-sm font-body text-[#9AA7B7] text-center">
+          &copy;Panitia PEKMA XII
         </p>
       </div>
     </footer>
