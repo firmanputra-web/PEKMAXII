@@ -30,35 +30,6 @@ export default function ClanSection() {
           <ClanCard key={clan.id} clan={clan} />
         ))}
       </div>
-
-      {/* Ringkasan Emblem & Elemen 4 Klan */}
-      <div className="mt-12 sm:mt-16 max-w-4xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {CLANS_DATA.map((clan) => (
-            <div
-              key={clan.id}
-              className="p-4 rounded-sm border text-center"
-              style={{
-                borderColor: `${clan.secondaryColor}50`,
-                backgroundColor: `${clan.primaryColor}20`,
-              }}
-            >
-              <span
-                className="block font-display text-base font-bold tracking-wider mb-1"
-                style={{ color: clan.secondaryColor }}
-              >
-                {clan.name}
-              </span>
-              <span className="block text-base font-body text-[#9AA7B7]">
-                Emblem: {clan.emblem}
-              </span>
-              <span className="block text-base font-body text-[#9AA7B7]">
-                Elemen: {clan.element}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
