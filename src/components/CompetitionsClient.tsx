@@ -158,46 +158,38 @@ export default function CompetitionsClient() {
         {filteredCompetitions.map((comp) => (
           <article
             key={comp.id}
-            className="academic-frame rounded-sm p-5 sm:p-6 flex flex-col justify-between hover:border-[#C3A372]/70 transition-all duration-300 group"
+            className="rounded-lg bg-[#C3A372] border-4 border-[#856429] p-6 sm:p-7 shadow-md flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
           >
             <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-[11px] font-display uppercase tracking-widest px-2.5 py-0.5 rounded-sm border border-[#C3A372]/40 bg-[#131B2E] text-[#C3A372]">
-                  {comp.subCategory}
-                </span>
-                <span className="text-xs font-body text-[#9AA7B7] capitalize">
-                  {comp.mainCategory}
-                </span>
-              </div>
-
               <h2
                 title={comp.name}
-                className="font-display text-lg sm:text-xl text-[#E7ECF3] font-bold tracking-wide leading-snug line-clamp-2 mb-2 group-hover:text-[#C3A372] transition-colors"
+                className="font-display text-lg sm:text-xl text-[#131B2E] font-bold tracking-wide leading-snug line-clamp-2 mb-2"
               >
                 {comp.name}
               </h2>
 
-              <p className="text-base text-[#9AA7B7] font-body leading-relaxed line-clamp-3">
+              <p className="text-base text-[#131B2E]/85 font-body leading-relaxed line-clamp-3">
                 {comp.shortDesc}
               </p>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-[#444D56]/50 space-y-2">
-              <p className="text-base font-body text-[#E7ECF3]/90 flex items-start gap-2">
-                <span className="text-[#C3A372] shrink-0" aria-hidden="true">◷</span>
-                <span>{comp.dateTime}</span>
-              </p>
-              <p className="text-base font-body text-[#9AA7B7] flex items-start gap-2">
-                <span className="text-[#C3A372] shrink-0" aria-hidden="true">⌖</span>
-                <span>{comp.venue}</span>
-              </p>
-              <button
-                type="button"
-                onClick={() => setSelectedComp(comp)}
-                className="w-full mt-3 py-2.5 px-4 rounded-sm border border-[#C3A372]/60 bg-[#131B2E] text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-1 focus:ring-[#C3A372]"
-              >
-                Lihat Detail &amp; Guidebook
-              </button>
+            <div className="mt-6 pt-4 border-t border-[#131B2E]/20">
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedComp(comp)}
+                  className="py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
+                >
+                  Handbook
+                </button>
+                <button
+                  type="button"
+                  onClick={() => alert('Tautan pendaftaran akan segera ditautkan oleh panitia.')}
+                  className="py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
+                >
+                  Pendaftaran
+                </button>
+              </div>
             </div>
           </article>
         ))}
