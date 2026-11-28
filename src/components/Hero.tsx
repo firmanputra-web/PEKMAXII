@@ -73,8 +73,8 @@ export default function Hero() {
           <span className="font-magic text-6xl sm:text-8xl md:text-9xl text-[#C3A372] font-normal leading-none tracking-widest select-none">
             PEKMA XII
           </span>
-          <span className="font-display text-2xl sm:text-4xl md:text-5xl text-[#E7ECF3] tracking-[0.16em] font-semibold mt-1">
-            ~ Fortis Spectra ~
+          <span className="font-display text-[21px] sm:text-[33px] md:text-[45px] text-[#E7ECF3] tracking-[0.16em] font-semibold mt-1">
+            AETERNA FATI TENTATIO
           </span>
         </h1>
 
