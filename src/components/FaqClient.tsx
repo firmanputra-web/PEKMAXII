@@ -21,6 +21,23 @@ function PhoneIcon() {
   );
 }
 
+function InstagramIcon() {
+  return (
+    <svg
+      className="w-4 h-4 shrink-0"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth="1.75"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.25" cy="6.75" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export default function FaqClient() {
   return (
     <section
@@ -73,12 +90,19 @@ export default function FaqClient() {
                     href={channel.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 rounded-sm border border-[#C3A372] bg-[#131B2E] text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-colors font-display text-xs sm:text-sm uppercase tracking-widest font-semibold"
+                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 rounded-sm border border-[#C3A372] bg-[#131B2E] text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-colors font-display text-xs sm:text-sm tracking-widest font-semibold"
                   >
-                    <span>
-                      {channel.type === 'whatsapp' ? 'Hubungi via WhatsApp' : 'Kunjungi Instagram'}
-                    </span>
-                    <span aria-hidden="true">↗</span>
+                    {channel.type === 'instagram' ? (
+                      <>
+                        <InstagramIcon />
+                        <span>pekmaofc</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Hubungi via WhatsApp</span>
+                        <span aria-hidden="true">↗</span>
+                      </>
+                    )}
                   </a>
                 ) : channel.type === 'whatsapp' ? (
                   <div className="grid grid-cols-2 gap-3">

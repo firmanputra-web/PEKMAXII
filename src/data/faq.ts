@@ -64,9 +64,9 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'ig-panitia',
     label: 'Instagram Resmi PEKMA XII',
-    handle: '@pekma.pknstan',
-    description: 'Pembaruan dokumentasi harian, pengumuman mendadak, dan sorotan pertandingan.',
-    href: 'https://instagram.com/pekma.pknstan',
+    handle: '',
+    description: '',
+    href: 'https://instagram.com/pekmaofc',
     type: 'instagram',
   },
 ];
