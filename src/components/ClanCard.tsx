@@ -95,7 +95,7 @@ export default function ClanCard({ clan }: ClanCardProps) {
           type="button"
           className="flex-1 h-10 px-3 rounded-md bg-[#131B2E] text-[#C3A372] hover:bg-[#0B101D] flex items-center justify-center font-display text-xs font-bold tracking-wider uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
         >
-          Enter The Nexus
+          Explore The Aether
         </button>
       </div>
     </article>

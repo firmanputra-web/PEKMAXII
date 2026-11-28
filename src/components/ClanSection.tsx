@@ -9,12 +9,15 @@ export default function ClanSection() {
       className="scroll-mt-20 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
     >
       <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-        <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
+        <span className="text-[15px] uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
           ~Four Forces, One Light~
         </span>
         <h2
           id="heading-klan"
-          className="font-display text-[29px] sm:text-[41px] text-[#E7ECF3] font-bold tracking-wide"
+          className="font-display text-[39px] sm:text-[51px] text-[#E7ECF3] font-bold tracking-wide"
+          style={{
+            textShadow: '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
+          }}
         >
           THE CLANS
         </h2>
