@@ -59,7 +59,7 @@ export default function ClanCard({ clan }: ClanCardProps) {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className="flex flex-col items-center justify-between rounded-lg bg-[#C3A372] border-2 border-white p-6 sm:p-7 shadow-md transition-transform duration-300 hover:-translate-y-1">
+    <article className="flex flex-col items-center justify-between rounded-lg bg-[#C3A372] border-4 border-[#856429] p-6 sm:p-7 shadow-md transition-transform duration-300 hover:-translate-y-1">
       {/* Logo Klan */}
       <div className="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto my-2 flex items-center justify-center animate-clan-float">
         {!imageError ? (
@@ -82,18 +82,18 @@ export default function ClanCard({ clan }: ClanCardProps) {
         {clan.name}
       </h3>
 
-      {/* Tombol Instagram & Enter The Nexus */}
+      {/* Tombol Instagram & Explore The Aether */}
       <div className="w-full flex items-center gap-2.5 mt-auto">
         <button
           type="button"
           aria-label={`Instagram ${clan.name}`}
-          className="w-10 h-10 shrink-0 rounded-md bg-[#131B2E] text-[#C3A372] hover:bg-[#0B101D] flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
+          className="w-10 h-10 shrink-0 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
         >
           <InstagramIcon />
         </button>
         <button
           type="button"
-          className="flex-1 h-10 px-3 rounded-md bg-[#131B2E] text-[#C3A372] hover:bg-[#0B101D] flex items-center justify-center font-display text-xs font-bold tracking-wider uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
+          className="flex-1 h-10 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] flex items-center justify-center font-display text-xs font-bold tracking-wider uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
         >
           Explore The Aether
         </button>
