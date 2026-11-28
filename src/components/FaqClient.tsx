@@ -17,7 +17,7 @@ export default function FaqClient() {
             id="heading-narahubung"
             className="font-display text-2xl sm:text-3xl text-[#E7ECF3] font-bold tracking-wide"
           >
-            Narahubung Panitia
+            Narahubung
           </h2>
         </div>
 
