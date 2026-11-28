@@ -1,98 +1,14 @@
-'use client';
-
-import { useState } from 'react';
-import { CONTACT_CHANNELS, FAQ_DATA } from '@/data/faq';
+import { CONTACT_CHANNELS } from '@/data/faq';
 
 export default function FaqClient() {
-  const [openId, setOpenId] = useState<string | null>(FAQ_DATA[0]?.id ?? null);
-
-  const toggleItem = (id: string) => {
-    setOpenId((prev) => (prev === id ? null : id));
-  };
-
   return (
     <section
       id="faq"
-      aria-labelledby="heading-faq"
+      aria-labelledby="heading-narahubung"
       className="scroll-mt-20 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
     >
-      {/* Header Bagian */}
-      <header className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-        <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
-          Pusat Informasi &amp; Bantuan
-        </span>
-        <h2
-          id="heading-faq"
-          className="font-display text-2xl sm:text-4xl text-[#E7ECF3] font-bold tracking-wide"
-        >
-          FAQ &amp; Narahubung
-        </h2>
-        <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
-          Jawaban atas pertanyaan umum seputar aturan penonton, lokasi venue, serta kanal resmi komunikasi panitia PEKMA XII.
-        </p>
-      </header>
-
-      {/* Accordion FAQ */}
-      <div className="space-y-3 sm:space-y-4 mb-16" aria-label="Daftar Pertanyaan Umum">
-        {FAQ_DATA.map((item) => {
-          const isOpen = openId === item.id;
-          const panelId = `faq-panel-${item.id}`;
-          const buttonId = `faq-btn-${item.id}`;
-
-          return (
-            <article
-              key={item.id}
-              className={`academic-frame rounded-sm transition-colors ${
-                isOpen ? 'border-[#C3A372]/70' : 'border-[#444D56]'
-              }`}
-            >
-              <h3>
-                <button
-                  id={buttonId}
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => toggleItem(item.id)}
-                  className="w-full text-left px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-[#C3A372]"
-                >
-                  <div>
-                    <span className="block text-[11px] font-display uppercase tracking-widest text-[#C3A372] mb-1">
-                      {item.category}
-                    </span>
-                    <span className="font-display text-base sm:text-lg text-[#E7ECF3] font-semibold tracking-wide">
-                      {item.question}
-                    </span>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className={`w-7 h-7 rounded-sm border border-[#444D56] bg-[#131B2E] flex items-center justify-center text-[#C3A372] shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-45 border-[#C3A372]' : ''
-                    }`}
-                  >
-                    +
-                  </span>
-                </button>
-              </h3>
-
-              {isOpen && (
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  className="px-5 pb-5 sm:px-6 sm:pb-6 pt-1 border-t border-[#444D56]/40"
-                >
-                  <p className="text-base sm:text-lg text-[#9AA7B7] font-body leading-relaxed">
-                    {item.answer}
-                  </p>
-                </div>
-              )}
-            </article>
-          );
-        })}
-      </div>
-
       {/* Seksi Narahubung Panitia */}
-      <section aria-labelledby="heading-narahubung" className="pt-8">
+      <div>
         <div className="text-center mb-8">
           <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
             Layanan Informasi Resmi
@@ -148,7 +64,7 @@ export default function FaqClient() {
             </article>
           ))}
         </div>
-      </section>
+      </div>
     </section>
   );
 }
