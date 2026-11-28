@@ -57,7 +57,7 @@ export default function ScheduleClient() {
             textShadow: '0 0 4px rgba(246, 224, 166, 0.75), 0 0 12px rgba(195, 163, 114, 0.5)',
           }}
         >
-          📅Jadwal Pertandingan📅
+          Jadwal Pertandingan
         </h1>
         <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
           Pantau jadwal laga, lokasi venue, serta pembaruan status dan skor pertandingan dari seluruh cabang PEKMA XII.
