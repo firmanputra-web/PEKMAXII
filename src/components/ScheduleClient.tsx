@@ -27,11 +27,6 @@ export default function ScheduleClient() {
   const [selectedCategory, setSelectedCategory] = useState<'semua' | MainCategory>('semua');
   const [selectedClan, setSelectedClan] = useState<'semua' | Clan['id']>('semua');
 
-  const uniqueDates = useMemo(() => {
-    const dates = Array.from(new Set(SCHEDULE_DATA.map((item) => item.date)));
-    return dates;
-  }, []);
-
   const clanMap = useMemo(() => {
     return new Map(CLANS_DATA.map((c) => [c.id, c]));
   }, []);
@@ -44,12 +39,6 @@ export default function ScheduleClient() {
       return true;
     });
   }, [selectedDate, selectedCategory, selectedClan]);
-
-  const handleResetFilters = () => {
-    setSelectedDate('semua');
-    setSelectedCategory('semua');
-    setSelectedClan('semua');
-  };
 
   return (
     <section
@@ -90,11 +79,6 @@ export default function ScheduleClient() {
               className="w-full px-3 py-2.5 rounded-sm border border-[#444D56] bg-[#131B2E] text-[#E7ECF3] font-body text-base focus:outline-none focus:border-[#C3A372]"
             >
               <option value="semua">Semua Tanggal</option>
-              {uniqueDates.map((d) => (
-                <option key={d} value={d}>
-                  {d}
-                </option>
-              ))}
             </select>
           </div>
 
@@ -147,17 +131,18 @@ export default function ScheduleClient() {
 
       {/* Hasil Filter */}
       {filteredSchedule.length === 0 ? (
-        <div className="academic-frame rounded-sm p-8 text-center">
-          <p className="text-lg font-body text-[#9AA7B7] mb-4">
-            Tidak ada jadwal pertandingan yang sesuai dengan filter yang dipilih.
+        <div className="academic-frame rounded-sm p-8 sm:p-12 text-center">
+          <p className="text-base sm:text-lg font-body text-[#9AA7B7] mb-2">
+            Tidak ada jadwal pertandingan
           </p>
-          <button
-            type="button"
-            onClick={handleResetFilters}
-            className="px-5 py-2 rounded-sm border border-[#C3A372] text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-colors font-display text-xs uppercase tracking-widest"
+          <p
+            className="font-display text-2xl sm:text-3xl font-bold tracking-widest text-[#C3A372]"
+            style={{
+              textShadow: '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
+            }}
           >
-            Reset Filter
-          </button>
+            COMING SOON
+          </p>
         </div>
       ) : (
         <>
