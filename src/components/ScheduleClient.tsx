@@ -67,10 +67,7 @@ export default function ScheduleClient() {
         >
           Jadwal Pertandingan
         </h1>
-        <div className="w-36 gold-divider mx-auto my-4">
-          <span className="w-1.5 h-1.5 rotate-45 bg-[#C3A372]" />
-        </div>
-        <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
           Pantau jadwal laga, lokasi venue, serta pembaruan status dan skor pertandingan dari seluruh cabang PEKMA XII.
         </p>
       </header>

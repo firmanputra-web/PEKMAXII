@@ -78,20 +78,9 @@ export default function Hero() {
           </span>
         </h1>
 
-        {/* Pembatas Ornamen Geometris 4 Titik Spektrum */}
-        <div className="w-56 sm:w-72 gold-divider my-4">
-          <div className="flex items-center gap-1.5 px-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D5564C]" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#4C91BA]" />
-            <span className="w-2 h-2 rotate-45 border border-[#C3A372] bg-[#131B2E]" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#83965B]" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B5743C]" />
-          </div>
-        </div>
-
         {/* Brand Essence */}
-        <p className="font-body italic text-xl sm:text-2xl text-[#C3A372] tracking-wide max-w-2xl">
-          &ldquo;Different Strengths, One Light&rdquo;
+        <p className="font-body italic text-xl sm:text-2xl text-[#C3A372] tracking-wide max-w-2xl mt-4">
+          &ldquo;FORGED IN TRIALS, BOUND FOR ETERNITY&rdquo;
         </p>
 
         {/* Sub-keterangan Singkat (Tone of Voice: aktif, tegas, inklusif) */}

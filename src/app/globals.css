@@ -174,21 +174,6 @@ body::before {
   pointer-events: none;
 }
 
-.gold-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.gold-divider::before,
-.gold-divider::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: linear-gradient(90deg, transparent, rgba(195, 163, 114, 0.4), transparent);
-}
-
 /* 7. Scrollbar Halus & Text Selection */
 ::selection {
   background-color: rgba(195, 163, 114, 0.3);

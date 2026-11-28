@@ -78,10 +78,7 @@ export default function CompetitionsTeaser() {
         >
           3 Pilar Cabang Lomba
         </h2>
-        <div className="w-32 gold-divider mx-auto my-4">
-          <span className="w-1.5 h-1.5 rotate-45 bg-[#C3A372]" />
-        </div>
-        <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
           Tiga pilar utama ajang penempaan bakat tempat bertemunya gairah, dedikasi, dan
           kehormatan para kontingen.
         </p>

@@ -24,7 +24,7 @@ export default function Footer() {
           PEKMA XII: FORTIS SPECTRA
         </h2>
         <p className="font-body italic text-sm text-[#C3A372] mt-0.5">
-          &ldquo;Different Strengths, One Light&rdquo;
+          &ldquo;FORGED IN TRIALS, BOUND FOR ETERNITY&rdquo;
         </p>
 
         {/* Tautan Cepat */}
@@ -51,10 +51,6 @@ export default function Footer() {
             FAQ
           </Link>
         </nav>
-
-        <div className="w-48 gold-divider my-2">
-          <span className="w-1 h-1 rotate-45 bg-[#C3A372]" />
-        </div>
 
         <p className="text-xs text-[#9AA7B7]/80 font-body mt-2">
           Portal Informasi Resmi Pekan Mahasiswa XII &bull; Politeknik Keuangan Negara STAN

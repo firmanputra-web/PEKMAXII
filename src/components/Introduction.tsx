@@ -55,12 +55,8 @@ export default function Introduction() {
         >
           Tentang PEKMA XII
         </h2>
-        <div className="w-32 gold-divider mx-auto my-4">
-          <span className="w-1.5 h-1.5 rotate-45 bg-[#C3A372]" />
-        </div>
-
         {/* 2 Paragraf Narasi Resmi Fortis Spectra */}
-        <div className="space-y-4 text-left sm:text-center text-[#9AA7B7] font-body text-base sm:text-lg leading-relaxed">
+        <div className="space-y-4 text-left sm:text-center text-[#9AA7B7] font-body text-base sm:text-lg leading-relaxed mt-4">
           <p>
             <strong className="text-[#E7ECF3] font-semibold">PEKMA XII: Fortis Spectra</strong> menggambarkan sebuah Prisma Sihir Abadi yang menjadi simbol persatuan keberanian dan keberagaman bakat mahasiswa. Panggung kolaboratif ini mengajak kita mengenali kekuatan diri, mengembangkan potensi di bidang akademik, seni, dan olahraga, serta merayakan sportivitas.
           </p>

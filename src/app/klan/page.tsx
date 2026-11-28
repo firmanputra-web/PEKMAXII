@@ -25,10 +25,7 @@ export default function KlanPage() {
         >
           Profil 4 Klan
         </h1>
-        <div className="w-36 gold-divider mx-auto my-4">
-          <span className="w-1.5 h-1.5 rotate-45 bg-[#C3A372]" />
-        </div>
-        <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
           Empat klan merepresentasikan program studi di PKN STAN, bersaing dengan semangat
           sportivitas dan kehormatan yang setara dalam gelanggang PEKMA XII.
         </p>
@@ -43,9 +40,6 @@ export default function KlanPage() {
 
       {/* Spektrum Empat Kekuatan Menuju Satu Cahaya */}
       <div className="mt-14 max-w-4xl mx-auto">
-        <div className="w-32 gold-divider mx-auto mb-6">
-          <span className="w-1.5 h-1.5 rotate-45 bg-[#C3A372]" />
-        </div>
         <div className="academic-frame rounded-sm p-6 sm:p-8 text-center mb-6">
           <h2 className="font-display text-lg sm:text-2xl text-[#E7ECF3] font-bold tracking-wide mb-2">
             Spektrum Satu Cahaya
