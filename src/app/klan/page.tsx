@@ -41,10 +41,18 @@ export default function KlanPage() {
         ))}
       </div>
 
-      {/* Legenda Elemen */}
-      <div className="mt-14 max-w-3xl mx-auto">
+      {/* Spektrum Empat Kekuatan Menuju Satu Cahaya */}
+      <div className="mt-14 max-w-4xl mx-auto">
         <div className="w-32 gold-divider mx-auto mb-6">
           <span className="w-1.5 h-1.5 rotate-45 bg-[#C3A372]" />
+        </div>
+        <div className="academic-frame rounded-sm p-6 sm:p-8 text-center mb-6">
+          <h2 className="font-display text-lg sm:text-2xl text-[#E7ECF3] font-bold tracking-wide mb-2">
+            Spektrum Satu Cahaya
+          </h2>
+          <p className="font-body text-base sm:text-lg text-[#9AA7B7] max-w-2xl mx-auto leading-relaxed">
+            Setiap klan menjaga emblem dan energi elemennya sendiri—Api, Air, Tanah, dan Petir—yang berpadu dalam satu spektrum untuk menyalakan cahaya bersama di PEKMA XII.
+          </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {CLANS_DATA.map((clan) => (
@@ -57,15 +65,15 @@ export default function KlanPage() {
               }}
             >
               <span
-                className="block font-display text-sm font-bold tracking-wider mb-1"
+                className="block font-display text-base font-bold tracking-wider mb-1"
                 style={{ color: clan.secondaryColor }}
               >
                 {clan.name}
               </span>
-              <span className="block text-xs font-body text-[#9AA7B7]">
+              <span className="block text-base font-body text-[#9AA7B7]">
                 Emblem: {clan.emblem}
               </span>
-              <span className="block text-xs font-body text-[#9AA7B7]">
+              <span className="block text-base font-body text-[#9AA7B7]">
                 Elemen: {clan.element}
               </span>
             </div>

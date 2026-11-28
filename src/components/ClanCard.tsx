@@ -43,18 +43,63 @@ function FallbackEmblem({ clanId, color }: { clanId: Clan['id']; color: string }
   );
 }
 
+// Ornamen Grafis Elemen Tipis Sesuai Bahasa Grafis Elemen (Halaman 16)
+function ElementPattern({ clanId, color }: { clanId: Clan['id']; color: string }) {
+  if (clanId === 'solarix') {
+    // Api, bara, percikan, bentuk yang bergerak naik
+    return (
+      <svg className="absolute right-2 bottom-2 w-24 h-24 opacity-[0.09] pointer-events-none" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M50 88C50 88 28 66 28 46C28 30 42 18 50 10C58 18 72 30 72 46C72 66 50 88 50 88Z" stroke={color} strokeWidth="2" />
+        <path d="M50 76C50 76 38 62 38 49C38 39 46 31 50 26C54 31 62 39 62 49C62 62 50 76 50 76Z" stroke={color} strokeWidth="1.5" />
+        <circle cx="32" cy="24" r="2" fill={color} />
+        <circle cx="70" cy="28" r="1.5" fill={color} />
+      </svg>
+    );
+  }
+  if (clanId === 'patronix') {
+    // Gelombang, riak, pusaran, aliran air
+    return (
+      <svg className="absolute right-2 bottom-2 w-24 h-24 opacity-[0.1] pointer-events-none" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M12 58C24 44 38 44 50 58C62 72 76 72 88 58" stroke={color} strokeWidth="2" strokeLinecap="round" />
+        <path d="M12 42C24 28 38 28 50 42C62 56 76 56 88 42" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M22 74C32 64 42 64 52 74C62 84 72 84 82 74" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (clanId === 'vyridian') {
+    // Akar, batu, sulur, bentuk organik simetris
+    return (
+      <svg className="absolute right-2 bottom-2 w-24 h-24 opacity-[0.11] pointer-events-none" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M50 88V18" stroke={color} strokeWidth="2" strokeLinecap="round" />
+        <path d="M50 66C36 66 28 56 26 44C38 44 46 52 50 66Z" stroke={color} strokeWidth="1.5" />
+        <path d="M50 52C64 52 72 42 74 30C62 30 54 38 50 52Z" stroke={color} strokeWidth="1.5" />
+        <path d="M36 86H64" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  // Levastra: Petir, kilatan, garis bercabang
+  return (
+    <svg className="absolute right-2 bottom-2 w-24 h-24 opacity-[0.1] pointer-events-none" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M56 12L30 52H50L42 88L72 44H52L56 12Z" stroke={color} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M68 24L78 16M24 72L16 80" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function ClanCard({ clan }: ClanCardProps) {
   const [imageError, setImageError] = useState(false);
 
   return (
     <article
-      className="relative flex flex-col justify-between rounded-sm p-5 sm:p-6 transition-all duration-300 group academic-frame"
+      className="relative flex flex-col justify-between rounded-sm p-5 sm:p-6 transition-all duration-300 group academic-frame overflow-hidden"
       style={{
         borderTopWidth: '3px',
         borderTopColor: clan.secondaryColor,
       }}
     >
-      <div>
+      <ElementPattern clanId={clan.id} color={clan.secondaryColor} />
+
+      <div className="relative z-10">
         {/* Emblem & Elemen Badge Kecil */}
         <div className="flex items-center justify-between gap-2 mb-4">
           <span
