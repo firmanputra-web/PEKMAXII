@@ -194,3 +194,23 @@ body::before {
 ::-webkit-scrollbar-thumb:hover {
   background: #C3A372;
 }
+
+/* 8. Animasi Mengambang Halus untuk Logo Klan */
+@keyframes clan-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-clan-float {
+  animation: clan-float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-clan-float {
+    animation: none;
+  }
+}

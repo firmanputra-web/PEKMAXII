@@ -16,10 +16,10 @@ export default function ClanSection() {
           id="heading-klan"
           className="font-display text-[39px] sm:text-[51px] text-[#E7ECF3] font-bold tracking-wide"
           style={{
-            textShadow: '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
+            textShadow: '0 0 4px rgba(246, 224, 166, 0.75), 0 0 12px rgba(195, 163, 114, 0.5)',
           }}
         >
-          THE CLANS
+          🎯THE CLANS🎯
         </h2>
       </div>
 
