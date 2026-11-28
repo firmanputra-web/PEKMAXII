@@ -55,12 +55,16 @@ export default function FaqClient() {
                 <h3 className="font-display text-xl text-[#E7ECF3] font-bold tracking-wide">
                   {channel.label}
                 </h3>
-                <p className="text-base font-body text-[#C3A372] mt-1">
-                  {channel.handle}
-                </p>
-                <p className="text-base font-body text-[#9AA7B7] mt-2 leading-relaxed">
-                  {channel.description}
-                </p>
+                {channel.handle && (
+                  <p className="text-base font-body text-[#C3A372] mt-1">
+                    {channel.handle}
+                  </p>
+                )}
+                {channel.description && (
+                  <p className="text-base font-body text-[#9AA7B7] mt-2 leading-relaxed">
+                    {channel.description}
+                  </p>
+                )}
               </div>
 
               <div className="mt-6 pt-4 border-t border-[#444D56]/40">
@@ -76,6 +80,18 @@ export default function FaqClient() {
                     </span>
                     <span aria-hidden="true">↗</span>
                   </a>
+                ) : channel.type === 'whatsapp' ? (
+                  <div className="grid grid-cols-2 gap-3">
+                    {WHATSAPP_CONTACTS.map((name) => (
+                      <div
+                        key={name}
+                        className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-sm border border-[#C3A372]/60 bg-[#131B2E] text-[#C3A372] font-display text-xs sm:text-sm uppercase tracking-widest font-semibold"
+                      >
+                        <PhoneIcon />
+                        <span>{name}</span>
+                      </div>
+                    ))}
+                  </div>
                 ) : (
                   <span className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 rounded-sm border border-[#444D56] bg-[#131B2E]/60 text-[#9AA7B7] font-display text-xs sm:text-sm uppercase tracking-widest cursor-not-allowed">
                     Coming Soon
