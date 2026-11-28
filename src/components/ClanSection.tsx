@@ -31,16 +31,8 @@ export default function ClanSection() {
         ))}
       </div>
 
-      {/* Spektrum Empat Kekuatan Menuju Satu Cahaya */}
+      {/* Ringkasan Emblem & Elemen 4 Klan */}
       <div className="mt-12 sm:mt-16 max-w-4xl mx-auto">
-        <div className="academic-frame rounded-sm p-6 sm:p-8 text-center mb-6">
-          <h3 className="font-display text-lg sm:text-2xl text-[#E7ECF3] font-bold tracking-wide mb-2">
-            Spektrum Satu Cahaya
-          </h3>
-          <p className="font-body text-base sm:text-lg text-[#9AA7B7] max-w-2xl mx-auto leading-relaxed">
-            Setiap klan menjaga emblem dan energi elemennya sendiri—Api, Air, Tanah, dan Petir—yang berpadu dalam satu spektrum untuk menyalakan cahaya bersama di PEKMA XII.
-          </p>
-        </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {CLANS_DATA.map((clan) => (
             <div
