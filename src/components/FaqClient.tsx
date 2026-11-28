@@ -1,6 +1,9 @@
 import { CONTACT_CHANNELS } from '@/data/faq';
 
-const WHATSAPP_CONTACTS = ['Awan', 'Willman'] as const;
+const WHATSAPP_CONTACTS = [
+  { name: 'Awan', href: 'https://wa.me/6281540946579' },
+  { name: 'Willman', href: 'https://wa.me/6282273898389' },
+] as const;
 
 function PhoneIcon() {
   return (
@@ -109,14 +112,17 @@ export default function FaqClient() {
                   </a>
                 ) : channel.type === 'whatsapp' ? (
                   <div className="grid grid-cols-2 gap-3">
-                    {WHATSAPP_CONTACTS.map((name) => (
-                      <div
-                        key={name}
-                        className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-[#131B2E] text-white font-display text-xs sm:text-sm uppercase tracking-widest font-semibold"
+                    {WHATSAPP_CONTACTS.map((contact) => (
+                      <a
+                        key={contact.name}
+                        href={contact.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs sm:text-sm uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
                       >
                         <PhoneIcon />
-                        <span>{name}</span>
-                      </div>
+                        <span>{contact.name}</span>
+                      </a>
                     ))}
                   </div>
                 ) : (
