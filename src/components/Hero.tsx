@@ -74,7 +74,7 @@ export default function Hero() {
             PEKMA XII
           </span>
           <span className="font-display text-[21px] sm:text-[33px] md:text-[45px] text-[#E7ECF3] tracking-[0.16em] font-semibold mt-1">
-            AETERNA FATI TENTATIO
+            ~AETERNA FATI TENTATIO~
           </span>
         </h1>
 
