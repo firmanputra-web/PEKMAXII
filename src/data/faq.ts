@@ -56,8 +56,8 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'wa-panitia',
     label: 'WhatsApp Narahubung Panitia',
-    handle: 'Segera Hadir (Nomor Resmi Belum Ditautkan)',
-    description: 'Layanan informasi jadwal, venue, dan koordinasi suporter (08.00 – 20.00 WIB).',
+    handle: '',
+    description: '',
     href: '',
     type: 'whatsapp',
   },
