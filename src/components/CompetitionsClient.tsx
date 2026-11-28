@@ -15,6 +15,72 @@ function isValidMainCategory(value: string | null): value is MainCategory {
   return value === 'akademik' || value === 'olahraga' || value === 'seni';
 }
 
+function TrophyIcon() {
+  return (
+    <svg
+      className="inline-block w-[0.95em] h-[0.95em] align-middle shrink-0"
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="trophyGold" x1="16" y1="8" x2="48" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFF2B2" />
+          <stop offset="35%" stopColor="#F5C451" />
+          <stop offset="75%" stopColor="#D4942A" />
+          <stop offset="100%" stopColor="#9C6514" />
+        </linearGradient>
+        <linearGradient id="trophyRim" x1="14" y1="8" x2="50" y2="12" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#C98A24" />
+          <stop offset="40%" stopColor="#FFE999" />
+          <stop offset="100%" stopColor="#A66B16" />
+        </linearGradient>
+        <linearGradient id="trophyPlaque" x1="20" y1="45" x2="44" y2="55" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#F7CE68" />
+          <stop offset="50%" stopColor="#E0A538" />
+          <stop offset="100%" stopColor="#B87B1E" />
+        </linearGradient>
+      </defs>
+      {/* Left & Right Handles */}
+      <path
+        d="M16 14H10C8 14 7 15.5 7.5 18C8.5 23.5 12 28 18 29"
+        stroke="url(#trophyGold)"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M48 14H54C56 14 57 15.5 56.5 18C55.5 23.5 52 28 46 29"
+        stroke="url(#trophyGold)"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      {/* Cup Body */}
+      <path
+        d="M15 11H49C49 26 42 36 32 37C22 36 15 26 15 11Z"
+        fill="url(#trophyGold)"
+        stroke="#8C5810"
+        strokeWidth="1"
+      />
+      {/* Top Rim */}
+      <rect x="13" y="8" width="38" height="4.5" rx="2.25" fill="url(#trophyRim)" stroke="#8C5810" strokeWidth="0.8" />
+      {/* Stem */}
+      <rect x="29" y="36" width="6" height="6" fill="url(#trophyGold)" stroke="#8C5810" strokeWidth="0.8" />
+      <ellipse cx="32" cy="43" rx="9" ry="2.2" fill="url(#trophyGold)" stroke="#8C5810" strokeWidth="0.8" />
+      {/* Wooden Base */}
+      <rect x="19" y="44" width="26" height="11" rx="1" fill="#A64D24" stroke="#6E2E10" strokeWidth="1" />
+      <rect x="14" y="54.5" width="36" height="4" rx="1" fill="#8C3D19" stroke="#5C240B" strokeWidth="1" />
+      {/* Gold Plaque & Star */}
+      <rect x="21.5" y="46" width="21" height="7" rx="0.8" fill="url(#trophyPlaque)" stroke="#8C5810" strokeWidth="0.6" />
+      <path
+        d="M32 46.8L33.1 49L35.5 49.3L33.7 51L34.2 53.4L32 52.2L29.8 53.4L30.3 51L28.5 49.3L30.9 49L32 46.8Z"
+        fill="#A66B16"
+        stroke="#FFF0B3"
+        strokeWidth="0.4"
+      />
+    </svg>
+  );
+}
+
 export default function CompetitionsClient() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -74,12 +140,14 @@ export default function CompetitionsClient() {
         </span>
         <h1
           id="heading-cabang-lomba"
-          className="font-display text-[39px] sm:text-[51px] text-[#E7ECF3] font-bold tracking-wide"
+          className="font-display text-[39px] sm:text-[51px] text-[#E7ECF3] font-bold tracking-wide inline-flex items-center justify-center gap-2 sm:gap-3"
           style={{
             textShadow: '0 0 4px rgba(246, 224, 166, 0.75), 0 0 12px rgba(195, 163, 114, 0.5)',
           }}
         >
-          🏆CABANG LOMBA🏆
+          <TrophyIcon />
+          <span>CABANG LOMBA</span>
+          <TrophyIcon />
         </h1>
         <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
           Pilih cabang utama dan kategori di bawah untuk melihat jadwal pelaksanaan, lokasi venue, serta dokumen guidebook resmi masing-masing mata lomba.
