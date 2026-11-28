@@ -66,7 +66,7 @@ export default function CompetitionsTeaser() {
     <section
       id="lomba"
       aria-labelledby="heading-lomba"
-      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-[#444D56]/50"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
     >
       <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
         <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">

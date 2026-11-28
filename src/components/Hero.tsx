@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section
       aria-label="Hero PEKMA XII: Fortis Spectra"
-      className="relative min-h-[88vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-hidden border-b border-[#444D56]/50"
+      className="relative min-h-[88vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-hidden"
     >
       {/* Ilustrasi Geometris Simetris: Prisma Sihir Abadi & Konvergensi 4 Elemen */}
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center -z-10" aria-hidden="true">

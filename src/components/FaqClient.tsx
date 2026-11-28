@@ -94,7 +94,7 @@ export default function FaqClient() {
       </div>
 
       {/* Seksi Narahubung Panitia */}
-      <section aria-labelledby="heading-narahubung" className="pt-8 border-t border-[#444D56]/50">
+      <section aria-labelledby="heading-narahubung" className="pt-8">
         <div className="text-center mb-8">
           <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
             Layanan Informasi Resmi

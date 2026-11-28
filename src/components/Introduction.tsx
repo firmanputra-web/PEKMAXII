@@ -42,7 +42,7 @@ export default function Introduction() {
     <section
       id="pengenalan"
       aria-labelledby="heading-pengenalan"
-      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-[#444D56]/50"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
     >
       {/* Header Seksi Pengenalan */}
       <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">

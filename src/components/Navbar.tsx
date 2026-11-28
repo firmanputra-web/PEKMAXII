@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -21,10 +21,39 @@ const NAV_ITEMS: NavItem[] = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [homeActiveHref, setHomeActiveHref] = useState<string>('/');
   const pathname = usePathname();
 
+  // Scroll-spy di halaman Beranda agar indikator emas header bergeser mengikuti bagian yang dilihat
+  useEffect(() => {
+    if (pathname !== '/') return;
+
+    const handleScroll = () => {
+      const klanEl = document.getElementById('klan');
+      const lombaEl = document.getElementById('lomba');
+      const offset = 160;
+
+      if (lombaEl && lombaEl.getBoundingClientRect().top <= offset) {
+        setHomeActiveHref('/lomba');
+      } else if (klanEl && klanEl.getBoundingClientRect().top <= offset) {
+        setHomeActiveHref('/klan');
+      } else {
+        setHomeActiveHref('/');
+      }
+    };
+
+    const initTimer = setTimeout(handleScroll, 0);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      clearTimeout(initTimer);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [pathname]);
+
+  const activeHref = pathname === '/' ? homeActiveHref : pathname;
+
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#444D56]/80 bg-[#131B2E]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full bg-[#0B101D]/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.35)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           
@@ -57,7 +86,7 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-3" aria-label="Navigasi Utama">
             {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive = activeHref === item.href;
               return (
                 <Link
                   key={item.name}
@@ -69,7 +98,7 @@ export default function Navbar() {
                 >
                   <span>{item.name}</span>
                   <span
-                    className={`absolute bottom-0 left-3 right-3 h-[1px] bg-[#C3A372] transition-transform duration-300 origin-center ${
+                    className={`absolute bottom-0 left-3 right-3 h-[2px] bg-[#C3A372] transition-transform duration-300 origin-center ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -121,7 +150,7 @@ export default function Navbar() {
             </p>
           </div>
           {NAV_ITEMS.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive = activeHref === item.href;
             return (
               <Link
                 key={item.name}
@@ -130,8 +159,8 @@ export default function Navbar() {
                 aria-current={isActive ? 'page' : undefined}
                 className={`block px-3 py-2.5 rounded text-[17px] transition-colors font-body ${
                   isActive
-                    ? 'text-[#C3A372] bg-[#131B2E] border-l-2 border-[#C3A372]'
-                    : 'text-[#E7ECF3] hover:text-[#C3A372] hover:bg-[#131B2E]'
+                    ? 'text-[#C3A372] bg-[#0B101D] border-l-2 border-[#C3A372]'
+                    : 'text-[#E7ECF3] hover:text-[#C3A372] hover:bg-[#0B101D]'
                 }`}
               >
                 {item.name}

@@ -7,7 +7,7 @@ export default function Footer() {
   const year = FOOTER_YEAR;
 
   return (
-    <footer className="w-full border-t border-[#444D56] bg-[#101726] text-[#9AA7B7] py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="w-full bg-[#0B101D] text-[#9AA7B7] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
         {/* Monogram Lockup */}
         <div className="relative w-11 h-11 mb-3">
