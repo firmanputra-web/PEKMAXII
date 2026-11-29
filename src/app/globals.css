@@ -232,7 +232,7 @@ body::before {
 
 .animate-splash-reveal {
   clip-path: inset(0 100% 0 0);
-  animation: splash-reveal 3.3s cubic-bezier(0.12, 0.72, 0.18, 1) forwards;
+  animation: splash-reveal 3.3s linear forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
