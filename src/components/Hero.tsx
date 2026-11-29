@@ -8,51 +8,18 @@ export default function Hero() {
       aria-label="Hero PEKMA XII: Fortis Spectra"
       className="relative min-h-[88vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-hidden"
     >
-      {/* Ilustrasi Geometris Simetris: Prisma Sihir Abadi & Konvergensi 4 Elemen */}
-      <div className="absolute inset-0 pointer-events-none flex items-center justify-center -z-10" aria-hidden="true">
-        <svg
-          viewBox="0 0 800 800"
-          className="w-[540px] h-[540px] sm:w-[760px] sm:h-[760px] opacity-40"
-          fill="none"
-        >
-          {/* Bingkai Akademik Luar */}
-          <circle cx="400" cy="400" r="340" stroke="#444D56" strokeWidth="1" strokeDasharray="6 6" />
-          <circle cx="400" cy="400" r="280" stroke="#C3A372" strokeOpacity="0.35" strokeWidth="1" />
-          <rect
-            x="202"
-            y="202"
-            width="396"
-            height="396"
-            transform="rotate(45 400 400)"
-            stroke="#C3A372"
-            strokeOpacity="0.28"
-            strokeWidth="1"
-          />
-          <rect
-            x="240"
-            y="240"
-            width="320"
-            height="320"
-            stroke="#444D56"
-            strokeOpacity="0.6"
-            strokeWidth="1"
-          />
-
-          {/* 4 Aliran Spektrum Elemen Menuju Satu Pusat Cahaya */}
-          <line x1="90" y1="90" x2="360" y2="360" stroke="#D5564C" strokeOpacity="0.55" strokeWidth="1.5" />
-          <line x1="710" y1="90" x2="440" y2="360" stroke="#4C91BA" strokeOpacity="0.55" strokeWidth="1.5" />
-          <line x1="90" y1="710" x2="360" y2="440" stroke="#83965B" strokeOpacity="0.55" strokeWidth="1.5" />
-          <line x1="710" y1="710" x2="440" y2="440" stroke="#B5743C" strokeOpacity="0.55" strokeWidth="1.5" />
-
-          {/* Titik Energi 4 Klan */}
-          <circle cx="150" cy="150" r="4" fill="#D5564C" fillOpacity="0.7" />
-          <circle cx="650" cy="150" r="4" fill="#4C91BA" fillOpacity="0.7" />
-          <circle cx="150" cy="650" r="4" fill="#83965B" fillOpacity="0.7" />
-          <circle cx="650" cy="650" r="4" fill="#B5743C" fillOpacity="0.7" />
-
-          {/* Prisma Pusat Cahaya */}
-          <polygon points="400,320 480,400 400,480 320,400" stroke="#C3A372" strokeOpacity="0.5" strokeWidth="1.2" />
-        </svg>
+      {/* Latar Belakang Ilustrasi Kastil (Khusus Hero Section) */}
+      <div className="absolute inset-0 pointer-events-none -z-10" aria-hidden="true">
+        <Image
+          src="/images/hero-castle-bg.jpg"
+          alt=""
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#131B2E]/25 via-[#131B2E]/10 to-[#131B2E]" />
       </div>
 
       <div className="max-w-4xl mx-auto flex flex-col items-center z-10">
