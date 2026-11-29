@@ -1,0 +1,48 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
+
+export default function SplashScreen() {
+  const [isFadingOut, setIsFadingOut] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => {
+      setIsFadingOut(true);
+    }, 2500);
+
+    const removeTimer = setTimeout(() => {
+      setIsVisible(false);
+    }, 3000);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
+  }, []);
+
+  if (!isVisible) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#131B2E] transition-opacity duration-500 ${
+        isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      }`}
+    >
+      <div className="relative w-36 h-36 sm:w-44 sm:h-44">
+        <div className="relative w-full h-full animate-splash-reveal">
+          <Image
+            src="/images/pekma-logo.svg"
+            alt="Logo PEKMA XII"
+            fill
+            sizes="(max-width: 640px) 144px, 176px"
+            className="object-contain"
+            priority
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

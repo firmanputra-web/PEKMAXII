@@ -214,3 +214,30 @@ body::before {
     animation: none;
   }
 }
+
+/* 9. Animasi Loading Reveal Logo PEKMA XII (Kiri ke Kanan) */
+@keyframes splash-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.25;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+.animate-splash-reveal {
+  clip-path: inset(0 100% 0 0);
+  animation: splash-reveal 2.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-splash-reveal {
+    clip-path: inset(0 0% 0 0);
+    animation: none;
+  }
+}

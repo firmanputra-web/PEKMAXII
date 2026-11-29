@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import SplashScreen from '@/components/SplashScreen';
 
 export const metadata: Metadata = {
   title: 'PEKMA XII: Fortis Spectra | Portal Resmi',
@@ -26,6 +27,7 @@ export default function RootLayout({
   return (
     <html lang="id" className="scroll-smooth">
       <body className="min-h-screen flex flex-col bg-[#131B2E] text-[#E7ECF3] antialiased">
+        <SplashScreen />
         <Navbar />
         <main className="flex-1 w-full" id="main-content">
           {children}
