@@ -241,3 +241,26 @@ body::before {
     animation: none;
   }
 }
+
+/* 10. Animasi Kilauan Bintang Naik-Turun di Hero */
+@keyframes star-float-twinkle {
+  0%, 100% {
+    transform: translateY(0px) scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-6px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-star-twinkle {
+  animation: star-float-twinkle var(--star-duration, 4.5s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-star-twinkle {
+    animation: none;
+    opacity: 0.75;
+  }
+}
