@@ -5,7 +5,7 @@ import CompetitionsClient from '@/components/CompetitionsClient';
 export const metadata: Metadata = {
   title: 'Cabang Lomba | PEKMA XII: Fortis Spectra',
   description:
-    'Daftar lengkap 25 mata lomba PEKMA XII: Fortis Spectra pada bidang Akademik, Olahraga, dan Seni.',
+    'Daftar lengkap 24 mata lomba PEKMA XII: Fortis Spectra pada bidang Akademik, Olahraga, dan Seni.',
 };
 
 export default function LombaPage() {
