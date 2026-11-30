@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import CountdownTimer from './CountdownTimer';
-import Link from 'next/link';
 
 interface HeroStar {
   top: string;
@@ -144,22 +143,6 @@ export default function Hero() {
 
         {/* Komponen Countdown Timer */}
         <CountdownTimer />
-
-        {/* Navigasi Aksi Cepat */}
-        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mt-4 w-full sm:w-auto">
-          <Link
-            href="/#klan"
-            className="w-full sm:w-auto px-7 py-3 rounded-sm border border-[#C3A372] bg-[#1B243B] text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-all font-display text-sm tracking-wider font-semibold text-center"
-          >
-            Mengenal 4 Klan
-          </Link>
-          <Link
-            href="/lomba"
-            className="w-full sm:w-auto px-7 py-3 rounded-sm border border-[#444D56] bg-transparent text-[#E7ECF3] hover:border-[#C3A372]/60 hover:text-[#C3A372] transition-colors font-display text-sm tracking-wider text-center"
-          >
-            Jelajahi Cabang Lomba
-          </Link>
-        </div>
       </div>
     </section>
   );

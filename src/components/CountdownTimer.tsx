@@ -49,14 +49,15 @@ export default function CountdownTimer({ targetDate }: { targetDate?: string }) 
     { label: 'Seconds', value: timeLeft ? timeLeft.seconds : null },
   ];
 
+  const isStarted =
+    timeLeft !== null &&
+    timeLeft.days === 0 &&
+    timeLeft.hours === 0 &&
+    timeLeft.minutes === 0 &&
+    timeLeft.seconds === 0;
+
   return (
     <div className="w-full flex flex-col items-center my-6 px-2" aria-label="Hitung Mundur Hari-H PEKMA XII">
-      <div className="text-center mb-2.5">
-        <span className="text-xs uppercase tracking-[0.2em] text-[#C3A372] font-display">
-          Menuju Hari-H Pembukaan
-        </span>
-      </div>
-
       {/* Tabung Horizontal Tunggal */}
       <div className="relative inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2.5 gap-y-1 sm:gap-x-5 rounded-full bg-[#131B2E]/95 border border-[#444D56] px-5 py-2.5 sm:px-8 sm:py-3.5 shadow-lg max-w-full">
         {/* Garis Horizontal Emas di Tepi Garis Bagian Atas */}
@@ -80,6 +81,17 @@ export default function CountdownTimer({ targetDate }: { targetDate?: string }) 
             </span>
           </div>
         ))}
+      </div>
+
+      <div className="text-center mt-3">
+        <span
+          className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#C3A372] font-display"
+          style={{
+            textShadow: '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
+          }}
+        >
+          {isStarted ? 'Event has started!' : 'Menuju Hari-H Pembukaan'}
+        </span>
       </div>
     </div>
   );
