@@ -9,12 +9,14 @@ interface TimeLeft {
   seconds: number;
 }
 
+const DEFAULT_TARGET_ISO = '2027-01-08T00:00:00+07:00';
+
 export default function CountdownTimer({ targetDate }: { targetDate?: string }) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
-    // Tanggal default Hari-H PEKMA XII: Fortis Spectra
-    const eventTime = targetDate ? new Date(targetDate).getTime() : new Date('2026-12-12T08:00:00+07:00').getTime();
+    // Target hitung mundur resmi: 8 Januari 2027 pukul 00.00 WIB
+    const eventTime = targetDate ? new Date(targetDate).getTime() : new Date(DEFAULT_TARGET_ISO).getTime();
 
     const calculateTime = () => {
       const now = Date.now();
@@ -40,46 +42,40 @@ export default function CountdownTimer({ targetDate }: { targetDate?: string }) 
     };
   }, [targetDate]);
 
-  if (!timeLeft) {
-    return (
-      <div className="w-full max-w-xl mx-auto grid grid-cols-4 gap-2 sm:gap-4 my-6 opacity-60">
-        {['Hari', 'Jam', 'Menit', 'Detik'].map((unit, idx) => (
-          <div
-            key={idx}
-            className="academic-frame rounded-sm p-2 sm:p-3 text-center border border-[#444D56]"
-          >
-            <span className="block font-display text-xl sm:text-3xl text-[#C3A372]">--</span>
-            <span className="text-[11px] sm:text-xs tracking-widest text-[#9AA7B7] uppercase font-body">{unit}</span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  const units: { label: string; value: number }[] = [
-    { label: 'Hari', value: timeLeft.days },
-    { label: 'Jam', value: timeLeft.hours },
-    { label: 'Menit', value: timeLeft.minutes },
-    { label: 'Detik', value: timeLeft.seconds },
+  const units: { label: string; value: number | null }[] = [
+    { label: 'Days', value: timeLeft ? timeLeft.days : null },
+    { label: 'Hours', value: timeLeft ? timeLeft.hours : null },
+    { label: 'Minutes', value: timeLeft ? timeLeft.minutes : null },
+    { label: 'Seconds', value: timeLeft ? timeLeft.seconds : null },
   ];
 
   return (
-    <div className="w-full max-w-xl mx-auto my-6" aria-label="Hitung Mundur Hari-H PEKMA XII">
-      <div className="text-center mb-2">
+    <div className="w-full flex flex-col items-center my-6 px-2" aria-label="Hitung Mundur Hari-H PEKMA XII">
+      <div className="text-center mb-2.5">
         <span className="text-xs uppercase tracking-[0.2em] text-[#C3A372] font-display">
           Menuju Hari-H Pembukaan
         </span>
       </div>
-      <div className="grid grid-cols-4 gap-2 sm:gap-4">
-        {units.map((item, idx) => (
-          <div
-            key={idx}
-            className="academic-frame rounded-sm p-2.5 sm:p-4 text-center border border-[#444D56] hover:border-[#C3A372]/40 transition-colors"
-          >
-            <span className="block font-display text-2xl sm:text-4xl text-[#E7ECF3] tracking-wider">
-              {String(item.value).padStart(2, '0')}
+
+      {/* Tabung Horizontal Tunggal */}
+      <div className="relative inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2.5 gap-y-1 sm:gap-x-5 rounded-full bg-[#131B2E]/95 border border-[#444D56] px-5 py-2.5 sm:px-8 sm:py-3.5 shadow-lg max-w-full">
+        {/* Garis Horizontal Emas di Tepi Garis Bagian Atas */}
+        <span
+          aria-hidden="true"
+          className="absolute -top-[1px] left-1/2 -translate-x-1/2 w-12 h-[2px] bg-[#C3A372] opacity-80 pointer-events-none"
+        />
+
+        {units.map((item) => (
+          <div key={item.label} className="inline-flex items-baseline gap-1 sm:gap-1.5 whitespace-nowrap">
+            <span
+              className="font-display font-bold text-[15px] sm:text-xl md:text-2xl text-white tabular-nums"
+              style={{
+                textShadow: '0 0 6px rgba(255, 255, 255, 0.85), 0 0 12px rgba(255, 255, 255, 0.45)',
+              }}
+            >
+              {item.value === null ? '--' : item.value}
             </span>
-            <span className="block mt-1 text-[11px] sm:text-xs tracking-widest text-[#9AA7B7] uppercase font-body">
+            <span className="font-body text-[13px] sm:text-base md:text-lg text-[#E7ECF3]/90">
               {item.label}
             </span>
           </div>
