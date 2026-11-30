@@ -15,7 +15,7 @@ const TRACKS: CompetitionTrack[] = [
     title: 'Cabang Akademik',
     tagline: 'Asah Daya Pikir & Ketajaman Intelek',
     icon: '⚜',
-    count: '4 Mata Lomba',
+    count: '5 Mata Lomba',
     description:
       'Ajang pembuktian kapasitas analitis dan penalaran kritis mahasiswa dalam kompetisi debat, riset, dan adu wawasan perpajakan serta keuangan negara.',
   },

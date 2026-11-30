@@ -70,7 +70,7 @@ export default function CompetitionsClient() {
       {/* Header Halaman */}
       <header className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
         <span className="text-[15px] uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
-          24 Mata Lomba Resmi
+          25 Mata Lomba Resmi
         </span>
         <h1
           id="heading-cabang-lomba"

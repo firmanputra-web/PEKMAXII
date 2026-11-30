@@ -22,7 +22,7 @@ export interface Competition {
 }
 
 export const MAIN_TABS: { id: MainCategory; label: string; subtitle: string }[] = [
-  { id: 'akademik', label: 'Akademik', subtitle: '4 Mata Lomba' },
+  { id: 'akademik', label: 'Akademik', subtitle: '5 Mata Lomba' },
   { id: 'olahraga', label: 'Olahraga', subtitle: '11 Mata Lomba' },
   { id: 'seni', label: 'Seni', subtitle: '9 Mata Lomba' },
 ];
@@ -34,7 +34,7 @@ export const SUB_FILTERS: Record<MainCategory, SubCategory[]> = {
 };
 
 export const COMPETITIONS_DATA: Competition[] = [
-  // ======================== AKADEMIK (4) ========================
+  // ======================== AKADEMIK (5) ========================
   {
     id: 'vov',
     name: 'Voice of Vision (VoV)',
@@ -48,8 +48,20 @@ export const COMPETITIONS_DATA: Competition[] = [
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
+    id: 'innovation-ideas',
+    name: 'Innovation & Growth in New Ideas',
+    mainCategory: 'akademik',
+    subCategory: 'General',
+    shortDesc:
+      'Kompetisi pengembangan ide kreatif dan solusi inovatif yang berfokus pada pemecahan masalah nyata serta pertumbuhan gagasan berkelanjutan.',
+    dateTime: 'Minggu, 13 Desember 2026 • 08.30 – 14.30 WIB',
+    venue: 'Ruang Rapat Gedung B PKN STAN',
+    guidebookUrl: '#guidebook-innovation-ideas',
+    bracketStatus: 'Bagan pertandingan akan segera diperbarui',
+  },
+  {
     id: 'ignite',
-    name: 'Innovation & Growth in New Ideas, Technology & Entrepreneurship (IGNITE)',
+    name: 'Technology & Entrepreneurship (IGNITE)',
     mainCategory: 'akademik',
     subCategory: 'General',
     shortDesc:
