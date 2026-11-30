@@ -8,18 +8,18 @@ export default function Hero() {
       aria-label="Hero PEKMA XII: Fortis Spectra"
       className="relative min-h-[88vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-hidden"
     >
-      {/* Latar Belakang Ilustrasi Kastil (Khusus Hero Section) */}
+      {/* Latar Gambar Kastil Malam Khusus Bagian Hero */}
       <div className="absolute inset-0 pointer-events-none -z-10" aria-hidden="true">
         <Image
-          src="/images/hero-castle-bg.jpg"
+          src="/images/hero-bg.jpg"
           alt=""
           fill
           priority
-          unoptimized
+          quality={95}
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#131B2E]/25 via-[#131B2E]/10 to-[#131B2E]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#131B2E]/35 via-[#131B2E]/20 to-[#131B2E]" />
       </div>
 
       <div className="max-w-4xl mx-auto flex flex-col items-center z-10">
