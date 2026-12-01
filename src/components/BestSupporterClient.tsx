@@ -225,18 +225,61 @@ export default function BestSupporterClient() {
           >
             Pilih Mata Lomba / Rangkaian Acara
           </label>
-          <select
-            id="select-lomba-supporter"
-            value={activeCompetition?.id || ''}
-            onChange={(e) => setSelectedCompId(e.target.value)}
-            className="w-full px-4 py-3 rounded-sm border border-[#444D56] bg-[#1B243B] text-[#E7ECF3] font-body text-base sm:text-lg focus:outline-none focus:border-[#C3A372]"
-          >
-            {filteredCompetitions.map((comp) => (
-              <option key={comp.id} value={comp.id}>
-                [{comp.category}] {comp.competitionName}
-              </option>
-            ))}
-          </select>
+          <div className={`relative rounded-sm ${selectedCompId ? 'p-[3px]' : ''}`}>
+            {selectedCompId && (
+              <>
+                {/* Pendaran Kilauan Cahaya Putih Halus */}
+                <div
+                  className="absolute -inset-[2px] rounded-[6px] overflow-hidden blur-[4px] opacity-80 pointer-events-none z-0"
+                  aria-hidden="true"
+                >
+                  <div
+                    className="absolute left-1/2 top-1/2 w-[240%] aspect-square animate-border-glint"
+                    style={{
+                      background:
+                        'conic-gradient(from 0deg, transparent 0deg, transparent 275deg, rgba(255,255,255,0.3) 310deg, #ffffff 342deg, rgba(255,255,255,0.85) 354deg, transparent 360deg)',
+                    }}
+                  />
+                </div>
+
+                {/* Garis Tepi Biru Tua Gelap (#131B2E) + Kilauan Cahaya Putih Mengelilingi */}
+                <div
+                  className="absolute inset-0 rounded-sm overflow-hidden pointer-events-none z-[1]"
+                  aria-hidden="true"
+                >
+                  <div className="absolute inset-0 bg-[#131B2E]" />
+                  <div
+                    className="absolute left-1/2 top-1/2 w-[240%] aspect-square animate-border-glint"
+                    style={{
+                      background:
+                        'conic-gradient(from 0deg, transparent 0deg, transparent 275deg, rgba(255,255,255,0.3) 310deg, #ffffff 342deg, rgba(255,255,255,0.85) 354deg, transparent 360deg)',
+                    }}
+                  />
+                </div>
+              </>
+            )}
+
+            <select
+              id="select-lomba-supporter"
+              value={activeCompetition?.id || ''}
+              onChange={(e) => setSelectedCompId(e.target.value)}
+              className={`relative z-10 w-full px-4 py-3 font-body text-base sm:text-lg focus:outline-none transition-colors ${
+                selectedCompId
+                  ? 'rounded-[2px] bg-[#C3A372] text-[#131B2E] font-semibold'
+                  : 'rounded-sm border border-[#444D56] bg-[#1B243B] text-[#E7ECF3] focus:border-[#C3A372]'
+              }`}
+            >
+              {filteredCompetitions.map((comp) => (
+                <option
+                  key={comp.id}
+                  value={comp.id}
+                  className="bg-[#1B243B] text-[#E7ECF3]"
+                >
+                  [{comp.category}] {comp.competitionName}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       )}
 

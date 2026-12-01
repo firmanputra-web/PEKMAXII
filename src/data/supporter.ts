@@ -31,41 +31,66 @@ export interface CompetitionSupporterSummary {
 export const GOOGLE_SHEETS_CSV_URL: string =
   process.env.NEXT_PUBLIC_GOOGLE_SHEETS_CSV_URL || '';
 
+const DEFAULT_COMPETITIONS: { category: SupporterCategory; name: string }[] = [
+  // Opening
+  { category: 'Opening', name: 'Opening Ceremony PEKMA XII' },
+
+  // Akademik (4)
+  { category: 'Akademik', name: 'Voice of Vision (VoV)' },
+  {
+    category: 'Akademik',
+    name: 'Innovation & Growth in New Ideas, Technology & Entrepreneurship (IGNITE)',
+  },
+  { category: 'Akademik', name: 'Beyond Horizon' },
+  { category: 'Akademik', name: 'Brainwave' },
+
+  // Olahraga (12)
+  { category: 'Olahraga', name: 'Mini Soccer' },
+  { category: 'Olahraga', name: 'Futsal' },
+  { category: 'Olahraga', name: 'Basket' },
+  { category: 'Olahraga', name: 'Voli' },
+  { category: 'Olahraga', name: 'Esport-FIFA' },
+  { category: 'Olahraga', name: 'Esport-Mobile Legends' },
+  { category: 'Olahraga', name: 'Local Pentathlon' },
+  { category: 'Olahraga', name: 'Catur' },
+  { category: 'Olahraga', name: 'Badminton' },
+  { category: 'Olahraga', name: 'Tenis Lapangan' },
+  { category: 'Olahraga', name: 'Tenis Meja' },
+  { category: 'Olahraga', name: 'Atletik' },
+
+  // Seni (9)
+  { category: 'Seni', name: 'Soundwave Jam' },
+  { category: 'Seni', name: 'Vocalitera Fiesta' },
+  { category: 'Seni', name: 'Music Cover' },
+  { category: 'Seni', name: 'Fusion Dance' },
+  { category: 'Seni', name: 'Flashmob' },
+  { category: 'Seni', name: 'Kabaret' },
+  { category: 'Seni', name: 'Short Movie' },
+  { category: 'Seni', name: 'Insignia of The Realm (IOR)' },
+  { category: 'Seni', name: 'Pic, Pop, and Post' },
+
+  // Closing
+  { category: 'Closing', name: 'Closing Ceremony & Awarding' },
+];
+
 /**
  * Mock data CSV lokal sebagai fallback agar portal langsung dapat dipreview
  * sebelum URL Google Sheets resmi ditautkan.
  */
-export const MOCK_SUPPORTER_CSV = `No,Kategori,Cabang Lomba,Tanggal,Solarix,Patronix,Vyridian,Levastra
-1,Opening,Opening Ceremony PEKMA XII,Belum ada kegiatan,0,0,0,0
-1,Opening,Opening Ceremony PEKMA XII,Total,0,0,0,0
-1,Opening,Opening Ceremony PEKMA XII,Jumlah Sesi,0,0,0,0
-1,Opening,Opening Ceremony PEKMA XII,Rata-Rata,0,0,0,0
-1,Opening,Opening Ceremony PEKMA XII,Persentase Suporter,0%,0%,0%,0%
-2,Akademik,Voice of Vision (VoV),Belum ada kegiatan,0,0,0,0
-2,Akademik,Voice of Vision (VoV),Total,0,0,0,0
-2,Akademik,Voice of Vision (VoV),Jumlah Sesi,0,0,0,0
-2,Akademik,Voice of Vision (VoV),Rata-Rata,0,0,0,0
-2,Akademik,Voice of Vision (VoV),Persentase Suporter,0%,0%,0%,0%
-3,Olahraga,Futsal,Belum ada kegiatan,0,0,0,0
-3,Olahraga,Futsal,Total,0,0,0,0
-3,Olahraga,Futsal,Jumlah Sesi,0,0,0,0
-3,Olahraga,Futsal,Rata-Rata,0,0,0,0
-3,Olahraga,Futsal,Persentase Suporter,0%,0%,0%,0%
-4,Olahraga,Basket,Belum ada kegiatan,0,0,0,0
-4,Olahraga,Basket,Total,0,0,0,0
-4,Olahraga,Basket,Jumlah Sesi,0,0,0,0
-4,Olahraga,Basket,Rata-Rata,0,0,0,0
-4,Olahraga,Basket,Persentase Suporter,0%,0%,0%,0%
-5,Seni,Vocalitera Fiesta,Belum ada kegiatan,0,0,0,0
-5,Seni,Vocalitera Fiesta,Total,0,0,0,0
-5,Seni,Vocalitera Fiesta,Jumlah Sesi,0,0,0,0
-5,Seni,Vocalitera Fiesta,Rata-Rata,0,0,0,0
-5,Seni,Vocalitera Fiesta,Persentase Suporter,0%,0%,0%,0%
-6,Closing,Closing Ceremony & Awarding,Belum ada kegiatan,0,0,0,0
-6,Closing,Closing Ceremony & Awarding,Total,0,0,0,0
-6,Closing,Closing Ceremony & Awarding,Jumlah Sesi,0,0,0,0
-6,Closing,Closing Ceremony & Awarding,Rata-Rata,0,0,0,0
-6,Closing,Closing Ceremony & Awarding,Persentase Suporter,0%,0%,0%,0%`;
+export const MOCK_SUPPORTER_CSV = [
+  'No,Kategori,Cabang Lomba,Tanggal,Solarix,Patronix,Vyridian,Levastra',
+  ...DEFAULT_COMPETITIONS.flatMap((item, idx) => {
+    const no = idx + 1;
+    const safeName = item.name.includes(',') ? `"${item.name}"` : item.name;
+    return [
+      `${no},${item.category},${safeName},Belum ada kegiatan,0,0,0,0`,
+      `${no},${item.category},${safeName},Total,0,0,0,0`,
+      `${no},${item.category},${safeName},Jumlah Sesi,0,0,0,0`,
+      `${no},${item.category},${safeName},Rata-Rata,0,0,0,0`,
+      `${no},${item.category},${safeName},Persentase Suporter,0%,0%,0%,0%`,
+    ];
+  }),
+].join('\n');
 
 const EMPTY_METRICS: ClanMetrics = {
   solarix: 0,
