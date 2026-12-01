@@ -302,3 +302,107 @@ body::before {
     animation: none;
   }
 }
+
+/* 12. Animasi Kilauan Cahaya Putih Mengelilingi Tepi Kartu Klan */
+@keyframes border-glint {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-border-glint {
+  animation: border-glint 4s linear infinite;
+  will-change: transform;
+}
+
+/* 13. Animasi Panah Meluncur & Menancap di Papan Target THE CLANS */
+@keyframes arrow-strike {
+  0%, 7% {
+    transform: translate(-34px, -28px) scale(1.2);
+    opacity: 0;
+  }
+  11% {
+    opacity: 1;
+  }
+  21% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  24% {
+    transform: translate(0px, 0px) scale(1) rotate(-6deg);
+  }
+  27% {
+    transform: translate(0px, 0px) scale(1) rotate(4.5deg);
+  }
+  30% {
+    transform: translate(0px, 0px) scale(1) rotate(-2.5deg);
+  }
+  34%, 84% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  92%, 100% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes target-impact {
+  0%, 20%, 34%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  23% {
+    transform: translate(2px, 1.5px) scale(0.96);
+  }
+  27% {
+    transform: translate(-1px, -0.5px) scale(1.02);
+  }
+}
+
+@keyframes target-ripple {
+  0%, 20% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  22% {
+    transform: scale(0.75);
+    opacity: 0.95;
+  }
+  40%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-arrow-strike {
+  transform-box: view-box;
+  transform-origin: 32px 34px;
+  animation: arrow-strike 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-target-impact {
+  transform-box: view-box;
+  transform-origin: 32px 34px;
+  animation: target-impact 4.2s ease-out infinite;
+}
+
+.animate-target-ripple {
+  transform-box: view-box;
+  transform-origin: 32px 34px;
+  animation: target-ripple 4.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-border-glint,
+  .animate-arrow-strike,
+  .animate-target-impact,
+  .animate-target-ripple {
+    animation: none;
+  }
+  .animate-target-ripple {
+    opacity: 0;
+  }
+}

@@ -63,44 +63,79 @@ function InstagramIcon() {
   );
 }
 
+const BORDER_GLINT_GRADIENT =
+  'conic-gradient(from 0deg, transparent 0deg, transparent 295deg, rgba(255,255,255,0.3) 322deg, rgba(255,255,255,0.95) 342deg, #ffffff 350deg, rgba(255,255,255,0.85) 356deg, transparent 360deg)';
+
 export default function ClanCard({ clan }: ClanCardProps) {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className="flex flex-col items-center justify-between rounded-lg bg-[#C3A372] border-4 border-[#856429] p-6 sm:p-7 shadow-md transition-transform duration-300 hover:-translate-y-1">
-      {/* Logo Klan */}
-      <div className="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto my-2 flex items-center justify-center animate-clan-float">
-        {!imageError ? (
-          <Image
-            src={clan.logoUrl}
-            alt={`Emblem resmi klan ${clan.name}`}
-            fill
-            sizes="(max-width: 640px) 160px, 192px"
-            className="object-contain"
-            onError={() => setImageError(true)}
-            priority={false}
-          />
-        ) : (
-          <FallbackEmblem clanId={clan.id} color="#131B2E" />
-        )}
+    <article className="relative flex flex-col rounded-lg p-[4px] shadow-md transition-transform duration-300 hover:-translate-y-1">
+      {/* Pendaran Kilauan Cahaya Putih Halus di Sekitar Tepi Kartu */}
+      <div
+        className="absolute -inset-[3px] rounded-[11px] overflow-hidden blur-[4px] opacity-80 pointer-events-none z-0"
+        aria-hidden="true"
+      >
+        <div
+          className="absolute left-1/2 top-1/2 w-[240%] aspect-square animate-border-glint"
+          style={{
+            animationDelay: clan.glintDelay,
+            background: BORDER_GLINT_GRADIENT,
+          }}
+        />
       </div>
 
-      {/* Nama Klan */}
-      <h3 className="font-display text-xl sm:text-2xl text-[#131B2E] font-bold tracking-wider mt-4 mb-6 text-center">
-        {clan.name}
-      </h3>
+      {/* Garis Tepi Berwarna Klan + Kilauan Cahaya Putih yang Bergerak Mengelilingi */}
+      <div
+        className="absolute inset-0 rounded-lg overflow-hidden pointer-events-none z-[1]"
+        aria-hidden="true"
+      >
+        <div className="absolute inset-0" style={{ backgroundColor: clan.borderColor }} />
+        <div
+          className="absolute left-1/2 top-1/2 w-[240%] aspect-square animate-border-glint"
+          style={{
+            animationDelay: clan.glintDelay,
+            background: BORDER_GLINT_GRADIENT,
+          }}
+        />
+      </div>
 
-      {/* Tombol Instagram di Tengah */}
-      <div className="w-full flex items-center justify-center mt-auto">
-        <a
-          href={clan.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Instagram ${clan.name}`}
-          className="w-11 h-11 rounded-md bg-white hover:bg-neutral-100 shadow-sm flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
-        >
-          <InstagramIcon />
-        </a>
+      {/* Isi Kartu Klan */}
+      <div className="relative z-10 flex-1 w-full flex flex-col items-center justify-between rounded-[4px] bg-[#C3A372] p-6 sm:p-7">
+        {/* Logo Klan */}
+        <div className="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto my-2 flex items-center justify-center animate-clan-float">
+          {!imageError ? (
+            <Image
+              src={clan.logoUrl}
+              alt={`Emblem resmi klan ${clan.name}`}
+              fill
+              sizes="(max-width: 640px) 160px, 192px"
+              className="object-contain"
+              onError={() => setImageError(true)}
+              priority={false}
+            />
+          ) : (
+            <FallbackEmblem clanId={clan.id} color="#131B2E" />
+          )}
+        </div>
+
+        {/* Nama Klan */}
+        <h3 className="font-display text-xl sm:text-2xl text-[#131B2E] font-bold tracking-wider mt-4 mb-6 text-center">
+          {clan.name}
+        </h3>
+
+        {/* Tombol Instagram di Tengah */}
+        <div className="w-full flex items-center justify-center mt-auto">
+          <a
+            href={clan.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Instagram ${clan.name}`}
+            className="w-11 h-11 rounded-md bg-white hover:bg-neutral-100 shadow-sm flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
+          >
+            <InstagramIcon />
+          </a>
+        </div>
       </div>
     </article>
   );

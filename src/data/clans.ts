@@ -7,6 +7,8 @@ export interface Clan {
   element: string;
   primaryColor: string;
   secondaryColor: string;
+  borderColor: string;
+  glintDelay: string;
   logoUrl: string;
   badgeLabel: string;
   instagramUrl: string;
@@ -22,6 +24,8 @@ export const CLANS_DATA: Clan[] = [
     element: 'Api',
     primaryColor: '#750504',
     secondaryColor: '#D5564C',
+    borderColor: '#B91C1C',
+    glintDelay: '-3s',
     logoUrl: '/images/clans/Logo Solarix (AP).png',
     badgeLabel: 'Prodi AP • Api',
     instagramUrl: 'https://www.instagram.com/clansolarix/',
@@ -35,6 +39,8 @@ export const CLANS_DATA: Clan[] = [
     element: 'Air',
     primaryColor: '#0B375A',
     secondaryColor: '#4C91BA',
+    borderColor: '#2563EB',
+    glintDelay: '-2s',
     logoUrl: '/images/clans/Logo Patronix(ASP) (1).png',
     badgeLabel: 'Prodi ASP • Air',
     instagramUrl: 'https://www.instagram.com/the.patronix/',
@@ -48,6 +54,8 @@ export const CLANS_DATA: Clan[] = [
     element: 'Tanah',
     primaryColor: '#364025',
     secondaryColor: '#83965B',
+    borderColor: '#16A34A',
+    glintDelay: '-1s',
     logoUrl: '/images/clans/Logo Vyridian (MAP).png',
     badgeLabel: 'Prodi MAP • Tanah',
     instagramUrl: 'https://www.instagram.com/clan.vyridian/',
@@ -61,6 +69,8 @@ export const CLANS_DATA: Clan[] = [
     element: 'Petir',
     primaryColor: '#522900',
     secondaryColor: '#B5743C',
+    borderColor: '#6B3410',
+    glintDelay: '0s',
     logoUrl: '/images/clans/Logo Levastra (MKN).png',
     badgeLabel: 'Prodi MKN • Petir',
     instagramUrl: 'https://www.instagram.com/clanlevastra/',
