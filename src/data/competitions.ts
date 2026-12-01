@@ -229,7 +229,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'seni',
     subCategory: 'Seni Musik',
     shortDesc:
-      'Panggung pembuktian musikalitas dan kreativitas band antarklan lewat penampilan live membawakan lagu pilihan serta wajib tanpa backing track',
+      'Panggung musikalitas dan kreativitas band antarklan lewat penampilan live membawakan lagu pilihan',
     dateTime: 'Jumat, 18 Desember 2026 • 18.30 – 21.30 WIB',
     venue: 'Panggung Utama Lapangan PKN STAN',
     guidebookUrl: '#guidebook-soundwave-jam',
@@ -241,7 +241,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'seni',
     subCategory: 'Seni Musik',
     shortDesc:
-      'Harmonisasi vokal grup antarklan yang memadukan keindahan nada dan untaian puisi dalam satu pertunjukan tanpa backing track',
+      'Harmonisasi vokal grup antarklan yang memadukan keindahan nada dan puisi',
     dateTime: 'Rabu, 16 Desember 2026 • 15.00 – 18.30 WIB',
     venue: 'Gedung G (Aula Utama) PKN STAN',
     guidebookUrl: '#guidebook-vocalitera-fiesta',
