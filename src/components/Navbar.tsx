@@ -87,7 +87,7 @@ export default function Navbar() {
                 PEKMA XII
               </span>
               <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#C3A372]">
-                Fortis Spectra
+                AETERNA FATI TENTATIO
               </span>
             </div>
           </Link>
