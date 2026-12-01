@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import CompetitionsClient from '@/components/CompetitionsClient';
+import PagePatternBackdrop from '@/components/PagePatternBackdrop';
 
 export const metadata: Metadata = {
   title: 'Cabang Lomba | PEKMA XII: Fortis Spectra',
@@ -10,14 +11,16 @@ export const metadata: Metadata = {
 
 export default function LombaPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="py-20 px-4 text-center font-body text-[#9AA7B7] text-lg">
-          Memuat daftar cabang lomba...
-        </div>
-      }
-    >
-      <CompetitionsClient />
-    </Suspense>
+    <PagePatternBackdrop>
+      <Suspense
+        fallback={
+          <div className="py-20 px-4 text-center font-body text-[#9AA7B7] text-lg">
+            Memuat daftar cabang lomba...
+          </div>
+        }
+      >
+        <CompetitionsClient />
+      </Suspense>
+    </PagePatternBackdrop>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import BestSupporterClient from '@/components/BestSupporterClient';
+import PagePatternBackdrop from '@/components/PagePatternBackdrop';
 
 export const metadata: Metadata = {
   title: 'Best Supporter | PEKMA XII: Fortis Spectra',
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function BestSupporterPage() {
-  return <BestSupporterClient />;
+  return (
+    <PagePatternBackdrop>
+      <BestSupporterClient />
+    </PagePatternBackdrop>
+  );
 }

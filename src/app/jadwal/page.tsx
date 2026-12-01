@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ScheduleClient from '@/components/ScheduleClient';
+import PagePatternBackdrop from '@/components/PagePatternBackdrop';
 
 export const metadata: Metadata = {
   title: 'Jadwal & Hasil | PEKMA XII: Fortis Spectra',
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function JadwalPage() {
-  return <ScheduleClient />;
+  return (
+    <PagePatternBackdrop>
+      <ScheduleClient />
+    </PagePatternBackdrop>
+  );
 }
