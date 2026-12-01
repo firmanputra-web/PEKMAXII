@@ -92,7 +92,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Besar',
     shortDesc:
-      'Pertandingan sepak bola lapangan mini 7v7 yang memadukan taktik cepat, kerja sama tim, dan daya juang tinggi di lapangan terbuka.',
+      'Turnamen mini soccer antarklan bersistem gugur yang mempertemukan dua tim per klan dengan adaptasi peraturan resmi FIFA',
     dateTime: 'Sabtu, 12 Desember 2026 • 15.30 – 20.00 WIB',
     venue: 'Lapangan Hijau PKN STAN',
     guidebookUrl: '#guidebook-mini-soccer',
@@ -104,7 +104,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Besar',
     shortDesc:
-      'Duel intensitas tinggi dalam arena futsal yang menuntut kelincahan transisi, akurasi umpan, dan kekompakan antarlini.',
+      'Turnamen futsal antarklan berstandar FIFA yang mempertemukan dua tim per klan melalui fase penyisihan grup hingga babak gugur',
     dateTime: 'Minggu, 13 Desember 2026 • 08.00 – 17.00 WIB',
     venue: 'GOR Futsal PKN STAN',
     guidebookUrl: '#guidebook-futsal',
@@ -116,7 +116,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Besar',
     shortDesc:
-      'Kompetisi bola basket 5v5 putra dan putri dengan tensi pertandingan yang cepat, strategis, dan penuh sportivitas.',
+      'Laga basket bersistem gugur antarklan dengan format 5x5 untuk kategori putra serta 3x3 untuk kategori putri',
     dateTime: 'Senin, 14 Desember 2026 • 16.00 – 21.00 WIB',
     venue: 'Lapangan Basket Outdoor PKN STAN',
     guidebookUrl: '#guidebook-basket',
@@ -128,7 +128,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Besar',
     shortDesc:
-      'Pertarungan bola voli beregu yang mengandalkan ketepatan servis, pertahanan rapat, dan smash tajam di atas net.',
+      'Pertandingan voli antarklan kategori putra dan putri yang mengusung sistem gugur dengan format permainan Best of Three',
     dateTime: 'Selasa, 15 Desember 2026 • 15.30 – 20.30 WIB',
     venue: 'Lapangan Voli PKN STAN',
     guidebookUrl: '#guidebook-voli',
@@ -140,7 +140,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Besar',
     shortDesc:
-      'Arena strategi digital yang mempertemukan tim terbaik dari empat klan dalam koordinasi taktis dan refleks kompetitif.',
+      'Ajang esport antarklan cabang FIFA dan Mobile Legends yang mempertandingkan kategori individu, co-op, hingga beregu',
     dateTime: 'Rabu, 16 Desember 2026 • 13.00 – 21.00 WIB',
     venue: 'Student Center PKN STAN (Zona Digital)',
     guidebookUrl: '#guidebook-esport',
@@ -152,7 +152,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Besar',
     shortDesc:
-      'Rangkaian cabang ketangkasan tradisional dan estafet beregu yang menguji kekompakan, kecepatan, serta kecerdikan kontingen.',
+      'Lima permainan ketangkasan tim campuran antarklan yang menguji kekompakan mulai dari babak penyisihan hingga final',
     dateTime: 'Kamis, 17 Desember 2026 • 08.00 – 12.00 WIB',
     venue: 'Lapangan Upacara PKN STAN',
     guidebookUrl: '#guidebook-local-pentathlon',
@@ -166,7 +166,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Kecil',
     shortDesc:
-      'Pertarungan strategi papan hitam-putih dalam format catur cepat yang menguji kesabaran, kalkulasi langkah, dan ketenangan mental.',
+      'Turnamen catur antarklan kategori perorangan Swiss 5 babak dan beregu campuran round robin yang menguji taktik serta konsentrasi',
     dateTime: 'Sabtu, 12 Desember 2026 • 10.00 – 16.00 WIB',
     venue: 'Lobby Gedung M PKN STAN',
     guidebookUrl: '#guidebook-catur',
@@ -178,7 +178,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Kecil',
     shortDesc:
-      'Turnamen bulu tangkis nomor tunggal dan ganda dengan reli cepat, ketahanan stamina, dan penempatan shuttlecock presisi.',
+      'Kejuaraan badminton beregu campuran berformat Sudirman Cup yang mempertandingkan lima partai penuh dari fase grup hingga babak gugur',
     dateTime: 'Minggu, 13 Desember 2026 • 08.00 – 18.00 WIB',
     venue: 'GOR Bulu Tangkis PKN STAN',
     guidebookUrl: '#guidebook-badminton',
@@ -190,7 +190,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Kecil',
     shortDesc:
-      'Laga tenis lapangan yang menuntut konsistensi pukulan groundstroke, kelincahan footwork, dan fokus di setiap set.',
+      'Turnamen tenis lapangan antarklan bersistem gugur yang mempertandingkan kategori ganda putra, ganda putri, dan ganda campuran',
     dateTime: 'Senin, 14 Desember 2026 • 07.00 – 11.30 WIB',
     venue: 'Lapangan Tenis PKN STAN',
     guidebookUrl: '#guidebook-tenis-lapangan',
@@ -202,7 +202,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Kecil',
     shortDesc:
-      'Kompetisi pingpong berkecepatan tinggi yang mengandalkan refleks, variasi spin, dan kontrol bola di meja pertandingan.',
+      'Duel tenis meja beregu antarklan berformat best of five yang mempertandingkan ganda putra, ganda putri, serta ganda campuran',
     dateTime: 'Selasa, 15 Desember 2026 • 13.00 – 18.00 WIB',
     venue: 'Aula Serbaguna Gedung C PKN STAN',
     guidebookUrl: '#guidebook-tenis-meja',
@@ -214,7 +214,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'olahraga',
     subCategory: 'Bola Kecil',
     shortDesc:
-      'Perlombaan nomor lintasan dan lompat yang mengukur kecepatan murni, daya ledak otot, dan ketahanan fisik para atlet klan.',
+      'Perlombaan lari estafet antarklan kategori putra, putri, dan campuran yang menguji kecepatan tim berdasarkan catatan waktu tercepat',
     dateTime: 'Kamis, 17 Desember 2026 • 06.30 – 10.30 WIB',
     venue: 'Lintasan Lari Stadion PKN STAN',
     guidebookUrl: '#guidebook-atletik',
