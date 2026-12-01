@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import Image from 'next/image';
 import { Clan } from '@/data/clans';
 
@@ -39,18 +39,26 @@ function FallbackEmblem({ clanId, color }: { clanId: Clan['id']; color: string }
 }
 
 function InstagramIcon() {
+  const gradId = useId();
   return (
     <svg
-      className="w-4 h-4 shrink-0"
+      className="w-5 h-5 shrink-0"
       fill="none"
       viewBox="0 0 24 24"
-      strokeWidth="1.8"
-      stroke="currentColor"
+      strokeWidth="2"
       aria-hidden="true"
     >
-      <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.25" cy="6.75" r="1" fill="currentColor" stroke="none" />
+      <defs>
+        <linearGradient id={gradId} x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#6246EA" />
+          <stop offset="35%" stopColor="#B8299E" />
+          <stop offset="70%" stopColor="#E94545" />
+          <stop offset="100%" stopColor="#F59E0B" />
+        </linearGradient>
+      </defs>
+      <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5" stroke={`url(#${gradId})`} />
+      <circle cx="12" cy="12" r="4" stroke={`url(#${gradId})`} />
+      <circle cx="17.25" cy="6.75" r="1.1" fill={`url(#${gradId})`} />
     </svg>
   );
 }
@@ -82,20 +90,14 @@ export default function ClanCard({ clan }: ClanCardProps) {
         {clan.name}
       </h3>
 
-      {/* Tombol Instagram & Explore The Aether */}
-      <div className="w-full flex items-center gap-2.5 mt-auto">
+      {/* Tombol Instagram di Tengah */}
+      <div className="w-full flex items-center justify-center mt-auto">
         <button
           type="button"
           aria-label={`Instagram ${clan.name}`}
-          className="w-10 h-10 shrink-0 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
+          className="w-11 h-11 rounded-md bg-white hover:bg-neutral-100 shadow-sm flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
         >
           <InstagramIcon />
-        </button>
-        <button
-          type="button"
-          className="flex-1 h-10 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] flex items-center justify-center font-display text-xs font-bold tracking-wider uppercase transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
-        >
-          Explore The Aether
         </button>
       </div>
     </article>
