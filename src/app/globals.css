@@ -437,3 +437,29 @@ body::before {
     background-image: none;
   }
 }
+
+/* 15. Animasi Teks Berjalan (Marquee Kanan ke Kiri + Jeda 2 Detik) */
+@keyframes clan-marquee-rtl {
+  0% {
+    transform: translateX(100vw);
+  }
+  88.89% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-clan-marquee {
+  animation: clan-marquee-rtl 18s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-clan-marquee {
+    animation: none;
+    transform: translateX(0);
+    margin-inline: auto;
+  }
+}
