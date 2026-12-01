@@ -92,13 +92,15 @@ export default function ClanCard({ clan }: ClanCardProps) {
 
       {/* Tombol Instagram di Tengah */}
       <div className="w-full flex items-center justify-center mt-auto">
-        <button
-          type="button"
+        <a
+          href={clan.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label={`Instagram ${clan.name}`}
-          className="w-11 h-11 rounded-md bg-white hover:bg-neutral-100 shadow-sm flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
+          className="w-11 h-11 rounded-md bg-white hover:bg-neutral-100 shadow-sm flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
         >
           <InstagramIcon />
-        </button>
+        </a>
       </div>
     </article>
   );

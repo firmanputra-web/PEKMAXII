@@ -9,6 +9,7 @@ export interface Clan {
   secondaryColor: string;
   logoUrl: string;
   badgeLabel: string;
+  instagramUrl: string;
 }
 
 export const CLANS_DATA: Clan[] = [
@@ -23,6 +24,7 @@ export const CLANS_DATA: Clan[] = [
     secondaryColor: '#D5564C',
     logoUrl: '/images/clans/Logo Solarix (AP).png',
     badgeLabel: 'Prodi AP • Api',
+    instagramUrl: 'https://www.instagram.com/clansolarix/',
   },
   {
     id: 'patronix',
@@ -35,6 +37,7 @@ export const CLANS_DATA: Clan[] = [
     secondaryColor: '#4C91BA',
     logoUrl: '/images/clans/Logo Patronix(ASP) (1).png',
     badgeLabel: 'Prodi ASP • Air',
+    instagramUrl: 'https://www.instagram.com/the.patronix/',
   },
   {
     id: 'vyridian',
@@ -47,6 +50,7 @@ export const CLANS_DATA: Clan[] = [
     secondaryColor: '#83965B',
     logoUrl: '/images/clans/Logo Vyridian (MAP).png',
     badgeLabel: 'Prodi MAP • Tanah',
+    instagramUrl: 'https://www.instagram.com/clan.vyridian/',
   },
   {
     id: 'levastra',
@@ -59,5 +63,6 @@ export const CLANS_DATA: Clan[] = [
     secondaryColor: '#B5743C',
     logoUrl: '/images/clans/Logo Levastra (MKN).png',
     badgeLabel: 'Prodi MKN • Petir',
+    instagramUrl: 'https://www.instagram.com/clanlevastra/',
   },
 ];
