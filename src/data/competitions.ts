@@ -229,7 +229,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'seni',
     subCategory: 'Seni Musik',
     shortDesc:
-      'Pentas band dan ansambel musik modern yang membawakan aransemen kreatif dengan harmoni instrumen dan energi panggung yang memikat.',
+      'Panggung pembuktian musikalitas dan kreativitas band antarklan lewat penampilan live membawakan lagu pilihan serta wajib tanpa backing track',
     dateTime: 'Jumat, 18 Desember 2026 • 18.30 – 21.30 WIB',
     venue: 'Panggung Utama Lapangan PKN STAN',
     guidebookUrl: '#guidebook-soundwave-jam',
@@ -241,7 +241,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'seni',
     subCategory: 'Seni Musik',
     shortDesc:
-      'Kompetisi olah vokal solo dan grup yang menonjolkan teknik bernyanyi, penghayatan lirik, serta dinamika harmonisasi suara.',
+      'Harmonisasi vokal grup antarklan yang memadukan keindahan nada dan untaian puisi dalam satu pertunjukan tanpa backing track',
     dateTime: 'Rabu, 16 Desember 2026 • 15.00 – 18.30 WIB',
     venue: 'Gedung G (Aula Utama) PKN STAN',
     guidebookUrl: '#guidebook-vocalitera-fiesta',
@@ -253,7 +253,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'seni',
     subCategory: 'Seni Musik',
     shortDesc:
-      'Lomba aransemen ulang karya musik secara audio-visual yang memadukan karakter musikal masing-masing klan dengan sentuhan orisinal.',
+      'Ajang kreativitas cover lagu solo online berformat one-take tanpa edit audio yang ditayangkan di media sosial',
     dateTime: 'Pengumpulan Karya: 14 Desember 2026 • 23.59 WIB',
     venue: 'Kurasi Digital & Penayangan Student Center',
     guidebookUrl: '#guidebook-music-cover',
@@ -267,7 +267,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'seni',
     subCategory: 'Seni Pertunjukan',
     shortDesc:
-      'Koreografi tari kolaboratif yang memadukan unsur gerak tradisional Nusantara dengan gaya tari kontemporer yang dinamis.',
+      'Pentas modern dance antarklan yang memadukan ragam genre tari dalam koreografi bernuansa sihir bertema Mystic Alchemy',
     dateTime: 'Jumat, 18 Desember 2026 • 15.30 – 18.00 WIB',
     venue: 'Panggung Utama Lapangan PKN STAN',
     guidebookUrl: '#guidebook-fusion-dance',
