@@ -302,8 +302,8 @@ export const COMPETITIONS_DATA: Competition[] = [
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
-    id: 'talecraft',
-    name: 'Talecraft',
+    id: 'kabaret',
+    name: 'Kabaret',
     mainCategory: 'seni',
     subCategory: 'Seni Pertunjukan',
     shortDesc:
