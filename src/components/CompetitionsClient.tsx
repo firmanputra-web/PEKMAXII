@@ -15,6 +15,9 @@ function isValidMainCategory(value: string | null): value is MainCategory {
   return value === 'akademik' || value === 'olahraga' || value === 'seni';
 }
 
+const REGISTRATION_SPREADSHEET_URL =
+  'https://docs.google.com/spreadsheets/d/1vN_mWID590QBt-CWmGFOWDoz-UhGMT9wv14Q3UUa2dw/edit?usp=sharing';
+
 export default function CompetitionsClient() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -185,13 +188,15 @@ export default function CompetitionsClient() {
                 >
                   Handbook
                 </button>
-                <button
-                  type="button"
-                  onClick={() => alert('Tautan pendaftaran akan segera ditautkan oleh panitia.')}
-                  className="py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
+                <a
+                  href={REGISTRATION_SPREADSHEET_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Pendaftaran ${comp.name}`}
+                  className="inline-flex items-center justify-center py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
                 >
                   Pendaftaran
-                </button>
+                </a>
               </div>
             </div>
           </article>
