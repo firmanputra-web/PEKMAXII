@@ -181,13 +181,25 @@ export default function CompetitionsClient() {
 
             <div className="mt-6 pt-4 border-t border-[#131B2E]/20">
               <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelectedComp(comp)}
-                  className="py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
-                >
-                  Handbook
-                </button>
+                {comp.handbookOptions && comp.handbookOptions.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedComp(comp)}
+                    className="py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
+                  >
+                    Handbook
+                  </button>
+                ) : (
+                  <a
+                    href={comp.guidebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Handbook ${comp.name}`}
+                    className="inline-flex items-center justify-center py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
+                  >
+                    Handbook
+                  </a>
+                )}
                 <a
                   href={REGISTRATION_SPREADSHEET_URL}
                   target="_blank"
@@ -203,8 +215,8 @@ export default function CompetitionsClient() {
         ))}
       </div>
 
-      {/* Modal Detail Mata Lomba */}
-      {selectedComp && (
+      {/* Pop-up Pilihan Handbook Esport (FIFA / Mobile Legends) */}
+      {selectedComp?.handbookOptions && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
           onClick={() => setSelectedComp(null)}
@@ -213,33 +225,28 @@ export default function CompetitionsClient() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-comp-title"
-            className="academic-frame w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-sm p-6 sm:p-8 border border-[#C3A372]/60 bg-[#1B243B]"
+            className="academic-frame w-full max-w-md rounded-sm p-6 sm:p-8 border border-[#C3A372]/60 bg-[#1B243B]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header Modal */}
+            {/* Header Pop-up */}
             <div className="flex items-start justify-between gap-4 border-b border-[#444D56]/60 pb-4 mb-5">
               <div>
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="text-[11px] font-display uppercase tracking-widest px-2.5 py-0.5 rounded-sm border border-[#C3A372]/50 bg-[#131B2E] text-[#C3A372]">
-                    {selectedComp.mainCategory}
-                  </span>
-                  <span className="text-[11px] font-display uppercase tracking-widest px-2.5 py-0.5 rounded-sm border border-[#444D56] bg-[#131B2E] text-[#9AA7B7]">
-                    {selectedComp.subCategory}
-                  </span>
-                </div>
+                <span className="text-[11px] font-display uppercase tracking-widest px-2.5 py-0.5 rounded-sm border border-[#C3A372]/50 bg-[#131B2E] text-[#C3A372] inline-block mb-2">
+                  {selectedComp.mainCategory}
+                </span>
                 <h2
                   id="modal-comp-title"
                   className="font-display text-xl sm:text-2xl text-[#E7ECF3] font-bold tracking-wide"
                 >
-                  {selectedComp.name}
+                  Handbook {selectedComp.name}
                 </h2>
               </div>
 
               <button
                 type="button"
                 onClick={() => setSelectedComp(null)}
-                aria-label="Tutup detail mata lomba"
-                className="p-2 rounded-sm border border-[#444D56] bg-[#131B2E] text-[#9AA7B7] hover:text-[#C3A372] hover:border-[#C3A372] transition-colors shrink-0"
+                aria-label="Tutup pilihan handbook"
+                className="p-2 rounded-sm border border-[#444D56] bg-[#131B2E] text-[#9AA7B7] hover:text-[#C3A372] hover:border-[#C3A372] transition-colors shrink-0 cursor-pointer"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -247,59 +254,24 @@ export default function CompetitionsClient() {
               </button>
             </div>
 
-            {/* Konten Detail */}
-            <div className="space-y-5 font-body">
-              <p className="text-base sm:text-lg text-[#E7ECF3]/95 leading-relaxed">
-                {selectedComp.shortDesc}
-              </p>
+            {/* Pilihan Cabang Esport */}
+            <p className="text-base font-body text-[#E7ECF3]/90 mb-5">
+              Pilih cabang game {selectedComp.name} yang ingin Anda lihat handbook-nya:
+            </p>
 
-              <dl className="grid grid-cols-1 gap-3 p-4 rounded-sm border border-[#444D56]/70 bg-[#131B2E]/80">
-                <div>
-                  <dt className="text-xs font-display uppercase tracking-widest text-[#C3A372]">
-                    Tanggal &amp; Waktu
-                  </dt>
-                  <dd className="text-base text-[#E7ECF3] mt-0.5">
-                    {selectedComp.dateTime}
-                  </dd>
-                </div>
-                <div className="pt-2 border-t border-[#444D56]/40">
-                  <dt className="text-xs font-display uppercase tracking-widest text-[#C3A372]">
-                    Lokasi / Venue
-                  </dt>
-                  <dd className="text-base text-[#E7ECF3] mt-0.5">
-                    {selectedComp.venue}
-                  </dd>
-                </div>
-              </dl>
-
-              {/* Tombol Unduh Guidebook */}
-              <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {selectedComp.handbookOptions.map((option) => (
                 <a
-                  href={selectedComp.guidebookUrl}
-                  onClick={(e) => {
-                    if (selectedComp.guidebookUrl.startsWith('#')) {
-                      e.preventDefault();
-                      alert('Dokumen Guidebook (PDF) akan segera ditautkan oleh panitia.');
-                    }
-                  }}
-                  className="inline-flex items-center justify-center gap-2 w-full py-3 px-5 rounded-sm border border-[#C3A372] bg-[#C3A372] text-[#131B2E] hover:bg-[#C3A372]/90 transition-colors font-display text-xs sm:text-sm uppercase tracking-widest font-bold"
+                  key={option.label}
+                  href={option.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-md border border-[#C3A372] bg-[#C3A372] text-[#131B2E] hover:bg-[#C3A372]/90 transition-colors font-display text-xs sm:text-sm uppercase tracking-widest font-bold text-center"
                 >
-                  <span>Unduh Guidebook (PDF)</span>
-                  <span aria-hidden="true">↓</span>
+                  <span>{option.label}</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
-              </div>
-
-              {/* Seksi Bagan Pertandingan (Bracket) */}
-              <div className="pt-4 border-t border-[#444D56]/60">
-                <h3 className="font-display text-sm uppercase tracking-widest text-[#C3A372] mb-2">
-                  Bagan Pertandingan (Bracket)
-                </h3>
-                <div className="p-4 rounded-sm border border-dashed border-[#444D56] bg-[#131B2E]/60 text-center">
-                  <p className="text-base text-[#9AA7B7] italic">
-                    {selectedComp.bracketStatus}
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
