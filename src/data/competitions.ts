@@ -41,7 +41,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'akademik',
     subCategory: 'General',
     shortDesc:
-      'Kompetisi orasi dan debat intelektual yang menguji ketajaman argumen, penguasaan isu kebijakan publik, serta kecakapan retorika mahasiswa.',
+      'Adu gagasan dan ketajaman argumen kebijakan publik melalui karya esai, video kreatif, presentasi, hingga babak debat tiga sisi.',
     dateTime: 'Sabtu, 12 Desember 2026 • 09.00 – 15.00 WIB',
     venue: 'Gedung G (Aula Utama) PKN STAN',
     guidebookUrl: '#guidebook-vov',
@@ -53,7 +53,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'akademik',
     subCategory: 'General',
     shortDesc:
-      'Ajang gagasan bisnis dan inovasi teknologi terapan yang menantang setiap klan merancang solusi kreatif bernilai ekonomi dan sosial.',
+      'Ajang pembuktian inovasi usaha melalui penyusunan rencana bisnis, pitch deck, dan presentasi interaktif penuh tantangan krisis mendadak',
     dateTime: 'Minggu, 13 Desember 2026 • 08.30 – 14.30 WIB',
     venue: 'Ruang Rapat Gedung B PKN STAN',
     guidebookUrl: '#guidebook-ignite',
@@ -65,7 +65,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'akademik',
     subCategory: 'Creative',
     shortDesc:
-      'Lomba karya tulis ilmiah dan esai visioner untuk membedah tantangan keuangan negara masa depan dengan pendekatan multidisiplin.',
+      'Eksplorasi wawasan sejarah dan sains lewat rangkaian permainan trivia interaktif yang menguji strategi serta ketangkasan berpikir klan',
     dateTime: 'Senin, 14 Desember 2026 • 13.00 – 17.00 WIB',
     venue: 'Perpustakaan Pusat PKN STAN',
     guidebookUrl: '#guidebook-beyond-horizon',
@@ -77,7 +77,7 @@ export const COMPETITIONS_DATA: Competition[] = [
     mainCategory: 'akademik',
     subCategory: 'Creative',
     shortDesc:
-      'Cerdas cermat lintas bidang yang mengadu kecepatan berpikir, ketepatan analisis, serta wawasan kebangsaan dan fiskal antarklan.',
+      'Pertarungan cerdas cermat dan analisis keuangan negara yang menguji penguasaan regulasi fiskal serta strategi pengelolaan sumber daya',
     dateTime: 'Selasa, 15 Desember 2026 • 09.00 – 13.00 WIB',
     venue: 'Student Center PKN STAN',
     guidebookUrl: '#guidebook-brainwave',
