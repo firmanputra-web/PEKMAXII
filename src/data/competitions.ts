@@ -185,7 +185,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Turnamen catur antarklan kategori perorangan Swiss 5 babak dan beregu campuran round robin yang menguji taktik serta konsentrasi',
     dateTime: 'Sabtu, 12 Desember 2026 • 10.00 – 16.00 WIB',
     venue: 'Lobby Gedung M PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1iITV4GMIDabwnx92h5dBc9rdoFjoTSq_/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/17jjKBWocM6ywrEPAClHOxpSDQBR2skS7/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
