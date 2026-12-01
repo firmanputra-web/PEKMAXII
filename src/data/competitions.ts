@@ -197,7 +197,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Kejuaraan badminton beregu campuran berformat Sudirman Cup yang mempertandingkan lima partai penuh dari fase grup hingga babak gugur',
     dateTime: 'Minggu, 13 Desember 2026 • 08.00 – 18.00 WIB',
     venue: 'GOR Bulu Tangkis PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1FlQUDM_n5J-LLsNOoE_RP39tOW-y8GDa/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/13BQopi5sAxK4zgHmu3F5DzZHDRVbpmXA/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
