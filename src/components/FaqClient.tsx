@@ -1,9 +1,36 @@
+import type { CSSProperties } from 'react';
+import Image from 'next/image';
 import { CONTACT_CHANNELS } from '@/data/faq';
 
 const WHATSAPP_CONTACTS = [
   { name: 'Awan', href: 'https://wa.me/6281540946579' },
   { name: 'Willman', href: 'https://wa.me/6282273898389' },
 ] as const;
+
+interface ArcaneMote {
+  top: string;
+  left: string;
+  size: number;
+  kind: 'sparkle' | 'dot';
+  color: string;
+  duration: string;
+  delay: string;
+}
+
+const NARAHUBUNG_MOTES: ArcaneMote[] = [
+  { top: '12%', left: '8%', size: 11, kind: 'sparkle', color: '#F6E0A6', duration: '4.6s', delay: '0s' },
+  { top: '20%', left: '91%', size: 12, kind: 'sparkle', color: '#F6E0A6', duration: '5.0s', delay: '0.8s' },
+  { top: '15%', left: '24%', size: 5, kind: 'dot', color: '#93C5FD', duration: '4.1s', delay: '0.4s' },
+  { top: '18%', left: '76%', size: 5, kind: 'dot', color: '#F6E0A6', duration: '4.4s', delay: '1.2s' },
+  { top: '42%', left: '5%', size: 6, kind: 'dot', color: '#C3A372', duration: '3.9s', delay: '0.7s' },
+  { top: '46%', left: '94%', size: 6, kind: 'dot', color: '#93C5FD', duration: '4.8s', delay: '1.5s' },
+  { top: '64%', left: '10%', size: 10, kind: 'sparkle', color: '#93C5FD', duration: '5.2s', delay: '0.3s' },
+  { top: '68%', left: '89%', size: 11, kind: 'sparkle', color: '#C3A372', duration: '4.5s', delay: '1.1s' },
+  { top: '84%', left: '18%', size: 5, kind: 'dot', color: '#F6E0A6', duration: '4.0s', delay: '1.4s' },
+  { top: '86%', left: '82%', size: 5, kind: 'dot', color: '#93C5FD', duration: '4.7s', delay: '0.6s' },
+  { top: '32%', left: '50%', size: 9, kind: 'sparkle', color: '#F6E0A6', duration: '5.4s', delay: '0.9s' },
+  { top: '80%', left: '52%', size: 10, kind: 'sparkle', color: '#C3A372', duration: '4.9s', delay: '0.2s' },
+];
 
 function PhoneIcon() {
   return (
@@ -46,10 +73,74 @@ export default function FaqClient() {
     <section
       id="faq"
       aria-labelledby="heading-narahubung"
-      className="scroll-mt-20 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
+      className="relative overflow-hidden scroll-mt-20 py-14 sm:py-20 px-4 sm:px-6 lg:px-8"
     >
+      {/* Latar Motif Magical Academia Khusus Seksi Narahubung */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <Image
+          src="/images/narahubung-bg.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-85 animate-narahubung-drift"
+        />
+        {/* Efek Cahaya Ambient yang Bergerak Halus di Atas Motif */}
+        <div
+          className="absolute -inset-1/4 animate-narahubung-glow"
+          style={{
+            background:
+              'radial-gradient(circle at 30% 40%, rgba(195, 163, 114, 0.22) 0%, transparent 45%), radial-gradient(circle at 72% 60%, rgba(76, 145, 186, 0.24) 0%, transparent 48%)',
+          }}
+        />
+        {/* Transisi Gradasi Atas & Bawah agar Menyatu dengan Seksi Sekitarnya */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#131B2E] via-[#131B2E]/25 to-[#131B2E]" />
+      </div>
+
+      {/* Partikel Kilauan Cahaya Halus di Sekitar Motif */}
+      <div className="absolute inset-0 pointer-events-none z-[5] overflow-hidden" aria-hidden="true">
+        {NARAHUBUNG_MOTES.map((mote, idx) => (
+          <span
+            key={idx}
+            className="absolute animate-star-twinkle"
+            style={
+              {
+                top: mote.top,
+                left: mote.left,
+                '--star-duration': mote.duration,
+                '--star-delay': mote.delay,
+              } as CSSProperties
+            }
+          >
+            {mote.kind === 'sparkle' ? (
+              <svg
+                width={mote.size}
+                height={mote.size}
+                viewBox="0 0 24 24"
+                fill="none"
+                style={{ filter: `drop-shadow(0 0 5px ${mote.color})` }}
+              >
+                <path
+                  d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"
+                  fill={mote.color}
+                />
+              </svg>
+            ) : (
+              <span
+                className="block rounded-full"
+                style={{
+                  width: `${mote.size}px`,
+                  height: `${mote.size}px`,
+                  backgroundColor: mote.color,
+                  boxShadow: `0 0 8px 2px ${mote.color}`,
+                }}
+              />
+            )}
+          </span>
+        ))}
+      </div>
+
       {/* Seksi Narahubung */}
-      <div>
+      <div className="relative z-10 max-w-5xl mx-auto">
         <div className="text-center mb-10 sm:mb-12">
           <span className="text-[15px] uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
             PUSAT INFORMASI

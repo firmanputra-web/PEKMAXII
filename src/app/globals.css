@@ -264,3 +264,41 @@ body::before {
     opacity: 0.75;
   }
 }
+
+/* 11. Animasi Latar Belakang Khusus Seksi Narahubung */
+@keyframes narahubung-drift {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-8px, -6px, 0);
+  }
+}
+
+@keyframes narahubung-glow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate3d(4%, 2%, 0) scale(1.08);
+  }
+}
+
+.animate-narahubung-drift {
+  animation: narahubung-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-narahubung-glow {
+  animation: narahubung-glow 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-narahubung-drift,
+  .animate-narahubung-glow {
+    animation: none;
+  }
+}
