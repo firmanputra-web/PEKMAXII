@@ -18,6 +18,8 @@ function isValidMainCategory(value: string | null): value is MainCategory {
 const REGISTRATION_SPREADSHEET_URL =
   'https://docs.google.com/spreadsheets/d/1vN_mWID590QBt-CWmGFOWDoz-UhGMT9wv14Q3UUa2dw/edit?usp=sharing';
 
+const SENI_REGISTRATION_URL = 'https://staner.id/PendaftaranLombaSeniPekmaXII';
+
 export default function CompetitionsClient() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -201,7 +203,11 @@ export default function CompetitionsClient() {
                   </a>
                 )}
                 <a
-                  href={REGISTRATION_SPREADSHEET_URL}
+                  href={
+                    comp.mainCategory === 'seni'
+                      ? SENI_REGISTRATION_URL
+                      : REGISTRATION_SPREADSHEET_URL
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Pendaftaran ${comp.name}`}
