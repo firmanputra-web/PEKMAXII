@@ -15,7 +15,7 @@ const NAV_ITEMS: NavItem[] = [
   { name: 'Clans', href: '/#klan' },
   { name: 'Competition', href: '/lomba' },
   { name: 'Schedule', href: '/jadwal' },
-  { name: 'Best Supporter', href: '/best-supporter' },
+  { name: 'Attendance', href: '/best-supporter' },
   { name: 'FAQ', href: '/#faq' },
 ];
 

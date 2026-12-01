@@ -41,7 +41,7 @@ export default function Footer() {
             Schedule
           </Link>
           <Link href="/best-supporter" className="hover:text-[#C3A372] transition-colors">
-            Best Supporter
+            Attendance
           </Link>
           <Link href="/#faq" className="hover:text-[#C3A372] transition-colors">
             FAQ

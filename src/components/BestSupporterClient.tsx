@@ -126,31 +126,47 @@ export default function BestSupporterClient() {
     >
       {/* Header Halaman */}
       <header className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-        <span className="text-xs uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
-          Transparansi Kehadiran Suporter
+        <span className="text-[15px] uppercase tracking-[0.25em] text-[#C3A372] font-display block mb-2">
+          Data Kehadiran Mahasiswa
         </span>
         <h1
           id="heading-best-supporter"
-          className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#E7ECF3] font-bold tracking-wide"
+          className="font-display text-[39px] sm:text-[51px] text-[#E7ECF3] font-bold tracking-wide"
+          style={{
+            textShadow: '0 0 4px rgba(246, 224, 166, 0.75), 0 0 12px rgba(195, 163, 114, 0.5)',
+          }}
         >
-          Best Supporter
+          Rekapitulasi Kehadiran
         </h1>
         <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
-          Rekapitulasi terbuka kehadiran suporter keempat klan pada setiap mata lomba, termasuk Opening dan Closing Ceremony PEKMA XII.
+          Rekapitulasi terbuka kehadiran seluruh anggota klan pada setiap mata lomba, termasuk Opening dan Closing Ceremony PEKMA XII
         </p>
 
         {/* Status Sumber Data */}
-        <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-sm border border-[#444D56] bg-[#1B243B]/80 text-base font-body">
-          <span className="flex items-center gap-2 text-[#E7ECF3]">
-            <span
-              className={`w-2 h-2 rounded-full ${
-                dataSource === 'sheets' ? 'bg-[#83965B]' : 'bg-[#C3A372]'
-              }`}
-            />
-            {dataSource === 'sheets'
-              ? 'Terhubung ke Google Sheets Resmi'
-              : 'Coming Soon — Menunggu Data Google Sheets Resmi (Pratinjau UI)'}
-          </span>
+        <div className="mt-6 mx-auto w-full max-w-[360px] sm:w-[390px] min-h-[88px] py-5 px-6 inline-flex flex-col items-center justify-center gap-2 rounded-sm border border-[#444D56] bg-[#1B243B]/80">
+          {dataSource === 'sheets' ? (
+            <span className="flex items-center gap-2 text-[#E7ECF3] text-base font-body">
+              <span className="w-2 h-2 rounded-full bg-[#83965B]" />
+              Terhubung ke Google Sheets Resmi
+            </span>
+          ) : (
+            <span className="relative inline-block">
+              <span
+                className="font-display text-2xl sm:text-3xl font-bold tracking-widest text-[#C3A372]"
+                style={{
+                  textShadow: '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
+                }}
+              >
+                COMING SOON
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 font-display text-2xl sm:text-3xl font-bold tracking-widest text-transparent bg-clip-text animate-text-shimmer pointer-events-none select-none"
+              >
+                COMING SOON
+              </span>
+            </span>
+          )}
           {GOOGLE_SHEETS_CSV_URL && (
             <button
               type="button"

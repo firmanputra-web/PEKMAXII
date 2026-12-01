@@ -406,3 +406,34 @@ body::before {
     opacity: 0;
   }
 }
+
+/* 14. Animasi Kilauan Cahaya Putih Horizontal (Kiri ke Kanan) pada Teks */
+@keyframes text-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  55%, 100% {
+    background-position: 0% 0;
+  }
+}
+
+.animate-text-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 38%,
+    rgba(255, 255, 255, 0.95) 50%,
+    transparent 62%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: text-shimmer 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-text-shimmer {
+    animation: none;
+    background-image: none;
+  }
+}
