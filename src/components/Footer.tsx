@@ -1,20 +1,23 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { SHOW_PEKMA_LOGO } from '@/config/branding';
 
 export default function Footer() {
   return (
     <footer className="w-full bg-[#0B101D] text-[#9AA7B7] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
         {/* Monogram Lockup */}
-        <div className="relative w-11 h-11 mb-3">
-          <Image
-            src="/images/pekma-logo.svg"
-            alt="Logo PEKMA XII"
-            fill
-            sizes="44px"
-            className="object-contain"
-          />
-        </div>
+        {SHOW_PEKMA_LOGO && (
+          <div className="relative w-11 h-11 mb-3">
+            <Image
+              src="/images/pekma-logo.svg"
+              alt="Logo PEKMA XII"
+              fill
+              sizes="44px"
+              className="object-contain"
+            />
+          </div>
+        )}
 
         <h2 className="font-display text-lg sm:text-xl text-[#E7ECF3] font-bold tracking-wider">
           PEKMA XII: AETERNA FATI TENTATIO

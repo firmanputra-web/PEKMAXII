@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { SHOW_PEKMA_LOGO } from '@/config/branding';
 
 interface NavItem {
   name: string;
@@ -72,16 +73,18 @@ export default function Navbar() {
             className="flex items-center gap-3 group focus:outline-none focus:ring-1 focus:ring-[#C3A372]"
             aria-label="Beranda PEKMA XII: Fortis Spectra"
           >
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded overflow-hidden">
-              <Image
-                src="/images/pekma-logo.svg"
-                alt="Logo PEKMA XII"
-                fill
-                sizes="40px"
-                className="object-contain"
-                priority
-              />
-            </div>
+            {SHOW_PEKMA_LOGO && (
+              <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded overflow-hidden">
+                <Image
+                  src="/images/pekma-logo.svg"
+                  alt="Logo PEKMA XII"
+                  fill
+                  sizes="40px"
+                  className="object-contain"
+                  priority
+                />
+              </div>
+            )}
             <div className="flex flex-col">
               <span className="font-display font-bold text-base sm:text-lg tracking-wider text-[#E7ECF3] group-hover:text-[#C3A372] transition-colors">
                 PEKMA XII

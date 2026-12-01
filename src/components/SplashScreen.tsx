@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { SHOW_PEKMA_LOGO } from '@/config/branding';
 
 export default function SplashScreen() {
   const [isFadingOut, setIsFadingOut] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(SHOW_PEKMA_LOGO);
 
   useEffect(() => {
+    if (!SHOW_PEKMA_LOGO) return;
+
     const fadeTimer = setTimeout(() => {
       setIsFadingOut(true);
     }, 3500);
@@ -22,7 +25,7 @@ export default function SplashScreen() {
     };
   }, []);
 
-  if (!isVisible) return null;
+  if (!SHOW_PEKMA_LOGO || !isVisible) return null;
 
   return (
     <div
