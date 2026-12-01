@@ -101,7 +101,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Turnamen mini soccer antarklan bersistem gugur yang mempertemukan dua tim per klan dengan adaptasi peraturan resmi FIFA',
     dateTime: 'Sabtu, 12 Desember 2026 • 15.30 – 20.00 WIB',
     venue: 'Lapangan Hijau PKN STAN',
-    guidebookUrl: 'https://drive.google.com/drive/folders/1qfgjYpwKNzLl0g_abZJXYD7nE_nDX_NM?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1hhwiBZ1rL2jX8fcEOW33g4OwEvswYAU0/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -113,7 +113,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Turnamen futsal antarklan berstandar FIFA yang mempertemukan dua tim per klan melalui fase penyisihan grup hingga babak gugur',
     dateTime: 'Minggu, 13 Desember 2026 • 08.00 – 17.00 WIB',
     venue: 'GOR Futsal PKN STAN',
-    guidebookUrl: 'https://drive.google.com/drive/folders/14-4q6d2OOQymaBvtQknUlWDjvkyp8qfP?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1WHJG-Akg3kTM6PxyzdwOFM72Kq7wVLrr/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -125,7 +125,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Laga basket bersistem gugur antarklan dengan format 5x5 untuk kategori putra serta 3x3 untuk kategori putri',
     dateTime: 'Senin, 14 Desember 2026 • 16.00 – 21.00 WIB',
     venue: 'Lapangan Basket Outdoor PKN STAN',
-    guidebookUrl: 'https://drive.google.com/drive/folders/1yBWZUi-nNeBDCeUc4AIYuKZELPvO4yHY?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/12CW9KBU_Rys4aDo0udM_00G6U8hJMxMC/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -137,7 +137,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Pertandingan voli antarklan kategori putra dan putri yang mengusung sistem gugur dengan format permainan Best of Three',
     dateTime: 'Selasa, 15 Desember 2026 • 15.30 – 20.30 WIB',
     venue: 'Lapangan Voli PKN STAN',
-    guidebookUrl: 'https://drive.google.com/drive/folders/1ikPPjMdMF5YEsGnU1sNWqivl_cfg3hsl?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1JiHJ8lfMQzVDC2pDCKO7LN7XoP8j3EA9/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -153,11 +153,11 @@ export const COMPETITIONS_DATA: Competition[] = [
     handbookOptions: [
       {
         label: 'FIFA',
-        url: 'https://drive.google.com/drive/folders/19C4mzxVbWG0_hV64018KRVIytTA23b1K?usp=drive_link',
+        url: 'https://drive.google.com/file/d/1IyA-zg3yOHkXQ30Tn1k1n8Gvn9fu2EEA/view?usp=drive_link',
       },
       {
         label: 'Mobile Legends',
-        url: 'https://drive.google.com/drive/folders/1bP4GPZX1MQnaHeRiOLY8-OtGBazwT8XA?usp=drive_link',
+        url: 'https://drive.google.com/file/d/1rqSyBkeg4xUdz9xCupr_VVn5NCDh9jhA/view?usp=drive_link',
       },
     ],
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
@@ -171,7 +171,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Lima permainan ketangkasan tim campuran antarklan yang menguji kekompakan mulai dari babak penyisihan hingga final',
     dateTime: 'Kamis, 17 Desember 2026 • 08.00 – 12.00 WIB',
     venue: 'Lapangan Upacara PKN STAN',
-    guidebookUrl: 'https://drive.google.com/drive/folders/13OX9KNZNd3ViH9bdR27uppmIWiqRgjRP?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/12js1MA5x9MwLkQlYID63EX4mffv9_P8O/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
 
@@ -185,7 +185,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Turnamen catur antarklan kategori perorangan Swiss 5 babak dan beregu campuran round robin yang menguji taktik serta konsentrasi',
     dateTime: 'Sabtu, 12 Desember 2026 • 10.00 – 16.00 WIB',
     venue: 'Lobby Gedung M PKN STAN',
-    guidebookUrl: 'https://drive.google.com/drive/folders/1gJ5ldvrE-I1lqvTcsYuJvQE8D6CpDTc5?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1iITV4GMIDabwnx92h5dBc9rdoFjoTSq_/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -197,7 +197,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Kejuaraan badminton beregu campuran berformat Sudirman Cup yang mempertandingkan lima partai penuh dari fase grup hingga babak gugur',
     dateTime: 'Minggu, 13 Desember 2026 • 08.00 – 18.00 WIB',
     venue: 'GOR Bulu Tangkis PKN STAN',
-    guidebookUrl: 'https://drive.google.com/drive/folders/1uEqNgqxE0NBcF_pwG6jQ8UYmQTgh2nyT?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1FlQUDM_n5J-LLsNOoE_RP39tOW-y8GDa/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -209,7 +209,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Turnamen tenis lapangan antarklan bersistem gugur yang mempertandingkan kategori ganda putra, ganda putri, dan ganda campuran',
     dateTime: 'Senin, 14 Desember 2026 • 07.00 – 11.30 WIB',
     venue: 'Lapangan Tenis PKN STAN',
-    guidebookUrl: 'https://drive.google.com/drive/folders/1nQqvDgCeMrp6VKqZH-9Z9_gIGjvKEdeQ?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1mXejSr2f051V8oLClzFfY9cXuofGIfEL/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -221,7 +221,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Duel tenis meja beregu antarklan berformat best of five yang mempertandingkan ganda putra, ganda putri, serta ganda campuran',
     dateTime: 'Selasa, 15 Desember 2026 • 13.00 – 18.00 WIB',
     venue: 'Aula Serbaguna Gedung C PKN STAN',
-    guidebookUrl: 'https://drive.google.com/drive/folders/1i16XCM3zSd-xxLDoPjsffkd-r12EdgXs?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1brfMB63P4FXFxTGTbR_uTx_Qw95dFZBo/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -233,7 +233,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Perlombaan lari estafet antarklan kategori putra, putri, dan campuran yang menguji kecepatan tim berdasarkan catatan waktu tercepat',
     dateTime: 'Kamis, 17 Desember 2026 • 06.30 – 10.30 WIB',
     venue: 'Lintasan Lari Stadion PKN STAN',
-    guidebookUrl: 'https://drive.google.com/drive/folders/1AI96BzBnp0ngFVju4LwU4BFgYIdxxl5J?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/16p2a40Es5Z2KCgYriK_kNN97ZceJ9qMO/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
 
