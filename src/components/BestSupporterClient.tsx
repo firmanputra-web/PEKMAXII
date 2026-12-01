@@ -19,7 +19,8 @@ const CATEGORIES: ('Semua' | SupporterCategory)[] = [
   'Closing',
 ];
 
-function formatNumber(val: number): string {
+function formatNumber(val: number, isPlaceholder: boolean): string {
+  if (isPlaceholder) return '-';
   return Number.isInteger(val) ? String(val) : val.toFixed(1);
 }
 
@@ -254,7 +255,7 @@ export default function BestSupporterClient() {
                 </h2>
               </div>
               <span className="text-sm font-body text-[#9AA7B7]">
-                Persentase Suporter per Klan
+                Persentase kehadiran per Klan
               </span>
             </div>
 
@@ -280,7 +281,7 @@ export default function BestSupporterClient() {
                         className="font-display text-sm sm:text-base font-bold"
                         style={{ color: clan.secondaryColor }}
                       >
-                        {percentage.toFixed(1)}%
+                        {percentage === 0 ? '0%' : `${percentage.toFixed(1)}%`}
                       </span>
                     </div>
 
@@ -291,7 +292,7 @@ export default function BestSupporterClient() {
                       aria-valuenow={percentage}
                       aria-valuemin={0}
                       aria-valuemax={100}
-                      aria-label={`Persentase suporter ${clan.name}`}
+                      aria-label={`Persentase kehadiran ${clan.name}`}
                     >
                       <div
                         className="h-full transition-all duration-500"
@@ -340,19 +341,19 @@ export default function BestSupporterClient() {
                     <div className="flex items-center justify-between">
                       <dt className="text-[#9AA7B7]">Total Kehadiran</dt>
                       <dd className="font-display font-bold text-[#E7ECF3]">
-                        {formatNumber(total)}
+                        {formatNumber(total, dataSource === 'mock')}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between">
                       <dt className="text-[#9AA7B7]">Jumlah Sesi</dt>
                       <dd className="font-display font-semibold text-[#E7ECF3]">
-                        {formatNumber(sessions)}
+                        {formatNumber(sessions, dataSource === 'mock')}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between pt-2 border-t border-[#444D56]/40">
                       <dt className="text-[#C3A372]">Rata-Rata / Sesi</dt>
                       <dd className="font-display font-bold text-[#C3A372]">
-                        {formatNumber(average)}
+                        {formatNumber(average, dataSource === 'mock')}
                       </dd>
                     </div>
                   </dl>
@@ -385,16 +386,16 @@ export default function BestSupporterClient() {
                       <tr key={`${row.date}-${idx}`} className="hover:bg-[#1B243B]/50">
                         <td className="py-3 px-5 text-[#E7ECF3]">{row.date}</td>
                         <td className="py-3 px-4 text-right text-[#E7ECF3]">
-                          {formatNumber(row.counts.solarix)}
+                          {formatNumber(row.counts.solarix, dataSource === 'mock')}
                         </td>
                         <td className="py-3 px-4 text-right text-[#E7ECF3]">
-                          {formatNumber(row.counts.patronix)}
+                          {formatNumber(row.counts.patronix, dataSource === 'mock')}
                         </td>
                         <td className="py-3 px-4 text-right text-[#E7ECF3]">
-                          {formatNumber(row.counts.vyridian)}
+                          {formatNumber(row.counts.vyridian, dataSource === 'mock')}
                         </td>
                         <td className="py-3 px-5 text-right text-[#E7ECF3]">
-                          {formatNumber(row.counts.levastra)}
+                          {formatNumber(row.counts.levastra, dataSource === 'mock')}
                         </td>
                       </tr>
                     ))}

@@ -36,38 +36,36 @@ export const GOOGLE_SHEETS_CSV_URL: string =
  * sebelum URL Google Sheets resmi ditautkan.
  */
 export const MOCK_SUPPORTER_CSV = `No,Kategori,Cabang Lomba,Tanggal,Solarix,Patronix,Vyridian,Levastra
-1,Opening,Opening Ceremony PEKMA XII,12 Desember 2026,210,195,188,204
-1,Opening,Opening Ceremony PEKMA XII,Total,210,195,188,204
-1,Opening,Opening Ceremony PEKMA XII,Jumlah Sesi,1,1,1,1
-1,Opening,Opening Ceremony PEKMA XII,Rata-Rata,210,195,188,204
-1,Opening,Opening Ceremony PEKMA XII,Persentase Suporter,26.3%,24.5%,23.6%,25.6%
-2,Akademik,Voice of Vision (VoV),12 Desember 2026,64,58,52,61
-2,Akademik,Voice of Vision (VoV),13 Desember 2026,72,66,60,68
-2,Akademik,Voice of Vision (VoV),Total,136,124,112,129
-2,Akademik,Voice of Vision (VoV),Jumlah Sesi,2,2,2,2
-2,Akademik,Voice of Vision (VoV),Rata-Rata,68,62,56,64.5
-2,Akademik,Voice of Vision (VoV),Persentase Suporter,27.1%,24.8%,22.4%,25.7%
-3,Olahraga,Futsal,13 Desember 2026,145,138,129,142
-3,Olahraga,Futsal,15 Desember 2026,162,155,148,158
-3,Olahraga,Futsal,Total,307,293,277,300
-3,Olahraga,Futsal,Jumlah Sesi,2,2,2,2
-3,Olahraga,Futsal,Rata-Rata,153.5,146.5,138.5,150
-3,Olahraga,Futsal,Persentase Suporter,26.1%,24.9%,23.5%,25.5%
-4,Olahraga,Basket,14 Desember 2026,118,132,110,125
-4,Olahraga,Basket,Total,118,132,110,125
-4,Olahraga,Basket,Jumlah Sesi,1,1,1,1
-4,Olahraga,Basket,Rata-Rata,118,132,110,125
-4,Olahraga,Basket,Persentase Suporter,24.3%,27.2%,22.7%,25.8%
-5,Seni,Vocalitera Fiesta,16 Desember 2026,98,104,112,96
-5,Seni,Vocalitera Fiesta,Total,98,104,112,96
-5,Seni,Vocalitera Fiesta,Jumlah Sesi,1,1,1,1
-5,Seni,Vocalitera Fiesta,Rata-Rata,98,104,112,96
-5,Seni,Vocalitera Fiesta,Persentase Suporter,23.9%,25.4%,27.3%,23.4%
-6,Closing,Closing Ceremony & Awarding,19 Desember 2026,230,225,218,227
-6,Closing,Closing Ceremony & Awarding,Total,230,225,218,227
-6,Closing,Closing Ceremony & Awarding,Jumlah Sesi,1,1,1,1
-6,Closing,Closing Ceremony & Awarding,Rata-Rata,230,225,218,227
-6,Closing,Closing Ceremony & Awarding,Persentase Suporter,25.6%,25.0%,24.2%,25.2%`;
+1,Opening,Opening Ceremony PEKMA XII,Belum ada kegiatan,0,0,0,0
+1,Opening,Opening Ceremony PEKMA XII,Total,0,0,0,0
+1,Opening,Opening Ceremony PEKMA XII,Jumlah Sesi,0,0,0,0
+1,Opening,Opening Ceremony PEKMA XII,Rata-Rata,0,0,0,0
+1,Opening,Opening Ceremony PEKMA XII,Persentase Suporter,0%,0%,0%,0%
+2,Akademik,Voice of Vision (VoV),Belum ada kegiatan,0,0,0,0
+2,Akademik,Voice of Vision (VoV),Total,0,0,0,0
+2,Akademik,Voice of Vision (VoV),Jumlah Sesi,0,0,0,0
+2,Akademik,Voice of Vision (VoV),Rata-Rata,0,0,0,0
+2,Akademik,Voice of Vision (VoV),Persentase Suporter,0%,0%,0%,0%
+3,Olahraga,Futsal,Belum ada kegiatan,0,0,0,0
+3,Olahraga,Futsal,Total,0,0,0,0
+3,Olahraga,Futsal,Jumlah Sesi,0,0,0,0
+3,Olahraga,Futsal,Rata-Rata,0,0,0,0
+3,Olahraga,Futsal,Persentase Suporter,0%,0%,0%,0%
+4,Olahraga,Basket,Belum ada kegiatan,0,0,0,0
+4,Olahraga,Basket,Total,0,0,0,0
+4,Olahraga,Basket,Jumlah Sesi,0,0,0,0
+4,Olahraga,Basket,Rata-Rata,0,0,0,0
+4,Olahraga,Basket,Persentase Suporter,0%,0%,0%,0%
+5,Seni,Vocalitera Fiesta,Belum ada kegiatan,0,0,0,0
+5,Seni,Vocalitera Fiesta,Total,0,0,0,0
+5,Seni,Vocalitera Fiesta,Jumlah Sesi,0,0,0,0
+5,Seni,Vocalitera Fiesta,Rata-Rata,0,0,0,0
+5,Seni,Vocalitera Fiesta,Persentase Suporter,0%,0%,0%,0%
+6,Closing,Closing Ceremony & Awarding,Belum ada kegiatan,0,0,0,0
+6,Closing,Closing Ceremony & Awarding,Total,0,0,0,0
+6,Closing,Closing Ceremony & Awarding,Jumlah Sesi,0,0,0,0
+6,Closing,Closing Ceremony & Awarding,Rata-Rata,0,0,0,0
+6,Closing,Closing Ceremony & Awarding,Persentase Suporter,0%,0%,0%,0%`;
 
 const EMPTY_METRICS: ClanMetrics = {
   solarix: 0,
