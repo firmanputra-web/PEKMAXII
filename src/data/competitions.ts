@@ -153,11 +153,11 @@ export const COMPETITIONS_DATA: Competition[] = [
     handbookOptions: [
       {
         label: 'FIFA',
-        url: 'https://drive.google.com/file/d/1IyA-zg3yOHkXQ30Tn1k1n8Gvn9fu2EEA/view?usp=drive_link',
+        url: 'https://drive.google.com/file/d/1tnSjSVG5-d0nl_CubMmFiDNTNQ_4oy5l/view?usp=drive_link',
       },
       {
         label: 'Mobile Legends',
-        url: 'https://drive.google.com/file/d/1rqSyBkeg4xUdz9xCupr_VVn5NCDh9jhA/view?usp=drive_link',
+        url: 'https://drive.google.com/file/d/1CmpqRDS5oNAxA97h8a6YUuRri9aiutlG/view?usp=drive_link',
       },
     ],
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
@@ -221,7 +221,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Duel tenis meja beregu antarklan berformat best of five yang mempertandingkan ganda putra, ganda putri, serta ganda campuran',
     dateTime: 'Selasa, 15 Desember 2026 • 13.00 – 18.00 WIB',
     venue: 'Aula Serbaguna Gedung C PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1brfMB63P4FXFxTGTbR_uTx_Qw95dFZBo/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1ooT1RorUHMqA2hW41lr4mJxgL4QwIL9X/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -233,7 +233,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Perlombaan lari estafet antarklan kategori putra, putri, dan campuran yang menguji kecepatan tim berdasarkan catatan waktu tercepat',
     dateTime: 'Kamis, 17 Desember 2026 • 06.30 – 10.30 WIB',
     venue: 'Lintasan Lari Stadion PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/16p2a40Es5Z2KCgYriK_kNN97ZceJ9qMO/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1pIZIM6KvJg0w2i1NbCJ5oBINYl8KvA_K/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
 
