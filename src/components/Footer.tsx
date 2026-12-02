@@ -4,7 +4,7 @@ import { SHOW_PEKMA_LOGO } from '@/config/branding';
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#0B101D] text-[#9AA7B7] py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="relative z-10 w-full bg-[#0B101D] text-[#9AA7B7] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
         {/* Monogram Lockup */}
         {SHOW_PEKMA_LOGO && (
