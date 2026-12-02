@@ -171,7 +171,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Lima permainan ketangkasan tim campuran antarklan yang menguji kekompakan mulai dari babak penyisihan hingga final',
     dateTime: 'Kamis, 17 Desember 2026 • 08.00 – 12.00 WIB',
     venue: 'Lapangan Upacara PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/12js1MA5x9MwLkQlYID63EX4mffv9_P8O/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1RI7k5XGoadBEG28ly6vGDcGwTrXxxjDG/view?usp=sharing',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
 
