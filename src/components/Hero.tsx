@@ -41,6 +41,32 @@ const HERO_STARS: HeroStar[] = [
   { top: '47%', left: '75%', size: 10, kind: 'sparkle', color: '#E7ECF3', duration: '4.4s', delay: '0.4s' },
 ];
 
+interface HeroFirefly {
+  top: string;
+  left: string;
+  size: number;
+  duration: string;
+  delay: string;
+  drift: string;
+}
+
+const HERO_FIREFLIES: HeroFirefly[] = [
+  { top: '76%', left: '10%', size: 4, duration: '9.5s', delay: '0s', drift: '16px' },
+  { top: '82%', left: '21%', size: 3, duration: '11s', delay: '1.4s', drift: '-14px' },
+  { top: '68%', left: '32%', size: 5, duration: '10s', delay: '2.6s', drift: '18px' },
+  { top: '85%', left: '44%', size: 3, duration: '12s', delay: '0.8s', drift: '-12px' },
+  { top: '74%', left: '56%', size: 4, duration: '9.8s', delay: '3.1s', drift: '15px' },
+  { top: '80%', left: '68%', size: 5, duration: '10.6s', delay: '1.9s', drift: '-18px' },
+  { top: '70%', left: '79%', size: 3, duration: '11.4s', delay: '0.5s', drift: '12px' },
+  { top: '84%', left: '89%', size: 4, duration: '9.2s', delay: '2.2s', drift: '-15px' },
+  { top: '58%', left: '15%', size: 3, duration: '10.8s', delay: '4.0s', drift: '14px' },
+  { top: '62%', left: '84%', size: 4, duration: '11.8s', delay: '3.4s', drift: '-16px' },
+  { top: '54%', left: '40%', size: 3, duration: '12.4s', delay: '4.8s', drift: '10px' },
+  { top: '56%', left: '62%', size: 3, duration: '10.4s', delay: '2.8s', drift: '-11px' },
+  { top: '90%', left: '28%', size: 4, duration: '11.2s', delay: '5.2s', drift: '17px' },
+  { top: '88%', left: '74%', size: 4, duration: '9.6s', delay: '4.2s', drift: '-14px' },
+];
+
 export default function Hero() {
   return (
     <section
@@ -58,6 +84,29 @@ export default function Hero() {
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#131B2E]/35 via-[#131B2E]/20 to-[#131B2E]" />
+      </div>
+
+      {/* Partikel Kunang-Kunang Emas Melayang Pelan di Latar Langit Malam */}
+      <div className="absolute inset-0 pointer-events-none z-[4] overflow-hidden" aria-hidden="true">
+        {HERO_FIREFLIES.map((firefly, idx) => (
+          <span
+            key={idx}
+            className="absolute rounded-full animate-firefly"
+            style={
+              {
+                top: firefly.top,
+                left: firefly.left,
+                width: `${firefly.size}px`,
+                height: `${firefly.size}px`,
+                backgroundColor: '#F6E0A6',
+                boxShadow: '0 0 8px 2px rgba(246, 224, 166, 0.75)',
+                '--firefly-duration': firefly.duration,
+                '--firefly-delay': firefly.delay,
+                '--firefly-drift': firefly.drift,
+              } as CSSProperties
+            }
+          />
+        ))}
       </div>
 
       {/* Efek Kilauan Bintang di Langit & Sekitar Tulisan PEKMA XII */}
@@ -120,16 +169,27 @@ export default function Hero() {
 
         {/* Lockup Judul Utama */}
         <h1 className="flex flex-col items-center">
-          <span
-            className="font-magic text-[65px] sm:text-[101px] md:text-[133px] text-[#C3A372] font-normal leading-none tracking-widest select-none antialiased"
-            style={{
-              textShadow:
-                '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
-            }}
-          >
-            PEKMA XII
+          <span className="relative inline-block animate-hero-title">
+            <span
+              className="font-magic text-[65px] sm:text-[101px] md:text-[133px] text-[#C3A372] font-normal leading-none tracking-widest select-none antialiased"
+              style={{
+                textShadow:
+                  '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
+              }}
+            >
+              PEKMA XII
+            </span>
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 font-magic text-[65px] sm:text-[101px] md:text-[133px] font-normal leading-none tracking-widest select-none antialiased text-transparent bg-clip-text animate-gold-metallic pointer-events-none"
+            >
+              PEKMA XII
+            </span>
           </span>
-          <span className="font-display text-[21px] sm:text-[33px] md:text-[45px] text-[#E7ECF3] tracking-[0.16em] font-semibold mt-1">
+          <span
+            className="font-display text-[21px] sm:text-[33px] md:text-[45px] text-[#E7ECF3] tracking-[0.16em] font-semibold mt-1 animate-hero-title"
+            style={{ animationDelay: '0.18s' }}
+          >
             ~AETERNA FATI TENTATIO~
           </span>
         </h1>

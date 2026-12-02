@@ -1,5 +1,8 @@
+'use client';
+
 import { useId } from 'react';
 import { CLANS_DATA } from '@/data/clans';
+import { useInView } from '@/hooks/useInView';
 import ClanCard from './ClanCard';
 
 function AnimatedTargetEmblem({ side }: { side: 'left' | 'right' }) {
@@ -86,6 +89,8 @@ function AnimatedTargetEmblem({ side }: { side: 'left' | 'right' }) {
 }
 
 export default function ClanSection() {
+  const { ref: gridRef, isInView } = useInView<HTMLDivElement>(0.12);
+
   return (
     <section
       id="klan"
@@ -109,10 +114,10 @@ export default function ClanSection() {
         </h2>
       </div>
 
-      {/* Grid 4 Klan Setara: 1 kolom di HP, 2 kolom di Tablet, 4 kolom di Desktop */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        {CLANS_DATA.map((clan) => (
-          <ClanCard key={clan.id} clan={clan} />
+      {/* Grid 4 Klan Setara dengan Staggered Entrance: 1 kolom di HP, 2 kolom di Tablet, 4 kolom di Desktop */}
+      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {CLANS_DATA.map((clan, index) => (
+          <ClanCard key={clan.id} clan={clan} index={index} isVisible={isInView} />
         ))}
       </div>
     </section>

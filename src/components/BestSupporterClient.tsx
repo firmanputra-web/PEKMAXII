@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CLANS_DATA, Clan } from '@/data/clans';
 import {
   CompetitionSupporterSummary,
@@ -34,6 +34,12 @@ export default function BestSupporterClient() {
 
   const [selectedCategory, setSelectedCategory] = useState<'Semua' | SupporterCategory>('Semua');
   const [selectedCompId, setSelectedCompId] = useState<string>('');
+  const [animFactor, setAnimFactor] = useState<number>(0);
+
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pillRect, setPillRect] = useState<{ x: number; y: number; w: number; h: number } | null>(
+    null
+  );
 
   const fetchSheetsData = useCallback(async () => {
     if (!GOOGLE_SHEETS_CSV_URL) {
@@ -115,6 +121,60 @@ export default function BestSupporterClient() {
     return found || filteredCompetitions[0] || null;
   }, [filteredCompetitions, selectedCompId]);
 
+  const activeCompKey = activeCompetition?.id ?? '';
+
+  // Animasi count-up & progress bar scaleX setiap kali acara/data berubah
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      const timer = setTimeout(() => setAnimFactor(1), 0);
+      return () => clearTimeout(timer);
+    }
+
+    let rafId = 0;
+    let startTime: number | null = null;
+    const duration = 750;
+
+    const resetTimer = setTimeout(() => setAnimFactor(0), 0);
+
+    const step = (timestamp: number) => {
+      if (startTime === null) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const t = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setAnimFactor(eased);
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => {
+      clearTimeout(resetTimer);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [activeCompKey, dataSource]);
+
+  // Sliding pill indicator mengikuti tombol kategori aktif
+  useEffect(() => {
+    const updatePill = () => {
+      const activeBtn = tabRefs.current[selectedCategory];
+      if (!activeBtn) return;
+      setPillRect({
+        x: activeBtn.offsetLeft,
+        y: activeBtn.offsetTop,
+        w: activeBtn.offsetWidth,
+        h: activeBtn.offsetHeight,
+      });
+    };
+
+    updatePill();
+    window.addEventListener('resize', updatePill);
+    return () => window.removeEventListener('resize', updatePill);
+  }, [selectedCategory]);
+
   const getClanValue = (
     metrics: { solarix: number; patronix: number; vyridian: number; levastra: number },
     clanId: Clan['id']
@@ -151,7 +211,7 @@ export default function BestSupporterClient() {
               Terhubung ke Google Sheets Resmi
             </span>
           ) : (
-            <span className="relative inline-block">
+            <span className="relative inline-block animate-coming-soon-pulse">
               <span
                 className="font-display text-2xl sm:text-3xl font-bold tracking-widest text-[#C3A372]"
                 style={{
@@ -187,33 +247,54 @@ export default function BestSupporterClient() {
         )}
       </header>
 
-      {/* 1. Filter Kategori */}
-      <div
-        role="group"
-        aria-label="Filter Kategori Best Supporter"
-        className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6"
-      >
-        {CATEGORIES.map((cat) => {
-          const isSelected = selectedCategory === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => {
-                setSelectedCategory(cat);
-                setSelectedCompId('');
+      {/* 1. Filter Kategori dengan Sliding Pill */}
+      <div className="flex justify-center mb-6">
+        <div
+          role="group"
+          aria-label="Filter Kategori Best Supporter"
+          className="relative inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+        >
+          {pillRect && (
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-0 rounded-full bg-[#C3A372] pointer-events-none z-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              style={{
+                width: '100px',
+                height: `${pillRect.h}px`,
+                transformOrigin: 'left center',
+                transform: `translate3d(${pillRect.x}px, ${pillRect.y}px, 0) scaleX(${
+                  pillRect.w / 100
+                })`,
               }}
-              aria-pressed={isSelected}
-              className={`px-4 py-1.5 rounded-full text-sm font-body border transition-colors focus:outline-none focus:ring-1 focus:ring-[#C3A372] ${
-                isSelected
-                  ? 'border-[#C3A372] bg-[#C3A372] text-[#131B2E] font-semibold'
-                  : 'border-[#444D56] bg-[#1B243B]/60 text-[#9AA7B7] hover:border-[#C3A372]/60 hover:text-[#E7ECF3]'
-              }`}
-            >
-              {cat}
-            </button>
-          );
-        })}
+            />
+          )}
+          {CATEGORIES.map((cat) => {
+            const isSelected = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                ref={(el) => {
+                  tabRefs.current[cat] = el;
+                }}
+                type="button"
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  setSelectedCompId('');
+                }}
+                aria-pressed={isSelected}
+                className={`relative z-10 px-4 py-1.5 rounded-full text-sm font-body border transition-colors focus:outline-none focus:ring-1 focus:ring-[#C3A372] cursor-pointer ${
+                  isSelected
+                    ? pillRect
+                      ? 'border-[#C3A372] bg-transparent text-[#131B2E] font-semibold'
+                      : 'border-[#C3A372] bg-[#C3A372] text-[#131B2E] font-semibold'
+                    : 'border-[#444D56] bg-[#1B243B]/60 text-[#9AA7B7] hover:border-[#C3A372]/60 hover:text-[#E7ECF3]'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Pilihan Mata Lomba dalam Kategori */}
@@ -306,6 +387,8 @@ export default function BestSupporterClient() {
               {CLANS_DATA.map((clan) => {
                 const percentage = getClanValue(activeCompetition.percentages, clan.id);
                 const clampedWidth = Math.max(0, Math.min(100, percentage));
+                const animatedPct = percentage * animFactor;
+                const scaleRatio = (clampedWidth * animFactor) / 100;
 
                 return (
                   <div key={clan.id} className="space-y-1.5">
@@ -321,14 +404,14 @@ export default function BestSupporterClient() {
                         <span className="text-xs text-[#9AA7B7]">({clan.prodiCode})</span>
                       </div>
                       <span
-                        className="font-display text-sm sm:text-base font-bold"
+                        className="font-display text-sm sm:text-base font-bold tabular-nums"
                         style={{ color: clan.secondaryColor }}
                       >
-                        {percentage === 0 ? '0%' : `${percentage.toFixed(1)}%`}
+                        {percentage === 0 ? '0%' : `${animatedPct.toFixed(1)}%`}
                       </span>
                     </div>
 
-                    {/* Track & Bar */}
+                    {/* Track & Bar (GPU Transform scaleX) */}
                     <div
                       className="w-full h-3.5 rounded-sm bg-[#131B2E] border border-[#444D56]/70 overflow-hidden"
                       role="progressbar"
@@ -338,9 +421,9 @@ export default function BestSupporterClient() {
                       aria-label={`Persentase kehadiran ${clan.name}`}
                     >
                       <div
-                        className="h-full transition-all duration-500"
+                        className="h-full w-full origin-left will-change-transform"
                         style={{
-                          width: `${clampedWidth}%`,
+                          transform: `scaleX(${scaleRatio})`,
                           background: `linear-gradient(90deg, ${clan.primaryColor} 0%, ${clan.secondaryColor} 100%)`,
                         }}
                       />

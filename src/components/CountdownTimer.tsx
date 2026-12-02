@@ -68,13 +68,16 @@ export default function CountdownTimer({ targetDate }: { targetDate?: string }) 
 
         {units.map((item) => (
           <div key={item.label} className="inline-flex items-baseline gap-1 sm:gap-1.5 whitespace-nowrap">
-            <span
-              className="font-display font-bold text-[15px] sm:text-xl md:text-2xl text-white tabular-nums"
-              style={{
-                textShadow: '0 0 6px rgba(255, 255, 255, 0.85), 0 0 12px rgba(255, 255, 255, 0.45)',
-              }}
-            >
-              {item.value === null ? '--' : item.value}
+            <span className="overflow-hidden inline-flex items-center">
+              <span
+                key={`${item.label}-${item.value === null ? 'empty' : item.value}`}
+                className="inline-block font-display font-bold text-[15px] sm:text-xl md:text-2xl text-white tabular-nums animate-countdown-roll"
+                style={{
+                  textShadow: '0 0 6px rgba(255, 255, 255, 0.85), 0 0 12px rgba(255, 255, 255, 0.45)',
+                }}
+              >
+                {item.value === null ? '--' : item.value}
+              </span>
             </span>
             <span className="font-body text-[13px] sm:text-base md:text-lg text-[#E7ECF3]/90">
               {item.label}

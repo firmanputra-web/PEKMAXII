@@ -8,6 +8,7 @@ export interface Clan {
   primaryColor: string;
   secondaryColor: string;
   borderColor: string;
+  glowColor: string;
   glintDelay: string;
   logoUrl: string;
   badgeLabel: string;
@@ -25,6 +26,7 @@ export const CLANS_DATA: Clan[] = [
     primaryColor: '#750504',
     secondaryColor: '#D5564C',
     borderColor: '#B91C1C',
+    glowColor: 'rgba(220, 38, 38, 0.55)',
     glintDelay: '-3s',
     logoUrl: '/images/clans/Logo Solarix (AP).png',
     badgeLabel: 'Prodi AP • Api',
@@ -40,6 +42,7 @@ export const CLANS_DATA: Clan[] = [
     primaryColor: '#0B375A',
     secondaryColor: '#4C91BA',
     borderColor: '#2563EB',
+    glowColor: 'rgba(37, 99, 235, 0.55)',
     glintDelay: '-2s',
     logoUrl: '/images/clans/Logo Patronix(ASP) (1).png',
     badgeLabel: 'Prodi ASP • Air',
@@ -55,6 +58,7 @@ export const CLANS_DATA: Clan[] = [
     primaryColor: '#364025',
     secondaryColor: '#83965B',
     borderColor: '#16A34A',
+    glowColor: 'rgba(22, 163, 74, 0.55)',
     glintDelay: '-1s',
     logoUrl: '/images/clans/Logo Vyridian (MAP).png',
     badgeLabel: 'Prodi MAP • Tanah',
@@ -70,6 +74,7 @@ export const CLANS_DATA: Clan[] = [
     primaryColor: '#522900',
     secondaryColor: '#B5743C',
     borderColor: '#6B3410',
+    glowColor: 'rgba(212, 175, 55, 0.6)',
     glintDelay: '0s',
     logoUrl: '/images/clans/Logo Levastra (MKN).png',
     badgeLabel: 'Prodi MKN • Petir',

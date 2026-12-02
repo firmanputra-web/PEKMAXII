@@ -1,6 +1,9 @@
+'use client';
+
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import { CONTACT_CHANNELS } from '@/data/faq';
+import { useInView } from '@/hooks/useInView';
 
 const WHATSAPP_CONTACTS = [
   { name: 'Awan', href: 'https://wa.me/6281540946579' },
@@ -69,6 +72,8 @@ function InstagramIcon() {
 }
 
 export default function FaqClient() {
+  const { ref: cardsRef, isInView } = useInView<HTMLDivElement>(0.15);
+
   return (
     <section
       id="faq"
@@ -156,11 +161,14 @@ export default function FaqClient() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {CONTACT_CHANNELS.map((channel) => (
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {CONTACT_CHANNELS.map((channel, index) => (
             <article
               key={channel.id}
-              className="rounded-lg bg-[#C3A372] border-4 border-[#856429] p-6 sm:p-7 shadow-md flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
+              className={`rounded-lg bg-[#C3A372] border-4 border-[#856429] p-6 sm:p-7 shadow-md flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
+                isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+              }`}
+              style={{ transitionDelay: `${index * 120}ms` }}
             >
               <div>
                 <span className="text-xs font-display uppercase tracking-widest text-[#131B2E]/80 block mb-1">

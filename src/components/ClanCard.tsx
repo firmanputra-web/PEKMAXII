@@ -1,11 +1,13 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, type MouseEvent } from 'react';
 import Image from 'next/image';
 import { Clan } from '@/data/clans';
 
 interface ClanCardProps {
   clan: Clan;
+  index?: number;
+  isVisible?: boolean;
 }
 
 function FallbackEmblem({ clanId, color }: { clanId: Clan['id']; color: string }) {
@@ -66,77 +68,118 @@ function InstagramIcon() {
 const BORDER_GLINT_GRADIENT =
   'conic-gradient(from 0deg, transparent 0deg, transparent 295deg, rgba(255,255,255,0.3) 322deg, rgba(255,255,255,0.95) 342deg, #ffffff 350deg, rgba(255,255,255,0.85) 356deg, transparent 360deg)';
 
-export default function ClanCard({ clan }: ClanCardProps) {
+export default function ClanCard({ clan, index = 0, isVisible = true }: ClanCardProps) {
   const [imageError, setImageError] = useState(false);
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rotateX: Number((-y * 10).toFixed(2)),
+      rotateY: Number((x * 10).toFixed(2)),
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rotateX: 0, rotateY: 0 });
+  };
 
   return (
-    <article className="relative flex flex-col rounded-lg p-[4px] shadow-md transition-transform duration-300 hover:-translate-y-1">
-      {/* Pendaran Kilauan Cahaya Putih Halus di Sekitar Tepi Kartu */}
-      <div
-        className="absolute -inset-[3px] rounded-[11px] overflow-hidden blur-[4px] opacity-80 pointer-events-none z-0"
-        aria-hidden="true"
+    <div
+      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+      }`}
+      style={{ transitionDelay: `${index * 100}ms` }}
+    >
+      <article
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="group relative h-full flex flex-col rounded-lg p-[4px] shadow-md transition-transform duration-200 ease-out"
+        style={{
+          transform: `perspective(900px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
+          transformStyle: 'preserve-3d',
+        }}
       >
+        {/* Aura Pendaran Warna Khas Klan saat Hover */}
         <div
-          className="absolute left-1/2 top-1/2 w-[240%] aspect-square animate-border-glint"
+          className="absolute -inset-1 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-0"
           style={{
-            animationDelay: clan.glintDelay,
-            background: BORDER_GLINT_GRADIENT,
+            boxShadow: `0 0 28px 4px ${clan.glowColor}`,
           }}
+          aria-hidden="true"
         />
-      </div>
 
-      {/* Garis Tepi Berwarna Klan + Kilauan Cahaya Putih yang Bergerak Mengelilingi */}
-      <div
-        className="absolute inset-0 rounded-lg overflow-hidden pointer-events-none z-[1]"
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0" style={{ backgroundColor: clan.borderColor }} />
+        {/* Pendaran Kilauan Cahaya Putih Halus di Sekitar Tepi Kartu */}
         <div
-          className="absolute left-1/2 top-1/2 w-[240%] aspect-square animate-border-glint"
-          style={{
-            animationDelay: clan.glintDelay,
-            background: BORDER_GLINT_GRADIENT,
-          }}
-        />
-      </div>
-
-      {/* Isi Kartu Klan */}
-      <div className="relative z-10 flex-1 w-full flex flex-col items-center justify-between rounded-[4px] bg-[#C3A372] p-6 sm:p-7">
-        {/* Logo Klan */}
-        <div className="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto my-2 flex items-center justify-center animate-clan-float">
-          {!imageError ? (
-            <Image
-              src={clan.logoUrl}
-              alt={`Emblem resmi klan ${clan.name}`}
-              fill
-              sizes="(max-width: 640px) 160px, 192px"
-              className="object-contain"
-              onError={() => setImageError(true)}
-              priority={false}
-            />
-          ) : (
-            <FallbackEmblem clanId={clan.id} color="#131B2E" />
-          )}
+          className="absolute -inset-[3px] rounded-[11px] overflow-hidden blur-[4px] opacity-80 pointer-events-none z-0"
+          aria-hidden="true"
+        >
+          <div
+            className="absolute left-1/2 top-1/2 w-[240%] aspect-square animate-border-glint"
+            style={{
+              animationDelay: clan.glintDelay,
+              background: BORDER_GLINT_GRADIENT,
+            }}
+          />
         </div>
 
-        {/* Nama Klan */}
-        <h3 className="font-display text-xl sm:text-2xl text-[#131B2E] font-bold tracking-wider mt-4 mb-6 text-center">
-          {clan.name}
-        </h3>
-
-        {/* Tombol Instagram di Tengah */}
-        <div className="w-full flex items-center justify-center mt-auto">
-          <a
-            href={clan.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Instagram ${clan.name}`}
-            className="w-11 h-11 rounded-md bg-white hover:bg-neutral-100 shadow-sm flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
-          >
-            <InstagramIcon />
-          </a>
+        {/* Garis Tepi Berwarna Klan + Kilauan Cahaya Putih yang Bergerak Mengelilingi */}
+        <div
+          className="absolute inset-0 rounded-lg overflow-hidden pointer-events-none z-[1]"
+          aria-hidden="true"
+        >
+          <div className="absolute inset-0" style={{ backgroundColor: clan.borderColor }} />
+          <div
+            className="absolute left-1/2 top-1/2 w-[240%] aspect-square animate-border-glint"
+            style={{
+              animationDelay: clan.glintDelay,
+              background: BORDER_GLINT_GRADIENT,
+            }}
+          />
         </div>
-      </div>
-    </article>
+
+        {/* Isi Kartu Klan */}
+        <div className="relative z-10 flex-1 w-full flex flex-col items-center justify-between rounded-[4px] bg-[#C3A372] p-6 sm:p-7">
+          {/* Floating Crest: Terangkat halus dengan drop-shadow saat di-hover */}
+          <div className="transition-all duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.03] group-hover:drop-shadow-[0_12px_16px_rgba(19,27,46,0.45)]">
+            <div className="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto my-2 flex items-center justify-center animate-clan-float">
+              {!imageError ? (
+                <Image
+                  src={clan.logoUrl}
+                  alt={`Emblem resmi klan ${clan.name}`}
+                  fill
+                  sizes="(max-width: 640px) 160px, 192px"
+                  className="object-contain"
+                  onError={() => setImageError(true)}
+                  priority={false}
+                />
+              ) : (
+                <FallbackEmblem clanId={clan.id} color="#131B2E" />
+              )}
+            </div>
+          </div>
+
+          {/* Nama Klan */}
+          <h3 className="font-display text-xl sm:text-2xl text-[#131B2E] font-bold tracking-wider mt-4 mb-6 text-center">
+            {clan.name}
+          </h3>
+
+          {/* Tombol Instagram di Tengah */}
+          <div className="w-full flex items-center justify-center mt-auto">
+            <a
+              href={clan.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${clan.name}`}
+              className="w-11 h-11 rounded-md bg-white hover:bg-neutral-100 shadow-sm flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
+            >
+              <InstagramIcon />
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
   );
 }

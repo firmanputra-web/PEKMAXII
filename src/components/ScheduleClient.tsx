@@ -139,7 +139,7 @@ export default function ScheduleClient() {
             Tidak ada jadwal pertandingan
           </p>
           <p
-            className="font-display text-2xl sm:text-3xl font-bold tracking-widest text-[#C3A372]"
+            className="inline-block font-display text-2xl sm:text-3xl font-bold tracking-widest text-[#C3A372] animate-coming-soon-pulse"
             style={{
               textShadow: '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
             }}

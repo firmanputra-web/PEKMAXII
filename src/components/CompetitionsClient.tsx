@@ -161,12 +161,16 @@ export default function CompetitionsClient() {
         })}
       </div>
 
-      {/* Grid Kartu Mata Lomba */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-        {filteredCompetitions.map((comp) => (
+      {/* Grid Kartu Mata Lomba dengan Transisi Halus saat Ganti Tab/Filter */}
+      <div
+        key={`${activeTab}-${activeSub}`}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 animate-filter-enter"
+      >
+        {filteredCompetitions.map((comp, idx) => (
           <article
             key={comp.id}
-            className="rounded-lg bg-[#C3A372] border-4 border-[#856429] p-6 sm:p-7 shadow-md flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
+            className="rounded-lg bg-[#C3A372] border-4 border-[#856429] p-6 sm:p-7 shadow-md flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 animate-card-in"
+            style={{ animationDelay: `${Math.min(idx, 8) * 35}ms` }}
           >
             <div>
               <h2
@@ -187,9 +191,13 @@ export default function CompetitionsClient() {
                   <button
                     type="button"
                     onClick={() => setSelectedComp(comp)}
-                    className="py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
+                    className="group/btn relative overflow-hidden py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
                   >
-                    Handbook
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] pointer-events-none"
+                    />
+                    <span className="relative z-10">Handbook</span>
                   </button>
                 ) : (
                   <a
@@ -197,9 +205,13 @@ export default function CompetitionsClient() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Handbook ${comp.name}`}
-                    className="inline-flex items-center justify-center py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
+                    className="group/btn relative overflow-hidden inline-flex items-center justify-center py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
                   >
-                    Handbook
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] pointer-events-none"
+                    />
+                    <span className="relative z-10">Handbook</span>
                   </a>
                 )}
                 <a
@@ -211,9 +223,13 @@ export default function CompetitionsClient() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Pendaftaran ${comp.name}`}
-                  className="inline-flex items-center justify-center py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
+                  className="group/btn relative overflow-hidden inline-flex items-center justify-center py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
                 >
-                  Pendaftaran
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] pointer-events-none"
+                  />
+                  <span className="relative z-10">Pendaftaran</span>
                 </a>
               </div>
             </div>
