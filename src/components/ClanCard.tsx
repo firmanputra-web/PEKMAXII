@@ -68,15 +68,48 @@ function InstagramIcon() {
 function CornerFiligree({ className }: { className: string }) {
   return (
     <svg
-      viewBox="0 0 28 28"
-      className={`w-5 h-5 pointer-events-none select-none ${className}`}
+      viewBox="0 0 32 32"
+      className={`w-6 h-6 pointer-events-none select-none ${className}`}
       fill="none"
       aria-hidden="true"
     >
-      <path d="M2 22V6C2 3.8 3.8 2 6 2H22" stroke="#6E4F1D" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M6 16V8C6 6.9 6.9 6 8 6H16" stroke="#F6E0A6" strokeWidth="0.9" strokeLinecap="round" opacity="0.7" />
-      <path d="M6 2L8 4L6 6L4 4Z" fill="#6E4F1D" />
-      <circle cx="2" cy="2" r="1.5" fill="#F6E0A6" />
+      {/* Gulungan filigree klasik di sudut bingkai */}
+      <path
+        d="M3 24V8C3 4.8 4.8 3 8 3H24"
+        stroke="#856429"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+      <path
+        d="M3 13C6.5 13 8.5 11 8.5 8.5C8.5 6.8 7.2 5.8 6 6.4C4.9 6.9 5 8.5 6.3 8.8"
+        stroke="#856429"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+      <path
+        d="M13 3C13 6.5 11 8.5 8.5 8.5"
+        stroke="#856429"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+      <circle cx="11.5" cy="11.5" r="1" fill="#856429" opacity="0.75" />
+    </svg>
+  );
+}
+
+function TopBorderDiamond() {
+  return (
+    <svg
+      viewBox="0 0 18 14"
+      className="w-4 h-3 pointer-events-none select-none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M9 1L12.2 7L9 13L5.8 7Z" fill="#856429" opacity="0.85" />
+      <path d="M2 7H16" stroke="#856429" strokeWidth="1" strokeLinecap="round" opacity="0.75" />
     </svg>
   );
 }
@@ -347,37 +380,33 @@ export default function ClanCard({ clan, index = 0, isVisible = true }: ClanCard
             <rect width="100%" height="100%" filter={`url(#${noiseId})`} />
           </svg>
 
-          {/* Bingkai Garis Tipis Emas Bagian Dalam + Ornamen 4 Sudut */}
+          {/* Bingkai Garis Tipis Emas Bagian Dalam + Ornamen 4 Sudut & Berlian Tengah Atas */}
           <div
             aria-hidden="true"
-            className="absolute inset-2.5 rounded-[2px] border border-[#856429]/60 pointer-events-none z-[2]"
+            className="absolute inset-2.5 rounded-[2px] border border-[#856429]/55 pointer-events-none z-[2]"
           />
-          <CornerFiligree className="absolute top-2 left-2 z-[2]" />
-          <CornerFiligree className="absolute top-2 right-2 rotate-90 z-[2]" />
-          <CornerFiligree className="absolute bottom-2 right-2 rotate-180 z-[2]" />
-          <CornerFiligree className="absolute bottom-2 left-2 -rotate-90 z-[2]" />
+          <div
+            aria-hidden="true"
+            className="absolute top-[5px] left-1/2 -translate-x-1/2 pointer-events-none z-[2]"
+          >
+            <TopBorderDiamond />
+          </div>
+          <CornerFiligree className="absolute top-[7px] left-[7px] z-[2]" />
+          <CornerFiligree className="absolute top-[7px] right-[7px] rotate-90 z-[2]" />
+          <CornerFiligree className="absolute bottom-[7px] right-[7px] rotate-180 z-[2]" />
+          <CornerFiligree className="absolute bottom-[7px] left-[7px] -rotate-90 z-[2]" />
 
           {/* Partikel Elemen Spesifik Klan saat Hover */}
           <ClanElementParticles clanId={clan.id} />
 
-          {/* Floating Crest + Vignette Gelap untuk Kontras Emblem */}
+          {/* Floating Crest dengan Bayangan Halus */}
           <div className="relative z-[4] transition-all duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.03]">
-            {/* Lapisan Radial Gradient Gelap di Belakang Logo */}
-            <div
-              aria-hidden="true"
-              className="absolute -inset-3 rounded-full pointer-events-none"
-              style={{
-                background: isLevastra
-                  ? 'radial-gradient(circle, rgba(13, 18, 32, 0.62) 0%, rgba(19, 27, 46, 0.3) 48%, transparent 74%)'
-                  : 'radial-gradient(circle, rgba(19, 27, 46, 0.34) 0%, rgba(19, 27, 46, 0.14) 48%, transparent 72%)',
-              }}
-            />
             <div
               className="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto my-2 flex items-center justify-center animate-clan-float"
               style={{
                 filter: isLevastra
-                  ? 'drop-shadow(0 8px 16px rgba(11, 16, 29, 0.78))'
-                  : 'drop-shadow(0 6px 12px rgba(13, 18, 32, 0.55))',
+                  ? 'drop-shadow(0 5px 10px rgba(19, 27, 46, 0.36))'
+                  : 'drop-shadow(0 4px 8px rgba(19, 27, 46, 0.24))',
               }}
             >
               {!imageError ? (
