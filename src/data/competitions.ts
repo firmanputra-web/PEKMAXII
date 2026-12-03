@@ -50,7 +50,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Adu gagasan dan ketajaman argumen kebijakan publik melalui karya esai, video kreatif, presentasi, hingga babak debat tiga sisi.',
     dateTime: 'Sabtu, 12 Desember 2026 • 09.00 – 15.00 WIB',
     venue: 'Gedung G (Aula Utama) PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1vtmQbuMh5Vl8sPvIaKp85D4oWr2Deqaf/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1nbpaPs2TIreMbibCwnd8W0u4ErWo5_qB/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -62,7 +62,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Ajang pembuktian inovasi usaha melalui penyusunan rencana bisnis, pitch deck, dan presentasi interaktif penuh tantangan krisis mendadak',
     dateTime: 'Minggu, 13 Desember 2026 • 08.30 – 14.30 WIB',
     venue: 'Ruang Rapat Gedung B PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1ueHkXGQ0JXn85M-_0zyPFMFl5-9ycrjn/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1MaL-9gg2-xM5k2bf1rqewojp_50R7Yi5/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -74,7 +74,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Eksplorasi wawasan sejarah dan sains lewat rangkaian permainan trivia interaktif yang menguji strategi serta ketangkasan berpikir klan',
     dateTime: 'Senin, 14 Desember 2026 • 13.00 – 17.00 WIB',
     venue: 'Perpustakaan Pusat PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1mObgaCfxlcH6qfRcDwrLWT3AISVigFvh/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/18nCdjuJwqlJFZO35eWB3Nbsmo51hN2hE/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -86,7 +86,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Pertarungan cerdas cermat dan analisis keuangan negara yang menguji penguasaan regulasi fiskal serta strategi pengelolaan sumber daya',
     dateTime: 'Selasa, 15 Desember 2026 • 09.00 – 13.00 WIB',
     venue: 'Student Center PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/16Ydspp0rqchiHJOItp_4Ma3M00EydSO-/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1nP-5_6yl-FAkvtL7aB5ciNPMgyK-XWdD/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
 
