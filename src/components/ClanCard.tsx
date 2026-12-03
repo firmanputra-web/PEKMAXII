@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type MouseEvent } from 'react';
+import { useId, useState, type CSSProperties, type MouseEvent } from 'react';
 import Image from 'next/image';
 import { Clan } from '@/data/clans';
 
@@ -65,12 +65,198 @@ function InstagramIcon() {
   );
 }
 
+function CornerFiligree({ className }: { className: string }) {
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      className={`w-5 h-5 pointer-events-none select-none ${className}`}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M2 22V6C2 3.8 3.8 2 6 2H22" stroke="#6E4F1D" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M6 16V8C6 6.9 6.9 6 8 6H16" stroke="#F6E0A6" strokeWidth="0.9" strokeLinecap="round" opacity="0.7" />
+      <path d="M6 2L8 4L6 6L4 4Z" fill="#6E4F1D" />
+      <circle cx="2" cy="2" r="1.5" fill="#F6E0A6" />
+    </svg>
+  );
+}
+
+const SPARK_ITEMS = [
+  { left: '16%', size: 4, dur: '2.1s', del: '0s', drift: '10px', color: '#FDBA74' },
+  { left: '30%', size: 3, dur: '2.6s', del: '0.4s', drift: '-12px', color: '#F97316' },
+  { left: '46%', size: 5, dur: '2.3s', del: '0.8s', drift: '8px', color: '#FEF08A' },
+  { left: '62%', size: 3, dur: '2.5s', del: '0.2s', drift: '-9px', color: '#FB923C' },
+  { left: '76%', size: 4, dur: '2.2s', del: '1.1s', drift: '14px', color: '#FDBA74' },
+  { left: '86%', size: 3, dur: '2.7s', del: '0.6s', drift: '-10px', color: '#EF4444' },
+];
+
+const BUBBLE_ITEMS = [
+  { left: '18%', size: 7, dur: '3.0s', del: '0s', drift: '-8px' },
+  { left: '34%', size: 5, dur: '3.4s', del: '0.5s', drift: '10px' },
+  { left: '52%', size: 8, dur: '2.9s', del: '1.0s', drift: '-6px' },
+  { left: '68%', size: 6, dur: '3.5s', del: '0.3s', drift: '9px' },
+  { left: '82%', size: 5, dur: '3.1s', del: '0.8s', drift: '-11px' },
+];
+
+const EMERALD_ITEMS = [
+  { left: '15%', size: 4, dur: '2.8s', del: '0s', drift: '12px' },
+  { left: '33%', size: 5, dur: '3.2s', del: '0.6s', drift: '-10px' },
+  { left: '50%', size: 3, dur: '2.6s', del: '1.1s', drift: '8px' },
+  { left: '70%', size: 5, dur: '3.1s', del: '0.3s', drift: '-9px' },
+  { left: '84%', size: 4, dur: '2.9s', del: '0.9s', drift: '11px' },
+];
+
+const GOLD_SPARKLE_ITEMS = [
+  { top: '24%', left: '18%', size: 4, dur: '2.4s', del: '0s', drift: '6px' },
+  { top: '38%', left: '80%', size: 5, dur: '2.8s', del: '0.5s', drift: '-6px' },
+  { top: '62%', left: '22%', size: 4, dur: '2.6s', del: '0.9s', drift: '8px' },
+  { top: '72%', left: '76%', size: 5, dur: '2.5s', del: '0.3s', drift: '-8px' },
+  { top: '18%', left: '56%', size: 3, dur: '3.0s', del: '1.2s', drift: '5px' },
+];
+
+function ClanElementParticles({ clanId }: { clanId: Clan['id'] }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 overflow-hidden rounded-[4px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-[3]"
+    >
+      {clanId === 'solarix' && (
+        <>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 100%, rgba(239, 68, 68, 0.34) 0%, rgba(249, 115, 22, 0.14) 45%, transparent 75%)',
+            }}
+          />
+          {SPARK_ITEMS.map((item, idx) => (
+            <span
+              key={idx}
+              className="absolute bottom-3 rounded-full animate-clan-spark"
+              style={
+                {
+                  left: item.left,
+                  width: `${item.size}px`,
+                  height: `${item.size}px`,
+                  backgroundColor: item.color,
+                  boxShadow: `0 0 8px 2px ${item.color}`,
+                  '--p-dur': item.dur,
+                  '--p-del': item.del,
+                  '--spark-x': item.drift,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </>
+      )}
+
+      {clanId === 'patronix' && (
+        <>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 100%, rgba(59, 130, 246, 0.32) 0%, rgba(56, 189, 248, 0.14) 48%, transparent 75%)',
+            }}
+          />
+          {BUBBLE_ITEMS.map((item, idx) => (
+            <span
+              key={idx}
+              className="absolute bottom-3 rounded-full border border-[#93C5FD]/80 bg-[#60A5FA]/25 animate-clan-bubble"
+              style={
+                {
+                  left: item.left,
+                  width: `${item.size}px`,
+                  height: `${item.size}px`,
+                  boxShadow: '0 0 8px rgba(96, 165, 250, 0.6)',
+                  '--p-dur': item.dur,
+                  '--p-del': item.del,
+                  '--bubble-x': item.drift,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </>
+      )}
+
+      {clanId === 'vyridian' && (
+        <>
+          <div
+            className="absolute -inset-6 animate-clan-mist"
+            style={{
+              background:
+                'radial-gradient(circle at 35% 78%, rgba(34, 197, 94, 0.28) 0%, transparent 55%), radial-gradient(circle at 72% 30%, rgba(74, 222, 128, 0.18) 0%, transparent 50%)',
+            }}
+          />
+          {EMERALD_ITEMS.map((item, idx) => (
+            <span
+              key={idx}
+              className="absolute bottom-3 rounded-full animate-clan-spark"
+              style={
+                {
+                  left: item.left,
+                  width: `${item.size}px`,
+                  height: `${item.size}px`,
+                  backgroundColor: '#86EFAC',
+                  boxShadow: '0 0 9px 2px rgba(74, 222, 128, 0.85)',
+                  '--p-dur': item.dur,
+                  '--p-del': item.del,
+                  '--spark-x': item.drift,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </>
+      )}
+
+      {clanId === 'levastra' && (
+        <>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 35%, rgba(254, 240, 138, 0.28) 0%, rgba(212, 175, 55, 0.14) 50%, transparent 78%)',
+            }}
+          />
+          <div
+            className="absolute -inset-y-10 left-0 w-24 animate-clan-gold-sweep"
+            style={{
+              background:
+                'linear-gradient(90deg, transparent 0%, rgba(255, 251, 235, 0.45) 50%, transparent 100%)',
+            }}
+          />
+          {GOLD_SPARKLE_ITEMS.map((item, idx) => (
+            <span
+              key={idx}
+              className="absolute rounded-full animate-clan-spark"
+              style={
+                {
+                  top: item.top,
+                  left: item.left,
+                  width: `${item.size}px`,
+                  height: `${item.size}px`,
+                  backgroundColor: '#FFFBEB',
+                  boxShadow: '0 0 10px 2px rgba(253, 224, 71, 0.9)',
+                  '--p-dur': item.dur,
+                  '--p-del': item.del,
+                  '--spark-x': item.drift,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </>
+      )}
+    </div>
+  );
+}
+
 const BORDER_GLINT_GRADIENT =
   'conic-gradient(from 0deg, transparent 0deg, transparent 295deg, rgba(255,255,255,0.3) 322deg, rgba(255,255,255,0.95) 342deg, #ffffff 350deg, rgba(255,255,255,0.85) 356deg, transparent 360deg)';
 
 export default function ClanCard({ clan, index = 0, isVisible = true }: ClanCardProps) {
   const [imageError, setImageError] = useState(false);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+  const noiseId = useId();
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -86,6 +272,8 @@ export default function ClanCard({ clan, index = 0, isVisible = true }: ClanCard
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
+  const isLevastra = clan.id === 'levastra';
+
   return (
     <div
       className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -96,7 +284,7 @@ export default function ClanCard({ clan, index = 0, isVisible = true }: ClanCard
       <article
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="group relative h-full flex flex-col rounded-lg p-[4px] shadow-md transition-transform duration-200 ease-out"
+        className="group relative h-full flex flex-col rounded-lg p-[4px] shadow-md transition-transform duration-200 ease-out hover:-translate-y-1.5"
         style={{
           transform: `perspective(900px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
           transformStyle: 'preserve-3d',
@@ -140,11 +328,58 @@ export default function ClanCard({ clan, index = 0, isVisible = true }: ClanCard
           />
         </div>
 
-        {/* Isi Kartu Klan */}
-        <div className="relative z-10 flex-1 w-full flex flex-col items-center justify-between rounded-[4px] bg-[#C3A372] p-6 sm:p-7">
-          {/* Floating Crest: Terangkat halus dengan drop-shadow saat di-hover */}
-          <div className="transition-all duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.03] group-hover:drop-shadow-[0_12px_16px_rgba(19,27,46,0.45)]">
-            <div className="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto my-2 flex items-center justify-center animate-clan-float">
+        {/* Isi Kartu Klan dengan Tekstur Perkamen/Brushed Metallic & Bingkai Ornamen */}
+        <div
+          className="relative z-10 flex-1 w-full flex flex-col items-center justify-between rounded-[4px] overflow-hidden p-6 sm:p-7"
+          style={{
+            background:
+              'linear-gradient(145deg, #CFAF7E 0%, #C3A372 48%, #B28F5B 100%)',
+          }}
+        >
+          {/* Tekstur SVG Noise Halus Perkamen */}
+          <svg
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full opacity-[0.06] mix-blend-multiply pointer-events-none z-[1]"
+          >
+            <filter id={noiseId}>
+              <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
+            </filter>
+            <rect width="100%" height="100%" filter={`url(#${noiseId})`} />
+          </svg>
+
+          {/* Bingkai Garis Tipis Emas Bagian Dalam + Ornamen 4 Sudut */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-2.5 rounded-[2px] border border-[#856429]/60 pointer-events-none z-[2]"
+          />
+          <CornerFiligree className="absolute top-2 left-2 z-[2]" />
+          <CornerFiligree className="absolute top-2 right-2 rotate-90 z-[2]" />
+          <CornerFiligree className="absolute bottom-2 right-2 rotate-180 z-[2]" />
+          <CornerFiligree className="absolute bottom-2 left-2 -rotate-90 z-[2]" />
+
+          {/* Partikel Elemen Spesifik Klan saat Hover */}
+          <ClanElementParticles clanId={clan.id} />
+
+          {/* Floating Crest + Vignette Gelap untuk Kontras Emblem */}
+          <div className="relative z-[4] transition-all duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.03]">
+            {/* Lapisan Radial Gradient Gelap di Belakang Logo */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-3 rounded-full pointer-events-none"
+              style={{
+                background: isLevastra
+                  ? 'radial-gradient(circle, rgba(13, 18, 32, 0.62) 0%, rgba(19, 27, 46, 0.3) 48%, transparent 74%)'
+                  : 'radial-gradient(circle, rgba(19, 27, 46, 0.34) 0%, rgba(19, 27, 46, 0.14) 48%, transparent 72%)',
+              }}
+            />
+            <div
+              className="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto my-2 flex items-center justify-center animate-clan-float"
+              style={{
+                filter: isLevastra
+                  ? 'drop-shadow(0 8px 16px rgba(11, 16, 29, 0.78))'
+                  : 'drop-shadow(0 6px 12px rgba(13, 18, 32, 0.55))',
+              }}
+            >
               {!imageError ? (
                 <Image
                   src={clan.logoUrl}
@@ -162,12 +397,12 @@ export default function ClanCard({ clan, index = 0, isVisible = true }: ClanCard
           </div>
 
           {/* Nama Klan */}
-          <h3 className="font-display text-xl sm:text-2xl text-[#131B2E] font-bold tracking-wider mt-4 mb-6 text-center">
+          <h3 className="relative z-[4] font-display text-xl sm:text-2xl text-[#131B2E] font-bold tracking-wider mt-4 mb-6 text-center">
             {clan.name}
           </h3>
 
           {/* Tombol Instagram di Tengah */}
-          <div className="w-full flex items-center justify-center mt-auto">
+          <div className="relative z-[4] w-full flex items-center justify-center mt-auto">
             <a
               href={clan.instagramUrl}
               target="_blank"
