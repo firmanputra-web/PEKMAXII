@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { SHOW_PEKMA_LOGO } from '@/config/branding';
+import { PEKMA_LOGO_SRC, SHOW_PEKMA_LOGO } from '@/config/branding';
 
 interface NavItem {
   name: string;
@@ -76,7 +76,7 @@ export default function Navbar() {
             {SHOW_PEKMA_LOGO && (
               <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded overflow-hidden">
                 <Image
-                  src="/images/pekma-logo.svg"
+                  src={PEKMA_LOGO_SRC}
                   alt="Logo PEKMA XII"
                   fill
                   sizes="40px"

@@ -1,4 +1,5 @@
 /**
- * Aktifkan kembali menjadi `true` setelah file logo resmi PEKMA XII yang baru tersedia.
+ * Konfigurasi logo resmi PEKMA XII.
  */
-export const SHOW_PEKMA_LOGO = false;
+export const SHOW_PEKMA_LOGO = true;
+export const PEKMA_LOGO_SRC = '/images/pekma-logo.png';

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import CountdownTimer from './CountdownTimer';
-import { SHOW_PEKMA_LOGO } from '@/config/branding';
+import { PEKMA_LOGO_SRC, SHOW_PEKMA_LOGO } from '@/config/branding';
 
 interface HeroStar {
   top: string;
@@ -157,7 +157,7 @@ export default function Hero() {
         {SHOW_PEKMA_LOGO && (
           <div className="relative w-16 h-16 sm:w-20 sm:h-20 mb-4">
             <Image
-              src="/images/pekma-logo.svg"
+              src={PEKMA_LOGO_SRC}
               alt="Logo Sementara PEKMA XII: Fortis Spectra"
               fill
               sizes="80px"

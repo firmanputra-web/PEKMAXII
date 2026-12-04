@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { SHOW_PEKMA_LOGO } from '@/config/branding';
+import { PEKMA_LOGO_SRC, SHOW_PEKMA_LOGO } from '@/config/branding';
 
 export default function Footer() {
   return (
@@ -10,7 +10,7 @@ export default function Footer() {
         {SHOW_PEKMA_LOGO && (
           <div className="relative w-11 h-11 mb-3">
             <Image
-              src="/images/pekma-logo.svg"
+              src={PEKMA_LOGO_SRC}
               alt="Logo PEKMA XII"
               fill
               sizes="44px"

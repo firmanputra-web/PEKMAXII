@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { SHOW_PEKMA_LOGO } from '@/config/branding';
+import { PEKMA_LOGO_SRC, SHOW_PEKMA_LOGO } from '@/config/branding';
 
 export default function SplashScreen() {
   const [isFadingOut, setIsFadingOut] = useState(false);
@@ -38,7 +38,7 @@ export default function SplashScreen() {
         <div className="relative w-36 h-36 sm:w-44 sm:h-44">
           <div className="relative w-full h-full animate-splash-reveal">
             <Image
-              src="/images/pekma-logo.svg"
+              src={PEKMA_LOGO_SRC}
               alt="Logo PEKMA XII"
               fill
               sizes="(max-width: 640px) 144px, 176px"
