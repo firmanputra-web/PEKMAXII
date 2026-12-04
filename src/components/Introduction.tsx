@@ -5,56 +5,31 @@ function FlowingGoldenWaveDivider() {
   return (
     <div
       aria-hidden="true"
-      className="mx-auto my-5 w-64 sm:w-80 h-6 overflow-hidden pointer-events-none select-none"
-      style={{
-        maskImage:
-          'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
-        WebkitMaskImage:
-          'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
-      }}
+      className="mx-auto my-5 w-64 sm:w-80 h-7 pointer-events-none select-none"
     >
       <svg
-        viewBox="0 0 260 24"
-        className="w-full h-full animate-intro-wave"
+        viewBox="0 0 320 26"
+        className="w-full h-full"
         fill="none"
         style={{ filter: 'drop-shadow(0 0 6px rgba(250, 204, 21, 0.85))' }}
       >
         {/* Titik awal di kiri */}
-        <circle cx="8" cy="12" r="2.5" fill="#FDE047" />
-        {/* Garis bergelombang melingkar-lingkar dari kiri ke kanan */}
+        <circle cx="10" cy="13" r="3.2" fill="#FDE047" />
+
+        {/* Garis gelombang sinus tetap dengan celah/kekosongan mengalir dari kiri ke kanan */}
         <path
-          d="M18 12 Q29 5 40 12 T62 12"
+          d="M 20 13 Q 33.75 4 47.5 13 T 75 13 T 102.5 13 T 130 13 T 157.5 13 T 185 13 T 212.5 13 T 240 13 T 267.5 13 T 295 13"
+          pathLength={300}
           stroke="#FACC15"
-          strokeWidth="2.2"
+          strokeWidth="2.4"
           strokeLinecap="round"
+          strokeDasharray="38 22"
+          className="animate-intro-wave"
         />
-        <path
-          d="M72 12 Q83 5 94 12 T116 12"
-          stroke="#FACC15"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M126 12 Q137 5 148 12 T170 12"
-          stroke="#FACC15"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M180 12 Q191 5 202 12 T224 12"
-          stroke="#FACC15"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        {/* Bagian ujung dengan kepala panah kecil di kanan */}
-        <path
-          d="M232 12 Q240 6 248 12"
-          stroke="#FACC15"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <path d="M254 12 L245 8.5 L247 12 L245 15.5 Z" fill="#FDE047" />
-        <circle cx="249" cy="12" r="1" fill="#131B2E" />
+
+        {/* Ujung kanan */}
+        <path d="M312 13 L298 7.5 L301 13 L298 18.5 Z" fill="#FDE047" />
+        <circle cx="304.5" cy="13" r="1.2" fill="#131B2E" />
       </svg>
     </div>
   );
@@ -74,36 +49,36 @@ export default function Introduction() {
         </span>
         <h2
           id="heading-pengenalan"
-          className="font-display text-[39px] sm:text-[51px] text-[#E7ECF3] font-bold tracking-wide"
+          className="font-display text-[30px] sm:text-[40px] text-[#E7ECF3] font-bold tracking-wide leading-tight flex flex-col items-center"
           style={{
             textShadow: '0 0 4px rgba(246, 224, 166, 0.75), 0 0 12px rgba(195, 163, 114, 0.5)',
           }}
         >
-          PEKMA XII &amp; Logo Philosophy
+          <span>PEKMA XII</span>
+          <span>&amp;</span>
+          <span>Logo Philosophy</span>
         </h2>
 
-        {/* Efek Garis Bergelombang Emas Bergerak Kiri ke Kanan */}
+        {/* Efek Garis Bergelombang Emas dengan Kekosongan Mengalir Kiri ke Kanan */}
         <FlowingGoldenWaveDivider />
 
         {/* Bingkai Kotak Filosofi PEKMA XII */}
-        <div
-          className="mt-6 rounded-2xl border-[3px] border-[#856429] bg-[#98A4BC] p-6 sm:p-10 shadow-[0_0_18px_rgba(133,100,41,0.35)]"
-        >
+        <div className="mt-6 rounded-2xl border-[3px] border-[#856429] bg-[#98A4BC] p-6 sm:p-10 shadow-[0_0_18px_rgba(133,100,41,0.35)]">
           <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
             {SHOW_PEKMA_LOGO && (
-              <div className="relative w-32 h-32 sm:w-40 sm:h-40 shrink-0">
+              <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 shrink-0">
                 <Image
                   src={PEKMA_LOGO_SRC}
                   alt="Logo Resmi PEKMA XII"
                   fill
-                  sizes="(max-width: 640px) 128px, 160px"
+                  sizes="(max-width: 640px) 224px, (max-width: 768px) 288px, 320px"
                   className="object-contain"
                 />
               </div>
             )}
 
-            <p className="text-left text-[#9AA7B7] font-body text-base sm:text-lg leading-relaxed">
-              <strong className="font-semibold">
+            <p className="text-left text-[#131B2E] font-body text-base sm:text-lg leading-relaxed">
+              <strong className="font-semibold text-[19px] sm:text-[21px]">
                 <span className="text-[#856429]">PEKMA XII</span>
                 <span className="text-[#E7ECF3]">: Aeterna Fati Tentatio</span>
               </strong>{' '}
@@ -112,9 +87,9 @@ export default function Introduction() {
           </div>
 
           <p
-            className="mt-8 text-center font-display text-base sm:text-xl uppercase tracking-[0.2em] text-[#856429]"
+            className="mt-8 text-center font-display font-bold text-base sm:text-xl uppercase tracking-[0.2em] text-[#856429]"
             style={{
-              textShadow: '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
+              textShadow: '0 0 2px rgba(246, 224, 166, 0.35)',
             }}
           >
             &ldquo;FORGED IN TRIALS, BOUND FOR ETERNITY&rdquo;

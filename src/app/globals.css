@@ -686,16 +686,15 @@ body::before {
 
 @keyframes intro-wave-lr {
   0% {
-    transform: translate3d(-105%, 0, 0);
+    stroke-dashoffset: 0;
   }
   100% {
-    transform: translate3d(105%, 0, 0);
+    stroke-dashoffset: -60;
   }
 }
 
 .animate-intro-wave {
-  animation: intro-wave-lr 4.5s linear infinite;
-  will-change: transform;
+  animation: intro-wave-lr 1.8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
