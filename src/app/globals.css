@@ -684,6 +684,20 @@ body::before {
   will-change: transform;
 }
 
+@keyframes intro-wave-lr {
+  0% {
+    transform: translate3d(-105%, 0, 0);
+  }
+  100% {
+    transform: translate3d(105%, 0, 0);
+  }
+}
+
+.animate-intro-wave {
+  animation: intro-wave-lr 4.5s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-page-enter,
   .animate-firefly,
@@ -697,7 +711,8 @@ body::before {
   .animate-clan-spark,
   .animate-clan-bubble,
   .animate-clan-mist,
-  .animate-clan-gold-sweep {
+  .animate-clan-gold-sweep,
+  .animate-intro-wave {
     animation: none;
     background-image: none;
     opacity: 1;
