@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import CountdownTimer from './CountdownTimer';
-import { PEKMA_LOGO_SRC, SHOW_PEKMA_LOGO } from '@/config/branding';
 
 interface HeroStar {
   top: string;
@@ -153,20 +152,6 @@ export default function Hero() {
       </div>
 
       <div className="max-w-4xl mx-auto flex flex-col items-center relative z-10">
-        {/* Placeholder Logo Resmi PEKMA XII (dinonaktifkan sementara via SHOW_PEKMA_LOGO) */}
-        {SHOW_PEKMA_LOGO && (
-          <div className="relative w-16 h-16 sm:w-20 sm:h-20 mb-4">
-            <Image
-              src={PEKMA_LOGO_SRC}
-              alt="Logo Sementara PEKMA XII: Fortis Spectra"
-              fill
-              sizes="80px"
-              className="object-contain"
-              priority
-            />
-          </div>
-        )}
-
         {/* Lockup Judul Utama */}
         <h1 className="flex flex-col items-center">
           <span className="relative inline-block animate-hero-title">

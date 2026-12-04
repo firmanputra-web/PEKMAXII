@@ -67,32 +67,27 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           
-          {/* Logo Brand Lockup */}
+          {/* Logo Brand Lockup (Logo P menyatu dengan EKMA XII) */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus:outline-none focus:ring-1 focus:ring-[#C3A372]"
-            aria-label="Beranda PEKMA XII: Fortis Spectra"
+            className="flex items-center gap-0 group focus:outline-none focus:ring-1 focus:ring-[#C3A372]"
+            aria-label="Beranda PEKMA XII"
           >
             {SHOW_PEKMA_LOGO && (
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded overflow-hidden">
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 -mr-1.5 sm:-mr-2">
                 <Image
                   src={PEKMA_LOGO_SRC}
-                  alt="Logo PEKMA XII"
+                  alt="P"
                   fill
-                  sizes="40px"
+                  sizes="48px"
                   className="object-contain"
                   priority
                 />
               </div>
             )}
-            <div className="flex flex-col">
-              <span className="font-display font-bold text-base sm:text-lg tracking-wider text-[#E7ECF3] group-hover:text-[#C3A372] transition-colors">
-                PEKMA XII
-              </span>
-              <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#C3A372]">
-                AETERNA FATI TENTATIO
-              </span>
-            </div>
+            <span className="font-display font-bold text-xl sm:text-2xl leading-none tracking-wider text-[#E7ECF3] group-hover:text-[#C3A372] transition-colors">
+              EKMA XII
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
