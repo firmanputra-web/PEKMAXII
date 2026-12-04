@@ -62,38 +62,72 @@ export default function Introduction() {
         {/* Efek Garis Bergelombang Emas dengan Kekosongan Mengalir Kiri ke Kanan */}
         <FlowingGoldenWaveDivider />
 
-        {/* Bingkai Kotak Filosofi PEKMA XII */}
-        <div className="mt-6 rounded-2xl border-[3px] border-[#856429] bg-[#98A4BC] p-6 sm:p-10 shadow-[0_0_18px_rgba(133,100,41,0.35)]">
-          <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-            {SHOW_PEKMA_LOGO && (
-              <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 shrink-0">
-                <Image
-                  src={PEKMA_LOGO_SRC}
-                  alt="Logo Resmi PEKMA XII"
-                  fill
-                  sizes="(max-width: 640px) 224px, (max-width: 768px) 288px, 320px"
-                  className="object-contain"
-                />
-              </div>
-            )}
-
-            <p className="text-left text-[#131B2E] font-body text-base sm:text-lg leading-relaxed">
-              <strong className="font-semibold text-[19px] sm:text-[21px]">
-                <span className="text-[#856429]">PEKMA XII</span>
-                <span className="text-[#E7ECF3]">: Aeterna Fati Tentatio</span>
-              </strong>{' '}
-              menggambarkan ruang penempaan jiwa dan kesiapan mahasiswa di tengah ketidakpastian masa depan. ”Aeterna” berasal dari bahasa Latin yang melambangkan keabadian dan ketangguhan karakter yang tak lekang oleh waktu, ”Fati” merujuk pada takdir atau misteri masa depan yang belum terpetakan, sedangkan ”Tentatio” bermakna ujian ketahanan jiwa, penempaan diri, serta keberanian untuk menyingkap tabir tipu daya
-            </p>
+        {/* Bingkai Kotak Filosofi PEKMA XII dengan Garis Tepi Tebal & Kilauan Cahaya Putih Searah Jarum Jam */}
+        <div className="relative mt-6 rounded-2xl p-[5px] shadow-[0_0_18px_rgba(133,100,41,0.35)]">
+          {/* Pendaran Kilauan Cahaya Putih Tipis di Sekitar Tepi Kotak */}
+          <div
+            className="absolute -inset-[3px] rounded-[19px] overflow-hidden blur-[4px] opacity-65 pointer-events-none z-0"
+            aria-hidden="true"
+          >
+            <div
+              className="absolute left-1/2 top-1/2 w-[240%] aspect-square animate-border-glint"
+              style={{
+                animationDuration: '7s',
+                background:
+                  'conic-gradient(from 0deg, transparent 0deg, transparent 308deg, rgba(255,255,255,0.22) 332deg, rgba(255,255,255,0.92) 348deg, rgba(255,255,255,0.55) 355deg, transparent 360deg)',
+              }}
+            />
           </div>
 
-          <p
-            className="mt-8 text-center font-display font-bold text-base sm:text-xl uppercase tracking-[0.2em] text-[#856429]"
-            style={{
-              textShadow: '0 0 2px rgba(246, 224, 166, 0.35)',
-            }}
+          {/* Garis Tepi Emas Gelap (#856429) + Kilauan Cahaya Putih Bergerak Searah Jarum Jam */}
+          <div
+            className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none z-[1]"
+            aria-hidden="true"
           >
-            &ldquo;FORGED IN TRIALS, BOUND FOR ETERNITY&rdquo;
-          </p>
+            <div className="absolute inset-0 bg-[#856429]" />
+            <div
+              className="absolute left-1/2 top-1/2 w-[240%] aspect-square animate-border-glint"
+              style={{
+                animationDuration: '7s',
+                background:
+                  'conic-gradient(from 0deg, transparent 0deg, transparent 308deg, rgba(255,255,255,0.22) 332deg, rgba(255,255,255,0.92) 348deg, rgba(255,255,255,0.55) 355deg, transparent 360deg)',
+              }}
+            />
+          </div>
+
+          {/* Isi Kotak Filosofi */}
+          <div className="relative z-10 rounded-[11px] bg-[#98A4BC] p-6 sm:p-10">
+            <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
+              {SHOW_PEKMA_LOGO && (
+                <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 shrink-0">
+                  <Image
+                    src={PEKMA_LOGO_SRC}
+                    alt="Logo Resmi PEKMA XII"
+                    fill
+                    sizes="(max-width: 640px) 224px, (max-width: 768px) 288px, 320px"
+                    className="object-contain"
+                  />
+                </div>
+              )}
+
+              <p className="text-center text-[#131B2E] font-body text-[19px] sm:text-[21px] leading-relaxed">
+                <strong className="font-semibold text-[22px] sm:text-[24px]">
+                  <span className="text-[#856429]">PEKMA XII</span>
+                  <span className="text-[#E7ECF3]">: Aeterna Fati Tentatio</span>
+                </strong>{' '}
+                menggambarkan ruang penempaan jiwa dan kesiapan mahasiswa di tengah ketidakpastian masa depan. ”Aeterna” berasal dari bahasa Latin yang melambangkan keabadian dan ketangguhan karakter yang tak lekang oleh waktu, ”Fati” merujuk pada takdir atau misteri masa depan yang belum terpetakan, sedangkan ”Tentatio” bermakna ujian ketahanan jiwa, penempaan diri, serta keberanian untuk menyingkap tabir tipu daya
+              </p>
+            </div>
+
+            <p
+              className="mt-8 text-center font-display font-bold text-base sm:text-xl uppercase tracking-[0.2em] text-[#856429]"
+              style={{
+                textShadow: '0 0 2px rgba(246, 224, 166, 0.35)',
+              }}
+            >
+              &ldquo;FORGED IN TRIALS, BOUND FOR ETERNITY&rdquo;
+            </p>
+          </div>
         </div>
       </div>
     </section>
