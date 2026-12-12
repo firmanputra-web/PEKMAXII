@@ -209,7 +209,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Turnamen tenis lapangan antarklan bersistem gugur yang mempertandingkan kategori ganda putra, ganda putri, dan ganda campuran',
     dateTime: 'Senin, 14 Desember 2026 • 07.00 – 11.30 WIB',
     venue: 'Lapangan Tenis PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1mXejSr2f051V8oLClzFfY9cXuofGIfEL/view?usp=drive_link',
+    guidebookUrl: '',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {

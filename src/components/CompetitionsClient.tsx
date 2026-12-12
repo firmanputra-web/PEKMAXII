@@ -186,52 +186,74 @@ export default function CompetitionsClient() {
             </div>
 
             <div className="mt-6 pt-4 border-t border-[#131B2E]/20">
-              <div className="grid grid-cols-2 gap-3">
-                {comp.handbookOptions && comp.handbookOptions.length > 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedComp(comp)}
-                    className="group/btn relative overflow-hidden py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] pointer-events-none"
-                    />
-                    <span className="relative z-10">Handbook</span>
-                  </button>
-                ) : (
+              {comp.handbookOptions?.length || comp.guidebookUrl ? (
+                <div className="grid grid-cols-2 gap-3">
+                  {comp.handbookOptions && comp.handbookOptions.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedComp(comp)}
+                      className="group/btn relative overflow-hidden py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E] cursor-pointer"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] pointer-events-none"
+                      />
+                      <span className="relative z-10">Handbook</span>
+                    </button>
+                  ) : (
+                    <a
+                      href={comp.guidebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Handbook ${comp.name}`}
+                      className="group/btn relative overflow-hidden inline-flex items-center justify-center py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] pointer-events-none"
+                      />
+                      <span className="relative z-10">Handbook</span>
+                    </a>
+                  )}
                   <a
-                    href={comp.guidebookUrl}
+                    href={
+                      comp.mainCategory === 'seni'
+                        ? SENI_REGISTRATION_URL
+                        : REGISTRATION_SPREADSHEET_URL
+                    }
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Handbook ${comp.name}`}
+                    aria-label={`Pendaftaran ${comp.name}`}
                     className="group/btn relative overflow-hidden inline-flex items-center justify-center py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
                   >
                     <span
                       aria-hidden="true"
                       className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] pointer-events-none"
                     />
-                    <span className="relative z-10">Handbook</span>
+                    <span className="relative z-10">Pendaftaran</span>
                   </a>
-                )}
-                <a
-                  href={
-                    comp.mainCategory === 'seni'
-                      ? SENI_REGISTRATION_URL
-                      : REGISTRATION_SPREADSHEET_URL
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Pendaftaran ${comp.name}`}
-                  className="group/btn relative overflow-hidden inline-flex items-center justify-center py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] pointer-events-none"
-                  />
-                  <span className="relative z-10">Pendaftaran</span>
-                </a>
-              </div>
+                </div>
+              ) : (
+                <div className="flex justify-center">
+                  <a
+                    href={
+                      comp.mainCategory === 'seni'
+                        ? SENI_REGISTRATION_URL
+                        : REGISTRATION_SPREADSHEET_URL
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Pendaftaran ${comp.name}`}
+                    className="group/btn relative overflow-hidden inline-flex items-center justify-center w-1/2 min-w-[140px] py-2.5 px-3 rounded-md bg-[#131B2E] text-white hover:bg-[#0B101D] transition-colors font-display text-xs uppercase tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-[#131B2E]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] pointer-events-none"
+                    />
+                    <span className="relative z-10">Pendaftaran</span>
+                  </a>
+                </div>
+              )}
             </div>
           </article>
         ))}
