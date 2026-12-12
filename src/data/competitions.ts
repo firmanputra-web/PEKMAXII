@@ -101,7 +101,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Turnamen mini soccer antarklan bersistem gugur yang mempertemukan dua tim per klan dengan adaptasi peraturan resmi FIFA',
     dateTime: 'Sabtu, 12 Desember 2026 • 15.30 – 20.00 WIB',
     venue: 'Lapangan Hijau PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1hhwiBZ1rL2jX8fcEOW33g4OwEvswYAU0/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1IvzsOyprPfWES2ntutm7JgZDdOMQFRQR/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
