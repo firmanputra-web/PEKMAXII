@@ -97,6 +97,11 @@ export default function Introduction() {
   const currentElement = PHILOSOPHY_ELEMENTS[activeIndex];
   const isSameSrcMorph = transitionId > 0 && baseSrc === currentElement.imageSrc;
 
+  // Pecah deskripsi menjadi potongan ~3 huruf per unit agar kilauan cahaya selebar ±3 huruf
+  const wordChunks = currentElement.description.split(' ').map((word) => word.match(/.{1,3}/g) || [word]);
+  const totalChunks = wordChunks.reduce((sum, parts) => sum + parts.length, 0);
+  let runningChunkIdx = 0;
+
   const handleSelectElement = (idx: number) => {
     if (idx === activeIndex) return;
     setBaseSrc(PHILOSOPHY_ELEMENTS[activeIndex].imageSrc);
@@ -254,22 +259,30 @@ export default function Introduction() {
 
               <div key={activeIndex} className="relative flex-1 animate-page-enter">
                 <p className="text-center text-[#131B2E] font-body text-[19px] sm:text-[21px] leading-relaxed">
-                  {currentElement.description.split(' ').map((word, wordIdx, allWords) => (
+                  {wordChunks.map((chunks, wordIdx) => (
                     <span key={wordIdx}>
-                      <span className="relative inline-block">
-                        <span>{word}</span>
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 text-white opacity-0 animate-philosophy-text-shimmer pointer-events-none select-none"
-                          style={{
-                            textShadow: '0 0 6px rgba(255, 255, 255, 0.85)',
-                            animationDelay: `${((wordIdx / allWords.length) * 6).toFixed(2)}s`,
-                          }}
-                        >
-                          {word}
-                        </span>
+                      <span className="inline-block whitespace-nowrap">
+                        {chunks.map((chunk, chunkSubIdx) => {
+                          const chunkOrder = runningChunkIdx++;
+                          const delaySec = ((chunkOrder / Math.max(1, totalChunks)) * 13).toFixed(2);
+                          return (
+                            <span key={chunkSubIdx} className="relative inline-block">
+                              <span>{chunk}</span>
+                              <span
+                                aria-hidden="true"
+                                className="absolute inset-0 text-white opacity-0 animate-philosophy-text-shimmer pointer-events-none select-none"
+                                style={{
+                                  textShadow: '0 0 6px rgba(255, 255, 255, 0.85)',
+                                  animationDelay: `${delaySec}s`,
+                                }}
+                              >
+                                {chunk}
+                              </span>
+                            </span>
+                          );
+                        })}
                       </span>
-                      {wordIdx < allWords.length - 1 ? ' ' : ''}
+                      {wordIdx < wordChunks.length - 1 ? ' ' : ''}
                     </span>
                   ))}
                 </p>
