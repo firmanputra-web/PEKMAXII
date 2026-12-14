@@ -726,28 +726,20 @@ body::before {
 }
 
 @keyframes philosophy-text-shimmer {
-  0% {
-    background-position: 100% 100%;
+  0%, 100% {
+    opacity: 0;
   }
-  75%, 100% {
-    background-position: 0% 0%;
+  5% {
+    opacity: 0.6;
+  }
+  13% {
+    opacity: 0;
   }
 }
 
 .animate-philosophy-text-shimmer {
-  background-image: linear-gradient(
-    125deg,
-    transparent 0%,
-    transparent 44%,
-    rgba(255, 255, 255, 0.45) 48.5%,
-    rgba(255, 255, 255, 0.72) 50%,
-    rgba(255, 255, 255, 0.45) 51.5%,
-    transparent 56%,
-    transparent 100%
-  );
-  background-size: 260% 260%;
-  background-repeat: no-repeat;
-  animation: philosophy-text-shimmer 5.5s ease-in-out infinite;
+  animation: philosophy-text-shimmer 8s ease-in-out infinite;
+  will-change: opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -772,5 +764,8 @@ body::before {
     background-image: none;
     opacity: 1;
     transform: none;
+  }
+  .animate-philosophy-text-shimmer {
+    opacity: 0;
   }
 }

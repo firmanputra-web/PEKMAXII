@@ -254,13 +254,24 @@ export default function Introduction() {
 
               <div key={activeIndex} className="relative flex-1 animate-page-enter">
                 <p className="text-center text-[#131B2E] font-body text-[19px] sm:text-[21px] leading-relaxed">
-                  {currentElement.description}
-                </p>
-                <p
-                  aria-hidden="true"
-                  className="absolute inset-0 text-center font-body text-[19px] sm:text-[21px] leading-relaxed text-transparent bg-clip-text animate-philosophy-text-shimmer pointer-events-none select-none"
-                >
-                  {currentElement.description}
+                  {currentElement.description.split(' ').map((word, wordIdx, allWords) => (
+                    <span key={wordIdx}>
+                      <span className="relative inline-block">
+                        <span>{word}</span>
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 text-white opacity-0 animate-philosophy-text-shimmer pointer-events-none select-none"
+                          style={{
+                            textShadow: '0 0 6px rgba(255, 255, 255, 0.85)',
+                            animationDelay: `${((wordIdx / allWords.length) * 6).toFixed(2)}s`,
+                          }}
+                        >
+                          {word}
+                        </span>
+                      </span>
+                      {wordIdx < allWords.length - 1 ? ' ' : ''}
+                    </span>
+                  ))}
                 </p>
               </div>
             </div>
