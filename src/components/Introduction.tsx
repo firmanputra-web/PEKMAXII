@@ -97,8 +97,8 @@ export default function Introduction() {
   const currentElement = PHILOSOPHY_ELEMENTS[activeIndex];
   const isSameSrcMorph = transitionId > 0 && baseSrc === currentElement.imageSrc;
 
-  // Pecah deskripsi menjadi potongan ~3 huruf per unit agar kilauan cahaya selebar ±3 huruf
-  const wordChunks = currentElement.description.split(' ').map((word) => word.match(/.{1,3}/g) || [word]);
+  // Pecah deskripsi menjadi potongan ±2 huruf agar muncul berurutan halus dari awal hingga akhir kalimat
+  const wordChunks = currentElement.description.split(' ').map((word) => word.match(/.{1,2}/g) || [word]);
   const totalChunks = wordChunks.reduce((sum, parts) => sum + parts.length, 0);
   let runningChunkIdx = 0;
 
@@ -257,27 +257,21 @@ export default function Introduction() {
                 </div>
               </div>
 
-              <div key={activeIndex} className="relative flex-1 animate-page-enter">
+              <div key={activeIndex} className="relative flex-1">
                 <p className="text-center text-[#131B2E] font-body text-[19px] sm:text-[21px] leading-relaxed">
                   {wordChunks.map((chunks, wordIdx) => (
                     <span key={wordIdx}>
                       <span className="inline-block whitespace-nowrap">
                         {chunks.map((chunk, chunkSubIdx) => {
                           const chunkOrder = runningChunkIdx++;
-                          const delaySec = ((chunkOrder / Math.max(1, totalChunks)) * 13).toFixed(2);
+                          const delaySec = ((chunkOrder / Math.max(1, totalChunks)) * 2.1).toFixed(3);
                           return (
-                            <span key={chunkSubIdx} className="relative inline-block">
-                              <span>{chunk}</span>
-                              <span
-                                aria-hidden="true"
-                                className="absolute inset-0 text-white opacity-0 animate-philosophy-text-shimmer pointer-events-none select-none"
-                                style={{
-                                  textShadow: '0 0 6px rgba(255, 255, 255, 0.85)',
-                                  animationDelay: `${delaySec}s`,
-                                }}
-                              >
-                                {chunk}
-                              </span>
+                            <span
+                              key={chunkSubIdx}
+                              className="animate-philosophy-text-reveal"
+                              style={{ animationDelay: `${delaySec}s` }}
+                            >
+                              {chunk}
                             </span>
                           );
                         })}

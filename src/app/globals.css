@@ -725,21 +725,18 @@ body::before {
   will-change: opacity;
 }
 
-@keyframes philosophy-text-shimmer {
-  0%, 100% {
+@keyframes philosophy-text-reveal {
+  0% {
     opacity: 0;
   }
-  1.2% {
-    opacity: 0.62;
-  }
-  2.8% {
-    opacity: 0;
+  100% {
+    opacity: 1;
   }
 }
 
-.animate-philosophy-text-shimmer {
-  animation: philosophy-text-shimmer 16s ease-in-out infinite;
-  will-change: opacity;
+.animate-philosophy-text-reveal {
+  opacity: 0;
+  animation: philosophy-text-reveal 0.25s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -759,13 +756,10 @@ body::before {
   .animate-intro-wave,
   .animate-philosophy-morph,
   .animate-philosophy-base-fade,
-  .animate-philosophy-text-shimmer {
+  .animate-philosophy-text-reveal {
     animation: none;
     background-image: none;
     opacity: 1;
     transform: none;
-  }
-  .animate-philosophy-text-shimmer {
-    opacity: 0;
   }
 }
