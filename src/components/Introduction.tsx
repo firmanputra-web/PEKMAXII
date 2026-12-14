@@ -181,15 +181,16 @@ export default function Introduction() {
                       aria-hidden="true"
                     />
                   ))}
-                  {/* Lapisan dasar mempertahankan siluet solid saat warna berganti */}
+                  {/* Lapisan dasar memudar keluar agar gambar aktif tampil tajam tanpa bayangan ganda */}
                   {transitionId > 0 && (
                     <Image
+                      key={`base-${transitionId}`}
                       src={baseSrc}
                       alt=""
                       fill
                       sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, 270px"
-                      className={`object-contain pointer-events-none ${
-                        isSameSrcMorph ? 'grayscale opacity-80' : ''
+                      className={`object-contain pointer-events-none animate-philosophy-base-fade ${
+                        isSameSrcMorph ? 'grayscale' : ''
                       }`}
                       aria-hidden="true"
                     />

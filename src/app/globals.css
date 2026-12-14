@@ -711,6 +711,20 @@ body::before {
   will-change: opacity;
 }
 
+@keyframes philosophy-base-fade {
+  0%, 35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-philosophy-base-fade {
+  animation: philosophy-base-fade 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: opacity;
+}
+
 @keyframes philosophy-text-shimmer {
   0% {
     background-position: 100% 100%;
@@ -752,6 +766,7 @@ body::before {
   .animate-clan-gold-sweep,
   .animate-intro-wave,
   .animate-philosophy-morph,
+  .animate-philosophy-base-fade,
   .animate-philosophy-text-shimmer {
     animation: none;
     background-image: none;
