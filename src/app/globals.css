@@ -697,6 +697,20 @@ body::before {
   animation: intro-wave-lr 1.8s linear infinite;
 }
 
+@keyframes philosophy-color-morph {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-philosophy-morph {
+  animation: philosophy-color-morph 1.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+  will-change: opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-page-enter,
   .animate-firefly,
@@ -711,7 +725,8 @@ body::before {
   .animate-clan-bubble,
   .animate-clan-mist,
   .animate-clan-gold-sweep,
-  .animate-intro-wave {
+  .animate-intro-wave,
+  .animate-philosophy-morph {
     animation: none;
     background-image: none;
     opacity: 1;

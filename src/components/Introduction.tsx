@@ -37,6 +37,13 @@ const PHILOSOPHY_ELEMENTS: PhilosophyElement[] = [
   },
 ];
 
+const UNIQUE_ELEMENT_SRCS = [
+  '/images/philosophy/logo-pekma.png',
+  '/images/philosophy/kastil.png',
+  '/images/philosophy/golden-snitch.png',
+  '/images/philosophy/ujung-sapu.png',
+];
+
 function FlowingGoldenWaveDivider() {
   return (
     <div
@@ -73,7 +80,18 @@ function FlowingGoldenWaveDivider() {
 
 export default function Introduction() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [baseSrc, setBaseSrc] = useState(PHILOSOPHY_ELEMENTS[0].imageSrc);
+  const [transitionId, setTransitionId] = useState(0);
+
   const currentElement = PHILOSOPHY_ELEMENTS[activeIndex];
+  const isSameSrcMorph = transitionId > 0 && baseSrc === currentElement.imageSrc;
+
+  const handleSelectElement = (idx: number) => {
+    if (idx === activeIndex) return;
+    setBaseSrc(PHILOSOPHY_ELEMENTS[activeIndex].imageSrc);
+    setActiveIndex(idx);
+    setTransitionId((prev) => prev + 1);
+  };
 
   return (
     <section
@@ -137,31 +155,57 @@ export default function Introduction() {
           {/* Isi Kotak Filosofi */}
           <div className="relative z-10 rounded-[11px] bg-[#98A4BC] p-6 sm:p-10">
             <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-              {/* Kolom Kiri: Gambar Elemen Logo + Tombol Bulat 1–5 */}
+              {/* Kolom Kiri: Gambar Elemen Logo Sejajar & Tombol Bulat 1–5 */}
               <div className="flex flex-col items-center shrink-0">
-                <div
-                  key={`${currentElement.number}-${currentElement.imageSrc}`}
-                  className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 animate-page-enter"
-                >
+                <div className="relative w-56 sm:w-64 md:w-[270px] aspect-[819/1024]">
+                  {/* Preload gambar elemen dengan sizes identik agar transisi warna instan */}
+                  {UNIQUE_ELEMENT_SRCS.map((src) => (
+                    <Image
+                      key={`preload-${src}`}
+                      src={src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, 270px"
+                      className="object-contain opacity-0 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                  ))}
+                  {/* Lapisan dasar mempertahankan siluet solid saat warna berganti */}
+                  {transitionId > 0 && (
+                    <Image
+                      src={baseSrc}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, 270px"
+                      className={`object-contain pointer-events-none ${
+                        isSameSrcMorph ? 'grayscale opacity-80' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {/* Lapisan aktif memunculkan warna elemen terpilih secara perlahan dan halus */}
                   <Image
+                    key={transitionId}
                     src={currentElement.imageSrc}
                     alt={`Elemen Logo PEKMA XII: ${currentElement.label}`}
                     fill
-                    sizes="(max-width: 640px) 224px, (max-width: 768px) 288px, 320px"
-                    className="object-contain"
+                    sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, 270px"
+                    className={`object-contain relative z-10 ${
+                      transitionId > 0 ? 'animate-philosophy-morph' : ''
+                    }`}
                   />
                 </div>
 
-                {/* Label Elemen Aktif */}
-                <span className="mt-2 font-display text-xs sm:text-sm font-bold tracking-[0.18em] text-[#131B2E] uppercase">
+                {/* Label Elemen Aktif: dinaikkan mendekati gambar, ukuran/ketebalan/warna persis "PEKMA XII" */}
+                <span className="-mt-12 sm:-mt-14 relative z-20 font-display font-semibold text-[22px] sm:text-[24px] tracking-wider text-[#856429] uppercase">
                   {currentElement.label}
                 </span>
 
-                {/* Tombol Bulat Pilihan Elemen 1, 2, 3, 4, 5 */}
+                {/* Tombol Bulat Pilihan Elemen 1, 2, 3, 4, 5 dengan Efek Cahaya Dalam saat Aktif */}
                 <div
                   role="group"
                   aria-label="Pilih Elemen Logo PEKMA XII"
-                  className="mt-3 flex items-center justify-center gap-2.5"
+                  className="relative z-20 mt-3 flex items-center justify-center gap-2.5"
                 >
                   {PHILOSOPHY_ELEMENTS.map((el, idx) => {
                     const isActive = idx === activeIndex;
@@ -169,14 +213,25 @@ export default function Introduction() {
                       <button
                         key={el.number}
                         type="button"
-                        onClick={() => setActiveIndex(idx)}
+                        onClick={() => handleSelectElement(idx)}
                         aria-label={`Elemen ${el.number}: ${el.label}`}
                         aria-pressed={isActive}
-                        className={`w-9 h-9 rounded-full font-display text-sm font-bold transition-all duration-200 flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#131B2E] ${
+                        className={`w-9 h-9 rounded-full font-display text-sm font-bold transition-all duration-300 flex items-center justify-center cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#131B2E] ${
                           isActive
-                            ? 'bg-[#131B2E] text-[#F6E0A6] border-2 border-[#856429] shadow-md scale-105'
+                            ? 'text-[#F6E0A6] border-2 border-[#856429] scale-105'
                             : 'bg-[#131B2E]/15 text-[#131B2E] border border-[#856429]/70 hover:bg-[#131B2E]/30'
                         }`}
+                        style={
+                          isActive
+                            ? {
+                                background:
+                                  'radial-gradient(circle at 50% 35%, rgba(246, 224, 166, 0.28) 0%, rgba(133, 100, 41, 0.18) 48%, #131B2E 85%)',
+                                boxShadow:
+                                  'inset 0 0 10px rgba(246, 224, 166, 0.45), inset 0 1px 4px rgba(255, 251, 235, 0.35), 0 0 10px rgba(133, 100, 41, 0.4)',
+                                textShadow: '0 0 6px rgba(246, 224, 166, 0.65)',
+                              }
+                            : undefined
+                        }
                       >
                         {el.number}
                       </button>
