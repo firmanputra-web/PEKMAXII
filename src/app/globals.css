@@ -736,7 +736,7 @@ body::before {
 
 .animate-philosophy-text-reveal {
   opacity: 0;
-  animation: philosophy-text-reveal 0.25s ease-out forwards;
+  animation: philosophy-text-reveal 0.62s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

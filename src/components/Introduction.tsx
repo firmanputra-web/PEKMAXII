@@ -264,7 +264,7 @@ export default function Introduction() {
                       <span className="inline-block whitespace-nowrap">
                         {chunks.map((chunk, chunkSubIdx) => {
                           const chunkOrder = runningChunkIdx++;
-                          const delaySec = ((chunkOrder / Math.max(1, totalChunks)) * 2.1).toFixed(3);
+                          const delaySec = ((chunkOrder / Math.max(1, totalChunks)) * 5.25).toFixed(3);
                           return (
                             <span
                               key={chunkSubIdx}
