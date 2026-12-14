@@ -54,7 +54,6 @@ const DEFAULT_COMPETITIONS: { category: SupporterCategory; name: string }[] = [
   { category: 'Olahraga', name: 'Local Pentathlon' },
   { category: 'Olahraga', name: 'Catur' },
   { category: 'Olahraga', name: 'Badminton' },
-  { category: 'Olahraga', name: 'Tenis Lapangan' },
   { category: 'Olahraga', name: 'Tenis Meja' },
   { category: 'Olahraga', name: 'Atletik' },
 

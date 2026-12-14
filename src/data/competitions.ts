@@ -29,7 +29,7 @@ export interface Competition {
 
 export const MAIN_TABS: { id: MainCategory; label: string; subtitle: string }[] = [
   { id: 'akademik', label: 'Akademik', subtitle: '4 Mata Lomba' },
-  { id: 'olahraga', label: 'Olahraga', subtitle: '11 Mata Lomba' },
+  { id: 'olahraga', label: 'Olahraga', subtitle: '10 Mata Lomba' },
   { id: 'seni', label: 'Seni', subtitle: '9 Mata Lomba' },
 ];
 
@@ -198,18 +198,6 @@ export const COMPETITIONS_DATA: Competition[] = [
     dateTime: 'Minggu, 13 Desember 2026 • 08.00 – 18.00 WIB',
     venue: 'GOR Bulu Tangkis PKN STAN',
     guidebookUrl: 'https://drive.google.com/file/d/13BQopi5sAxK4zgHmu3F5DzZHDRVbpmXA/view?usp=drive_link',
-    bracketStatus: 'Bagan pertandingan akan segera diperbarui',
-  },
-  {
-    id: 'tenis-lapangan',
-    name: 'Tenis Lapangan',
-    mainCategory: 'olahraga',
-    subCategory: 'Bola Kecil',
-    shortDesc:
-      'Turnamen tenis lapangan antarklan bersistem gugur yang mempertandingkan kategori ganda putra, ganda putri, dan ganda campuran',
-    dateTime: 'Senin, 14 Desember 2026 • 07.00 – 11.30 WIB',
-    venue: 'Lapangan Tenis PKN STAN',
-    guidebookUrl: '',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
