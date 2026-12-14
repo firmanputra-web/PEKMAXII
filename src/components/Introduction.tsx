@@ -7,6 +7,7 @@ interface PhilosophyElement {
   number: number;
   label: string;
   imageSrc: string;
+  description: string;
 }
 
 const PHILOSOPHY_ELEMENTS: PhilosophyElement[] = [
@@ -14,26 +15,36 @@ const PHILOSOPHY_ELEMENTS: PhilosophyElement[] = [
     number: 1,
     label: 'HURUF P',
     imageSrc: '/images/philosophy/logo-pekma.png',
+    description:
+      'Logo PEKMA XII mempresentasikan perjalanan mahasiswa dalam menempa karakter, menghadapi tantangan, dan mempersiapkan diri menghadapi ketidakpastian masa depan. Setiap elemennya mencerminkan filosofi Aeterna Fati Tentatio.',
   },
   {
     number: 2,
     label: 'KASTIL',
     imageSrc: '/images/philosophy/kastil.png',
+    description:
+      'Kastil melambangkan ruang pembelajaran dan penempaan karakter. Sebagaimana akademi sihir menjadi tempat mengasah kemampuan, PEKMA XII menjadi wadah bagi mahasiswa untuk mengembangkan potensi dan membangun ketangguhan melalui berbagai tantangan.',
   },
   {
     number: 3,
     label: 'GOLDEN SNITCH',
     imageSrc: '/images/philosophy/golden-snitch.png',
+    description:
+      'Golden Snitch melambangkan tantangan, peluang, dan pencapaian. Pergerakannya yang sulit diprediksi mencerminkan ketidakpastian masa depan, sementara usaha untuk meraihnya menggambarkan ketangkasan, strategi, dan ketekunan dalam menghadapi ujian.',
   },
   {
     number: 4,
     label: 'EMPAT WARNA',
     imageSrc: '/images/philosophy/ujung-sapu.png',
+    description:
+      'Empat warna melambangkan keberagaman karakter dan potensi empat klan PEKMA XII. Perpaduannya dalam satu sapu mencerminkan berbagai kekuatan yang menjalani satu perjalanan penempaan bersama.',
   },
   {
     number: 5,
     label: 'MAKNA KESELURUHAN',
     imageSrc: '/images/philosophy/logo-pekma.png',
+    description:
+      'Logo PEKMA XII menggambarkan perjalanan dari pembelajaran menuju pencapaian melalui keberanian menghadapi ketidakpastian. Seluruh elemennya mencerminkan Aeterna Fati Tentatio: masa depan mungkin tidak dapat diprediksi, tetapi setiap tantangan menjadi kesempatan untuk menempa karakter, membangun ketangguhan, dan mempersiapkan diri menghadapinya.',
   },
 ];
 
@@ -240,13 +251,17 @@ export default function Introduction() {
                 </div>
               </div>
 
-              <p className="text-center text-[#131B2E] font-body text-[19px] sm:text-[21px] leading-relaxed">
-                <strong className="font-semibold text-[22px] sm:text-[24px]">
-                  <span className="text-[#856429]">PEKMA XII</span>
-                  <span className="text-[#E7ECF3]">: Aeterna Fati Tentatio</span>
-                </strong>{' '}
-                menggambarkan ruang penempaan jiwa dan kesiapan mahasiswa di tengah ketidakpastian masa depan. ”Aeterna” berasal dari bahasa Latin yang melambangkan keabadian dan ketangguhan karakter yang tak lekang oleh waktu, ”Fati” merujuk pada takdir atau misteri masa depan yang belum terpetakan, sedangkan ”Tentatio” bermakna ujian ketahanan jiwa, penempaan diri, serta keberanian untuk menyingkap tabir tipu daya
-              </p>
+              <div key={activeIndex} className="relative flex-1 animate-page-enter">
+                <p className="text-center text-[#131B2E] font-body text-[19px] sm:text-[21px] leading-relaxed">
+                  {currentElement.description}
+                </p>
+                <p
+                  aria-hidden="true"
+                  className="absolute inset-0 text-center font-body text-[19px] sm:text-[21px] leading-relaxed text-transparent bg-clip-text animate-philosophy-text-shimmer pointer-events-none select-none"
+                >
+                  {currentElement.description}
+                </p>
+              </div>
             </div>
 
             <p
