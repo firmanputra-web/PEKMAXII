@@ -1,5 +1,41 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
-import { PEKMA_LOGO_SRC, SHOW_PEKMA_LOGO } from '@/config/branding';
+
+interface PhilosophyElement {
+  number: number;
+  label: string;
+  imageSrc: string;
+}
+
+const PHILOSOPHY_ELEMENTS: PhilosophyElement[] = [
+  {
+    number: 1,
+    label: 'HURUF P',
+    imageSrc: '/images/philosophy/logo-pekma.png',
+  },
+  {
+    number: 2,
+    label: 'KASTIL',
+    imageSrc: '/images/philosophy/kastil.png',
+  },
+  {
+    number: 3,
+    label: 'GOLDEN SNITCH',
+    imageSrc: '/images/philosophy/golden-snitch.png',
+  },
+  {
+    number: 4,
+    label: 'EMPAT WARNA',
+    imageSrc: '/images/philosophy/ujung-sapu.png',
+  },
+  {
+    number: 5,
+    label: 'MAKNA KESELURUHAN',
+    imageSrc: '/images/philosophy/logo-pekma.png',
+  },
+];
 
 function FlowingGoldenWaveDivider() {
   return (
@@ -36,6 +72,9 @@ function FlowingGoldenWaveDivider() {
 }
 
 export default function Introduction() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const currentElement = PHILOSOPHY_ELEMENTS[activeIndex];
+
   return (
     <section
       id="pengenalan"
@@ -98,17 +137,53 @@ export default function Introduction() {
           {/* Isi Kotak Filosofi */}
           <div className="relative z-10 rounded-[11px] bg-[#98A4BC] p-6 sm:p-10">
             <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-              {SHOW_PEKMA_LOGO && (
-                <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 shrink-0">
+              {/* Kolom Kiri: Gambar Elemen Logo + Tombol Bulat 1–5 */}
+              <div className="flex flex-col items-center shrink-0">
+                <div
+                  key={`${currentElement.number}-${currentElement.imageSrc}`}
+                  className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 animate-page-enter"
+                >
                   <Image
-                    src={PEKMA_LOGO_SRC}
-                    alt="Logo Resmi PEKMA XII"
+                    src={currentElement.imageSrc}
+                    alt={`Elemen Logo PEKMA XII: ${currentElement.label}`}
                     fill
                     sizes="(max-width: 640px) 224px, (max-width: 768px) 288px, 320px"
                     className="object-contain"
                   />
                 </div>
-              )}
+
+                {/* Label Elemen Aktif */}
+                <span className="mt-2 font-display text-xs sm:text-sm font-bold tracking-[0.18em] text-[#131B2E] uppercase">
+                  {currentElement.label}
+                </span>
+
+                {/* Tombol Bulat Pilihan Elemen 1, 2, 3, 4, 5 */}
+                <div
+                  role="group"
+                  aria-label="Pilih Elemen Logo PEKMA XII"
+                  className="mt-3 flex items-center justify-center gap-2.5"
+                >
+                  {PHILOSOPHY_ELEMENTS.map((el, idx) => {
+                    const isActive = idx === activeIndex;
+                    return (
+                      <button
+                        key={el.number}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        aria-label={`Elemen ${el.number}: ${el.label}`}
+                        aria-pressed={isActive}
+                        className={`w-9 h-9 rounded-full font-display text-sm font-bold transition-all duration-200 flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#131B2E] ${
+                          isActive
+                            ? 'bg-[#131B2E] text-[#F6E0A6] border-2 border-[#856429] shadow-md scale-105'
+                            : 'bg-[#131B2E]/15 text-[#131B2E] border border-[#856429]/70 hover:bg-[#131B2E]/30'
+                        }`}
+                      >
+                        {el.number}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <p className="text-center text-[#131B2E] font-body text-[19px] sm:text-[21px] leading-relaxed">
                 <strong className="font-semibold text-[22px] sm:text-[24px]">
