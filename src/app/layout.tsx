@@ -5,9 +5,9 @@ import Footer from '@/components/Footer';
 import SplashScreen from '@/components/SplashScreen';
 
 export const metadata: Metadata = {
-  title: 'PEKMA XII: Fortis Spectra | Portal Resmi',
+  title: 'PEKMA XII: Aeterna Fati Tentatio | Portal Resmi',
   description:
-    'Portal Informasi Resmi Pekan Mahasiswa XII: Fortis Spectra. Menyatukan 4 klan mahasiswa Politeknik Keuangan Negara STAN dalam semangat akademik, seni, dan olahraga.',
+    'Portal Informasi Resmi Pekan Mahasiswa XII: Aeterna Fati Tentatio. Menyatukan 4 klan mahasiswa Politeknik Keuangan Negara STAN dalam semangat akademik, seni, dan olahraga.',
   icons: {
     icon: '/images/pekma-logo.png',
     shortcut: '/images/pekma-logo.png',
