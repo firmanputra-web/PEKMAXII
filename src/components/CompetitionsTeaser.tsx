@@ -24,7 +24,7 @@ const TRACKS: CompetitionTrack[] = [
     title: 'Cabang Olahraga',
     tagline: 'Kekuatan, Daya Tahan & Sportivitas',
     icon: '⚔',
-    count: '10 Mata Lomba',
+    count: '11 Mata Lomba',
     description:
       'Gelanggang adu ketangkasan fisik, strategi beregu, dan ketahanan mental di berbagai arena kompetisi atletik dan olahraga populer.',
   },

@@ -6,7 +6,7 @@ import PagePatternBackdrop from '@/components/PagePatternBackdrop';
 export const metadata: Metadata = {
   title: 'Cabang Lomba | PEKMA XII: Aeterna Fati Tentatio',
   description:
-    'Daftar lengkap 23 mata lomba PEKMA XII: Aeterna Fati Tentatio pada bidang Akademik, Olahraga, dan Seni.',
+    'Daftar lengkap 24 mata lomba PEKMA XII: Aeterna Fati Tentatio pada bidang Akademik, Olahraga, dan Seni.',
 };
 
 export default function LombaPage() {
