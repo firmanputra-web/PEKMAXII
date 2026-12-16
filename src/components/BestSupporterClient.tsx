@@ -34,6 +34,7 @@ export default function BestSupporterClient() {
 
   const [selectedCategory, setSelectedCategory] = useState<'Semua' | SupporterCategory>('Semua');
   const [selectedCompId, setSelectedCompId] = useState<string>('');
+  const [activeMainTab, setActiveMainTab] = useState<'supporter' | 'klan'>('klan');
   const [animFactor, setAnimFactor] = useState<number>(0);
 
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -173,7 +174,7 @@ export default function BestSupporterClient() {
     updatePill();
     window.addEventListener('resize', updatePill);
     return () => window.removeEventListener('resize', updatePill);
-  }, [selectedCategory]);
+  }, [selectedCategory, activeMainTab]);
 
   const getClanValue = (
     metrics: { solarix: number; patronix: number; vyridian: number; levastra: number },
@@ -202,6 +203,40 @@ export default function BestSupporterClient() {
         <p className="text-base sm:text-lg text-[#9AA7B7] font-body max-w-2xl mx-auto mt-3">
           Rekapitulasi terbuka kehadiran seluruh anggota klan pada setiap mata lomba, termasuk Opening dan Closing Ceremony PEKMA XII
         </p>
+
+        {/* 2 Kotak Tab Utama: Rekapitulasi Per Supporter | Rekapitulasi Per Klan */}
+        <div
+          role="tablist"
+          aria-label="Jenis Rekapitulasi Kehadiran"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto mt-7"
+        >
+          {(
+            [
+              { id: 'supporter', label: 'Rekapitulasi Per Supporter' },
+              { id: 'klan', label: 'Rekapitulasi Per Klan' },
+            ] as const
+          ).map((tab) => {
+            const isTabSelected = activeMainTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                role="tab"
+                type="button"
+                aria-selected={isTabSelected}
+                onClick={() => setActiveMainTab(tab.id)}
+                className={`px-4 py-3.5 sm:px-6 sm:py-4 rounded-sm border text-center transition-all cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#C3A372] ${
+                  isTabSelected
+                    ? 'border-[#C3A372] bg-[#1B243B] text-[#C3A372] shadow-[0_0_16px_rgba(195,163,114,0.2)]'
+                    : 'border-[#444D56] bg-[#131B2E]/80 text-[#9AA7B7] hover:border-[#C3A372]/50 hover:text-[#E7ECF3]'
+                }`}
+              >
+                <span className="block font-display text-sm sm:text-base font-bold tracking-wider">
+                  {tab.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
         {/* Status Sumber Data */}
         <div className="mt-6 mx-auto w-full max-w-[360px] sm:w-[390px] min-h-[88px] py-5 px-6 inline-flex flex-col items-center justify-center gap-2 rounded-sm border border-[#444D56] bg-[#1B243B]/80">
@@ -247,7 +282,25 @@ export default function BestSupporterClient() {
         )}
       </header>
 
-      {/* 1. Filter Kategori dengan Sliding Pill */}
+      {activeMainTab === 'supporter' ? (
+        <div key="tab-supporter" className="max-w-3xl mx-auto animate-filter-enter">
+          <div className="academic-frame rounded-sm p-8 sm:p-12 text-center">
+            <span className="text-xs font-display uppercase tracking-[0.2em] text-[#9AA7B7] block mb-2">
+              Rekapitulasi Per Supporter
+            </span>
+            <p
+              className="inline-block font-display text-2xl sm:text-3xl font-bold tracking-widest text-[#C3A372] animate-coming-soon-pulse"
+              style={{
+                textShadow: '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
+              }}
+            >
+              COMING SOON
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div key="tab-klan" className="animate-filter-enter">
+          {/* 1. Filter Kategori dengan Sliding Pill */}
       <div className="flex justify-center mb-6">
         <div
           role="group"
@@ -536,6 +589,8 @@ export default function BestSupporterClient() {
           <p className="text-lg font-body text-[#9AA7B7]">
             Belum ada data kehadiran suporter untuk kategori ini.
           </p>
+        </div>
+      )}
         </div>
       )}
     </section>
