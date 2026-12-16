@@ -34,7 +34,7 @@ export default function BestSupporterClient() {
 
   const [selectedCategory, setSelectedCategory] = useState<'Semua' | SupporterCategory>('Semua');
   const [selectedCompId, setSelectedCompId] = useState<string>('');
-  const [activeMainTab, setActiveMainTab] = useState<'supporter' | 'klan'>('klan');
+  const [activeMainTab, setActiveMainTab] = useState<'supporter' | 'klan' | null>(null);
   const [animFactor, setAnimFactor] = useState<number>(0);
 
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -238,42 +238,44 @@ export default function BestSupporterClient() {
           })}
         </div>
 
-        {/* Status Sumber Data */}
-        <div className="mt-6 mx-auto w-full max-w-[360px] sm:w-[390px] min-h-[88px] py-5 px-6 inline-flex flex-col items-center justify-center gap-2 rounded-sm border border-[#444D56] bg-[#1B243B]/80">
-          {dataSource === 'sheets' ? (
-            <span className="flex items-center gap-2 text-[#E7ECF3] text-base font-body">
-              <span className="w-2 h-2 rounded-full bg-[#83965B]" />
-              Terhubung ke Google Sheets Resmi
-            </span>
-          ) : (
-            <span className="relative inline-block animate-coming-soon-pulse">
-              <span
-                className="font-display text-2xl sm:text-3xl font-bold tracking-widest text-[#C3A372]"
-                style={{
-                  textShadow: '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
-                }}
-              >
-                COMING SOON
+        {/* Status Sumber Data (hanya muncul setelah tab Rekapitulasi Per Klan dipilih) */}
+        {activeMainTab === 'klan' && (
+          <div className="mt-6 mx-auto w-full max-w-[360px] sm:w-[390px] min-h-[88px] py-5 px-6 inline-flex flex-col items-center justify-center gap-2 rounded-sm border border-[#444D56] bg-[#1B243B]/80 animate-filter-enter">
+            {dataSource === 'sheets' ? (
+              <span className="flex items-center gap-2 text-[#E7ECF3] text-base font-body">
+                <span className="w-2 h-2 rounded-full bg-[#83965B]" />
+                Terhubung ke Google Sheets Resmi
               </span>
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 font-display text-2xl sm:text-3xl font-bold tracking-widest text-transparent bg-clip-text animate-text-shimmer pointer-events-none select-none"
-              >
-                COMING SOON
+            ) : (
+              <span className="relative inline-block animate-coming-soon-pulse">
+                <span
+                  className="font-display text-2xl sm:text-3xl font-bold tracking-widest text-[#C3A372]"
+                  style={{
+                    textShadow: '0 0 2px rgba(246, 224, 166, 0.45), 0 0 6px rgba(195, 163, 114, 0.25)',
+                  }}
+                >
+                  COMING SOON
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 font-display text-2xl sm:text-3xl font-bold tracking-widest text-transparent bg-clip-text animate-text-shimmer pointer-events-none select-none"
+                >
+                  COMING SOON
+                </span>
               </span>
-            </span>
-          )}
-          {GOOGLE_SHEETS_CSV_URL && (
-            <button
-              type="button"
-              onClick={fetchSheetsData}
-              disabled={isLoading}
-              className="px-2.5 py-0.5 rounded-sm border border-[#C3A372]/60 text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-colors font-display text-[11px] uppercase tracking-wider disabled:opacity-50"
-            >
-              {isLoading ? 'Memuat...' : 'Muat Ulang'}
-            </button>
-          )}
-        </div>
+            )}
+            {GOOGLE_SHEETS_CSV_URL && (
+              <button
+                type="button"
+                onClick={fetchSheetsData}
+                disabled={isLoading}
+                className="px-2.5 py-0.5 rounded-sm border border-[#C3A372]/60 text-[#C3A372] hover:bg-[#C3A372] hover:text-[#131B2E] transition-colors font-display text-[11px] uppercase tracking-wider disabled:opacity-50"
+              >
+                {isLoading ? 'Memuat...' : 'Muat Ulang'}
+              </button>
+            )}
+          </div>
+        )}
 
         {errorMsg && (
           <p role="alert" className="mt-3 text-sm font-body text-[#D5564C]">
@@ -282,7 +284,7 @@ export default function BestSupporterClient() {
         )}
       </header>
 
-      {activeMainTab === 'supporter' ? (
+      {activeMainTab === 'supporter' && (
         <div key="tab-supporter" className="max-w-3xl mx-auto animate-filter-enter">
           <div className="academic-frame rounded-sm p-8 sm:p-12 text-center">
             <span className="text-xs font-display uppercase tracking-[0.2em] text-[#9AA7B7] block mb-2">
@@ -298,7 +300,9 @@ export default function BestSupporterClient() {
             </p>
           </div>
         </div>
-      ) : (
+      )}
+
+      {activeMainTab === 'klan' && (
         <div key="tab-klan" className="animate-filter-enter">
           {/* 1. Filter Kategori dengan Sliding Pill */}
       <div className="flex justify-center mb-6">
