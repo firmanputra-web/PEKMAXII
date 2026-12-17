@@ -272,7 +272,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Ajang kreativitas cover lagu solo online berformat one-take tanpa edit audio yang ditayangkan di media sosial',
     dateTime: 'Pengumpulan Karya: 14 Desember 2026 • 23.59 WIB',
     venue: 'Kurasi Digital & Penayangan Student Center',
-    guidebookUrl: 'https://drive.google.com/file/d/1aQPEyrdxCc61fpHhX6ARW3Q0_tpkpGut/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/16cbvht-zODc90r2hVDweaVogBiOPe_nX/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
 
@@ -286,7 +286,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Pentas modern dance antarklan yang memadukan ragam genre tari dalam koreografi bernuansa sihir bertema Mystic Alchemy',
     dateTime: 'Jumat, 18 Desember 2026 • 15.30 – 18.00 WIB',
     venue: 'Panggung Utama Lapangan PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1Emy4AwAVDzFlM-3OecL8kAQBwplo2zz5/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/13qdeQIXiofkVGutJVvGd737CxHNTfYho/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -298,7 +298,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Pertunjukan gerak massal serempak yang menampilkan kekompakan koreografi, semangat klan, dan daya tarik visual di ruang terbuka.',
     dateTime: 'Sabtu, 19 Desember 2026 • 16.00 – 17.30 WIB',
     venue: 'Plaza Utama PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1JdeBWoyQG4jHBQqeGXQZ8Ig8NJ7WeLYT/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1CGg5Y7Xwh-lhYooi_tNaFv2f0mOUZOzf/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -310,7 +310,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Panggung seni peran, monolog, dan teaterikal yang merangkai narasi dramatis bertema keberanian, persahabatan, dan cahaya persatuan.',
     dateTime: 'Kamis, 17 Desember 2026 • 18.30 – 21.30 WIB',
     venue: 'Gedung G (Aula Utama) PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1HR0ZLfnWkOB8wMfyAMJ76b29VtUQsM8d/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1IeDX-kVd4u-xO57xa7Z7fA992KANy5wO/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
 
@@ -324,7 +324,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Kompetisi film pendek fiksi maupun dokumenter yang menguji kepiawaian penyutradaraan, sinematografi, dan kekuatan pesan cerita.',
     dateTime: 'Screening: Jumat, 18 Desember 2026 • 13.00 – 15.00 WIB',
     venue: 'Gedung G (Aula Utama) PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1wouvBTqC0RxeiqeJU9iIjegvumStqrXa/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1X5F6HliBKuww9gIBXBaZlQ8TTfI60K_R/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
