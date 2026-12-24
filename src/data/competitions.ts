@@ -113,7 +113,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Turnamen futsal antarklan berstandar FIFA yang mempertemukan dua tim per klan melalui fase penyisihan grup hingga babak gugur',
     dateTime: 'Minggu, 13 Desember 2026 • 08.00 – 17.00 WIB',
     venue: 'GOR Futsal PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1WHJG-Akg3kTM6PxyzdwOFM72Kq7wVLrr/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/19wOvUGjBbwzM2LiGS2-2hxK9zE9uplye/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
@@ -153,11 +153,11 @@ export const COMPETITIONS_DATA: Competition[] = [
     handbookOptions: [
       {
         label: 'FIFA',
-        url: 'https://drive.google.com/file/d/1tnSjSVG5-d0nl_CubMmFiDNTNQ_4oy5l/view?usp=drive_link',
+        url: 'https://drive.google.com/file/d/1wVpeu_hysk8zVIuYc6MmyaMm4gRI1_0d/view?usp=drive_link',
       },
       {
         label: 'Mobile Legends',
-        url: 'https://drive.google.com/file/d/1CmpqRDS5oNAxA97h8a6YUuRri9aiutlG/view?usp=drive_link',
+        url: 'https://drive.google.com/file/d/13QKZTc_cInnmKGDrcIPF0Jng-ro_i5sD/view?usp=drive_link',
       },
     ],
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
@@ -171,7 +171,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Lima permainan ketangkasan tim campuran antarklan yang menguji kekompakan mulai dari babak penyisihan hingga final',
     dateTime: 'Kamis, 17 Desember 2026 • 08.00 – 12.00 WIB',
     venue: 'Lapangan Upacara PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1RI7k5XGoadBEG28ly6vGDcGwTrXxxjDG/view?usp=sharing',
+    guidebookUrl: 'https://drive.google.com/file/d/1AYdNfwEdl11ViJhLU_bL6b5S6bbGlNKw/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
 
@@ -209,7 +209,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Turnamen tenis lapangan antarklan bersistem gugur yang mempertandingkan kategori ganda putra, ganda putri, dan ganda campuran',
     dateTime: 'Senin, 14 Desember 2026 • 07.00 – 11.30 WIB',
     venue: 'Lapangan Tenis PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1mXejSr2f051V8oLClzFfY9cXuofGIfEL/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/18Yu0PmZpEVzzDM-sxHeMWOct9NV3jhng/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
   {
