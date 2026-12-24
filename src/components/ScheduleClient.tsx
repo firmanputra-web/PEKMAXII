@@ -5,10 +5,10 @@ import { CLANS_DATA, Clan } from '@/data/clans';
 import { MainCategory } from '@/data/competitions';
 import {
   SCHEDULE_DATA,
-  SCHEDULE_SPREADSHEET_EMBED_URL,
   ScheduleItem,
   ScheduleStatus,
 } from '@/data/schedule';
+import LiveSpreadsheetViewer from './LiveSpreadsheetViewer';
 
 const CATEGORY_LABELS: Record<'semua' | MainCategory, string> = {
   semua: 'Semua Cabang',
@@ -33,10 +33,11 @@ export default function ScheduleClient() {
   const [selectedCategory, setSelectedCategory] = useState<'semua' | MainCategory>('semua');
   const [selectedClan, setSelectedClan] = useState<'semua' | Clan['id']>('semua');
 
-  // Sinkronisasi otomatis jadwal terbaru dari Google Sheets saat halaman dibuka
+  // Sinkronisasi otomatis jadwal terbaru dari Google Sheets (live polling)
   useEffect(() => {
     let cancelled = false;
     const syncSchedule = async () => {
+      if (document.hidden) return;
       try {
         const res = await fetch('/api/schedule', { cache: 'no-store' });
         if (!res.ok) return;
@@ -49,8 +50,22 @@ export default function ScheduleClient() {
       }
     };
     void syncSchedule();
+
+    const intervalId = window.setInterval(() => {
+      void syncSchedule();
+    }, 5000);
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        void syncSchedule();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     return () => {
       cancelled = true;
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);
 
@@ -102,14 +117,7 @@ export default function ScheduleClient() {
       </header>
 
       {/* Tampilan Spreadsheet Murni Read-Only untuk Pantau Langsung Jadwal */}
-      <div className="mb-8 rounded-lg border-4 border-[#856429] bg-[#131B2E] shadow-lg overflow-hidden">
-        <iframe
-          src={SCHEDULE_SPREADSHEET_EMBED_URL}
-          title="Spreadsheet Jadwal Pertandingan PEKMA XII"
-          className="w-full h-[460px] sm:h-[540px] border-0 bg-white block"
-          loading="lazy"
-        />
-      </div>
+      <LiveSpreadsheetViewer />
 
       {/* Panel Filter */}
       <div className="rounded-lg bg-[#C3A372] border-4 border-[#856429] p-4 sm:p-6 mb-8 shadow-md">
