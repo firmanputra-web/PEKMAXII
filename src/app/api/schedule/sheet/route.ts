@@ -28,7 +28,11 @@ export async function GET(request: NextRequest) {
     }
 
     const rawHtml = await response.text();
-    const styles = rawHtml.match(/<style[^>]*>[\s\S]*?<\/style>/gi) ?? [];
+    const rawStyles = rawHtml.match(/<style[^>]*>[\s\S]*?<\/style>/gi) ?? [];
+    const cleanedStyles = rawStyles.map((tag) =>
+      tag.replace(/\s+nonce="[^"]*"/gi, '')
+    );
+
     const tableStart = rawHtml.indexOf('<table');
     const tableEnd = tableStart >= 0 ? rawHtml.indexOf('</table>', tableStart) : -1;
 
@@ -37,17 +41,39 @@ export async function GET(request: NextRequest) {
     }
 
     const tableHtml = rawHtml.slice(tableStart, tableEnd + '</table>'.length);
-    const baseStyle = `<style>
+    const overrideStyle = `<style>
       :host { display: block; background: #ffffff; color: #000000; }
-      table.waffle { border-collapse: collapse; table-layout: fixed; background: #ffffff; font-family: Arial, sans-serif; }
-      th.header-shim, th.row-header-shim { height: 0 !important; padding: 0 !important; border: 0 !important; line-height: 0 !important; font-size: 0 !important; }
-      .ritz .waffle a { color: inherit; text-decoration: none; pointer-events: none; }
+      #sheets-viewport { display: block; background: #ffffff; }
+      th.header-shim {
+        height: 0 !important;
+        padding: 0 !important;
+        border-top-width: 0 !important;
+        border-bottom-width: 0 !important;
+        line-height: 0 !important;
+        font-size: 0 !important;
+      }
+      th.row-header-shim {
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: 0 !important;
+        padding: 0 !important;
+        border-width: 0 !important;
+        overflow: hidden !important;
+      }
+      th.row-header-shim > div {
+        display: none !important;
+      }
+      .ritz .waffle a {
+        color: inherit;
+        text-decoration: none;
+        pointer-events: none;
+      }
     </style>`;
 
     return NextResponse.json(
       {
         gid,
-        html: `${baseStyle}${styles.join('')}${tableHtml}`,
+        html: `${cleanedStyles.join('')}${overrideStyle}<div id="sheets-viewport" dir="ltr"><div class="ritz grid-container" dir="ltr">${tableHtml}</div></div>`,
       },
       { headers: { 'Cache-Control': 'no-store, max-age=0' } }
     );

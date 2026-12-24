@@ -134,11 +134,11 @@ export default function LiveSpreadsheetViewer() {
         </div>
       </div>
 
-      {/* Bilah Tab Sheet Bagian Bawah (Menyerupai Google Sheets) */}
+      {/* Bilah Tab Sheet Bagian Bawah (Menyerupai Tampilan Google Sheets Asli) */}
       <div
         role="tablist"
         aria-label="Pilih Tanggal Spreadsheet"
-        className="flex items-center gap-1 overflow-x-auto border-t border-[#DADCE0] bg-[#F8F9FA] px-2 sm:px-3 py-1.5"
+        className="flex items-center gap-1 overflow-x-auto border-t border-[#DADCE0] bg-[#F8F9FA] px-2 sm:px-3 py-1"
       >
         {SCHEDULE_SHEETS.map((sheet) => {
           const tabLabel = `Tanggal ${sheet.date.split(' ')[0]}`;
@@ -150,10 +150,10 @@ export default function LiveSpreadsheetViewer() {
               role="tab"
               aria-selected={isActive}
               onClick={() => handleSelectTab(sheet.gid)}
-              className={`shrink-0 px-3 py-1.5 text-xs sm:text-sm font-sans rounded-t-sm transition-colors cursor-pointer ${
+              className={`shrink-0 px-3 py-1.5 text-xs sm:text-[13px] font-sans rounded-sm transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-white text-[#1A73E8] font-semibold border border-[#DADCE0] border-b-white shadow-xs'
-                  : 'text-[#5F6368] hover:bg-[#E8EAED] font-medium'
+                  ? 'bg-[#E8F0FE] text-[#1967D2] font-semibold'
+                  : 'text-[#444746] hover:bg-[#EAECEF] font-medium'
               }`}
             >
               {tabLabel}
