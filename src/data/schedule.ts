@@ -17,10 +17,9 @@ export interface ScheduleItem {
 
 export const SCHEDULE_SPREADSHEET_ID = '16uj10h1JZsU6SA6hrosHBK83ZyEGX_Mm';
 
-export const SCHEDULE_SPREADSHEET_EMBED_URL = `https://docs.google.com/spreadsheets/d/${SCHEDULE_SPREADSHEET_ID}/preview?gid=1209393125#gid=1209393125`;
+export const SCHEDULE_SPREADSHEET_EMBED_URL = `https://docs.google.com/spreadsheets/d/${SCHEDULE_SPREADSHEET_ID}/preview?gid=564385548#gid=564385548`;
 
 export const SCHEDULE_SHEETS: { date: string; gid: string }[] = [
-  { date: '7 Januari 2027', gid: '1209393125' },
   { date: '8 Januari 2027', gid: '564385548' },
   { date: '9 Januari 2027', gid: '1645767682' },
   { date: '10 Januari 2027', gid: '2036175805' },

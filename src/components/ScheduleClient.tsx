@@ -10,6 +10,8 @@ import {
 } from '@/data/schedule';
 import LiveSpreadsheetViewer from './LiveSpreadsheetViewer';
 
+const SHOW_SPREADSHEET_PREVIEW = false;
+
 const CATEGORY_LABELS: Record<'semua' | MainCategory, string> = {
   semua: 'Semua Cabang',
   akademik: 'Akademik',
@@ -116,8 +118,8 @@ export default function ScheduleClient() {
         </p>
       </header>
 
-      {/* Tampilan Spreadsheet Murni Read-Only untuk Pantau Langsung Jadwal */}
-      <LiveSpreadsheetViewer />
+      {/* Tampilan Spreadsheet Murni Read-Only (disembunyikan secara visual, koneksi tetap aktif di belakang layar) */}
+      {SHOW_SPREADSHEET_PREVIEW && <LiveSpreadsheetViewer />}
 
       {/* Panel Filter */}
       <div className="rounded-lg bg-[#C3A372] border-4 border-[#856429] p-4 sm:p-6 mb-8 shadow-md">
