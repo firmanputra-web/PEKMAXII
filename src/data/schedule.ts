@@ -7,1065 +7,210 @@ export interface ScheduleItem {
   id: string;
   date: string;
   time: string;
-  category: MainCategory;
+  category: MainCategory | null;
   competitionName: string;
   clans: Clan['id'][];
   venue: string;
   statusOrScore: string;
-  statusType: ScheduleStatus;
+  statusType: ScheduleStatus | null;
 }
 
-const ALL_CLANS: Clan['id'][] = ['solarix', 'patronix', 'vyridian', 'levastra'];
+export const SCHEDULE_SPREADSHEET_ID = '16uj10h1JZsU6SA6hrosHBK83ZyEGX_Mm';
 
-export const SCHEDULE_SPREADSHEET_EMBED_URL =
-  'https://docs.google.com/spreadsheets/d/16uj10h1JZsU6SA6hrosHBK83ZyEGX_Mm/preview?gid=1209393125#gid=1209393125';
+export const SCHEDULE_SPREADSHEET_EMBED_URL = `https://docs.google.com/spreadsheets/d/${SCHEDULE_SPREADSHEET_ID}/preview?gid=1209393125#gid=1209393125`;
 
-export const SCHEDULE_DATA: ScheduleItem[] = [
-  // ======================== 7 JANUARI 2027 ========================
-  {
-    id: 'sch-07-01',
-    date: '7 Januari 2027',
-    time: '07.00 – 22.00 WIB',
-    category: 'seni',
-    competitionName: 'Gladi Flashmob',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-07-02',
-    date: '7 Januari 2027',
-    time: '07.00 – 22.00 WIB',
-    category: 'seni',
-    competitionName: 'Gladi Fusion Dance & Kabaret',
-    clans: ALL_CLANS,
-    venue: 'Ruang N8',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-
-  // ======================== 8 JANUARI 2027 ========================
-  {
-    id: 'sch-08-01',
-    date: '8 Januari 2027',
-    time: '12.00 – 17.00 WIB',
-    category: 'seni',
-    competitionName: 'Fusion Dance',
-    clans: ALL_CLANS,
-    venue: 'Ruang N8',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-08-02',
-    date: '8 Januari 2027',
-    time: '13.00 – 16.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Badminton — Babak Grup',
-    clans: ALL_CLANS,
-    venue: 'Eksternal (Nextlevel) Lapangan 1, 2 & 3',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-08-03',
-    date: '8 Januari 2027',
-    time: '13.00 – 17.00 WIB',
-    category: 'seni',
-    competitionName: 'Penilaian Insignia of The Realm (IOR)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-08-04',
-    date: '8 Januari 2027',
-    time: '18.00 – 20.00 WIB',
-    category: 'seni',
-    competitionName: 'Inc: Flashmob dan Insignia of The Realm (IOR)',
-    clans: ALL_CLANS,
-    venue: 'SC Tiben, Gedung SC, Gedung G & N8',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-08-05',
-    date: '8 Januari 2027',
-    time: '19.00 – 20.00 WIB',
-    category: 'akademik',
-    competitionName: 'TM VoV Babak 2 & TM Lomba Creative (Beyond Horizon & Brainwave)',
-    clans: ALL_CLANS,
-    venue: 'Online',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-08-06',
-    date: '8 Januari 2027',
-    time: '20.00 – 21.30 WIB',
-    category: 'seni',
-    competitionName: 'Inc: Flashmob dan Insignia of The Realm (IOR)',
-    clans: ALL_CLANS,
-    venue: 'Online / Seluruh Venue',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-08-07',
-    date: '8 Januari 2027',
-    time: '21.30 – 22.00 WIB',
-    category: 'seni',
-    competitionName: 'Pic, Pop, and Post',
-    clans: ALL_CLANS,
-    venue: 'Online',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-
-  // ======================== 9 JANUARI 2027 ========================
-  {
-    id: 'sch-09-01',
-    date: '9 Januari 2027',
-    time: '07.00 – 10.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Local Pentathlon — Babak Penyisihan',
-    clans: ALL_CLANS,
-    venue: 'SC Minsoc',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-02',
-    date: '9 Januari 2027',
-    time: '07.00 – 12.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Basket Putra — Quarterfinal (QF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-03',
-    date: '9 Januari 2027',
-    time: '08.00 – 14.00 WIB',
-    category: 'seni',
-    competitionName: 'Pic, Pop, and Post (Pembuatan POP)',
-    clans: ALL_CLANS,
-    venue: 'N Connecting Room',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-04',
-    date: '9 Januari 2027',
-    time: '08.00 – 16.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Esport Mobile Legends — Babak Penyisihan',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (MLBB)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-05',
-    date: '9 Januari 2027',
-    time: '08.30 – 11.30 WIB',
-    category: 'akademik',
-    competitionName: 'Beyond Horizon — Penyisihan & Semifinal',
-    clans: ALL_CLANS,
-    venue: 'Offline (Ruang Kelas / Connecting)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-06',
-    date: '9 Januari 2027',
-    time: '09.00 – 17.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Badminton — Babak Grup',
-    clans: ALL_CLANS,
-    venue: 'Eksternal (Nextlevel) Lapangan 1, 2 & 3',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-07',
-    date: '9 Januari 2027',
-    time: '10.00 – 14.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Mini Soccer — Babak 8 Besar (Sesi 1)',
-    clans: ALL_CLANS,
-    venue: 'Lapangan DAF',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-08',
-    date: '9 Januari 2027',
-    time: '12.00 – 15.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Meja — Babak Penyisihan',
-    clans: ALL_CLANS,
-    venue: 'Ruang GYM SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-09',
-    date: '9 Januari 2027',
-    time: '12.30 – 13.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Basket Putri — Quarterfinal (QF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-10',
-    date: '9 Januari 2027',
-    time: '13.30 – 16.30 WIB',
-    category: 'akademik',
-    competitionName: 'Brainwave — Penyisihan & Semifinal',
-    clans: ALL_CLANS,
-    venue: 'Offline (Ruang Kelas / Connecting)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-11',
-    date: '9 Januari 2027',
-    time: '15.00 – 17.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Futsal — Babak Grup',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Futsal F3',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-12',
-    date: '9 Januari 2027',
-    time: '15.00 – 18.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Meja — Semifinal',
-    clans: ALL_CLANS,
-    venue: 'Ruang GYM SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-13',
-    date: '9 Januari 2027',
-    time: '15.00 – 20.30 WIB',
-    category: 'seni',
-    competitionName: 'Pic, Pop, and Post (Pameran Voting POP)',
-    clans: ALL_CLANS,
-    venue: 'N Connecting Room',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-14',
-    date: '9 Januari 2027',
-    time: '15.30 – 17.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Local Pentathlon — Babak Semifinal',
-    clans: ALL_CLANS,
-    venue: 'SC Tiben',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-15',
-    date: '9 Januari 2027',
-    time: '16.30 – 17.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 1 — Putri Quarterfinal (QF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-16',
-    date: '9 Januari 2027',
-    time: '17.30 – 18.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 2 — Putra Round of 16 (R16)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-17',
-    date: '9 Januari 2027',
-    time: '18.00 – 20.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Mini Soccer — Babak 8 Besar (Sesi 2)',
-    clans: ALL_CLANS,
-    venue: 'Lapangan DAF',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-18',
-    date: '9 Januari 2027',
-    time: '18.30 – 19.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 3 — Putra Quarterfinal (QF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-19',
-    date: '9 Januari 2027',
-    time: '19.30 – 20.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 4 — Putra Quarterfinal (QF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-09-20',
-    date: '9 Januari 2027',
-    time: '20.30 – 21.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 5 — Putra Quarterfinal (QF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-
-  // ======================== 10 JANUARI 2027 ========================
-  {
-    id: 'sch-10-01',
-    date: '10 Januari 2027',
-    time: '07.00 – 08.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 6 — Putra Quarterfinal (QF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-02',
-    date: '10 Januari 2027',
-    time: '07.30 – 09.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Futsal — Babak Grup (Sesi Pagi)',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Futsal F3',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-03',
-    date: '10 Januari 2027',
-    time: '08.00 – 09.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 7 — Putri Semifinal (SF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-04',
-    date: '10 Januari 2027',
-    time: '08.00 – 10.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Esport Mobile Legends — Babak Penyisihan',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (MLBB)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-05',
-    date: '10 Januari 2027',
-    time: '08.00 – 11.00 WIB',
-    category: 'akademik',
-    competitionName: 'Voice of Vision (VoV) — Babak 2',
-    clans: ALL_CLANS,
-    venue: 'Offline (Ruang Kelas / Connecting)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-06',
-    date: '10 Januari 2027',
-    time: '09.00 – 10.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 8 — Putri Semifinal (SF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-07',
-    date: '10 Januari 2027',
-    time: '09.00 – 18.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Esport FIFA — Babak Penyisihan',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (FIFA)',
-    statusOrScore: 'Akan Datang (Break Teknis 11.00–11.30 & 15.30–16.00 WIB)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-08',
-    date: '10 Januari 2027',
-    time: '10.00 – 12.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Esport Mobile Legends — Semifinal',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (MLBB)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-09',
-    date: '10 Januari 2027',
-    time: '10.00 – 12.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Putra (GPa) Penyisihan',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap A)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-10',
-    date: '10 Januari 2027',
-    time: '10.00 – 12.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Putri (GPi) Penyisihan',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap B)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-11',
-    date: '10 Januari 2027',
-    time: '11.00 – 17.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Badminton — Babak Grup',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-12',
-    date: '10 Januari 2027',
-    time: '12.00 – 14.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Campuran (GC) Penyisihan',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap A)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-13',
-    date: '10 Januari 2027',
-    time: '12.00 – 14.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Putra (GPa) Semifinal 1',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap B)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-14',
-    date: '10 Januari 2027',
-    time: '13.30 – 17.00 WIB',
-    category: 'akademik',
-    competitionName: 'Brainwave — Final',
-    clans: ALL_CLANS,
-    venue: 'Offline (Ruang Kelas / Connecting)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-15',
-    date: '10 Januari 2027',
-    time: '14.00 – 16.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Putra (GPa) Semifinal 2',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap A)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-16',
-    date: '10 Januari 2027',
-    time: '14.00 – 16.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Campuran (GC) Semifinal 1',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap B)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-17',
-    date: '10 Januari 2027',
-    time: '15.00 – 17.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Futsal — Babak Grup (Sesi Sore)',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Futsal F3',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-18',
-    date: '10 Januari 2027',
-    time: '15.30 – 17.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Local Pentathlon — Semifinal',
-    clans: ALL_CLANS,
-    venue: 'SC Minsoc',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-19',
-    date: '10 Januari 2027',
-    time: '16.00 – 22.00 WIB',
-    category: 'seni',
-    competitionName: 'Soundwave Jam',
-    clans: ALL_CLANS,
-    venue: 'Gedung G',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-20',
-    date: '10 Januari 2027',
-    time: '18.30 – 19.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Basket Putri — Semifinal (SF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-21',
-    date: '10 Januari 2027',
-    time: '18.30 – 22.00 WIB',
-    category: 'akademik',
-    competitionName: 'Beyond Horizon — Final',
-    clans: ALL_CLANS,
-    venue: 'Offline (Ruang Kelas / Connecting)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-10-22',
-    date: '10 Januari 2027',
-    time: '19.30 – 21.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Basket Putra — Semifinal (SF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-
-  // ======================== 15 JANUARI 2027 ========================
-  {
-    id: 'sch-15-01',
-    date: '15 Januari 2027',
-    time: '06.00 – 07.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Atletik — Lari Estafet 4×400m',
-    clans: ALL_CLANS,
-    venue: 'Sekitar SC',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-02',
-    date: '15 Januari 2027',
-    time: '06.00 – 22.00 WIB',
-    category: 'seni',
-    competitionName: 'Pic, Pop, and Post (Pengumpulan Karya Fotografi & Comic Strip)',
-    clans: ALL_CLANS,
-    venue: 'Online',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-03',
-    date: '15 Januari 2027',
-    time: '07.30 – 10.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Catur — Beregu',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (Catur)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-04',
-    date: '15 Januari 2027',
-    time: '10.30 – 11.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Catur — Awarding Beregu',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (Catur)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-05',
-    date: '15 Januari 2027',
-    time: '12.00 – 14.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Putri (GPi) Semifinal 1',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap A)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-06',
-    date: '15 Januari 2027',
-    time: '12.00 – 14.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Putri (GPi) Semifinal 2',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap B)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-07',
-    date: '15 Januari 2027',
-    time: '13.00 – 16.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Badminton — Babak Grup (Lapangan 2)',
-    clans: ALL_CLANS,
-    venue: 'Eksternal (Nextlevel) Lapangan 2',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-08',
-    date: '15 Januari 2027',
-    time: '13.00 – 19.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Badminton — Babak Grup (Lapangan 1)',
-    clans: ALL_CLANS,
-    venue: 'Eksternal (Nextlevel) Lapangan 1',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-09',
-    date: '15 Januari 2027',
-    time: '13.00 – 15.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Esport FIFA — Semifinal',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (Esports)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-10',
-    date: '15 Januari 2027',
-    time: '13.00 – 16.30 WIB',
-    category: 'seni',
-    competitionName: 'Kabaret',
-    clans: ALL_CLANS,
-    venue: 'Ruang N8',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-11',
-    date: '15 Januari 2027',
-    time: '13.00 – 16.30 WIB',
-    category: 'seni',
-    competitionName: 'Vocalitera Fiesta',
-    clans: ALL_CLANS,
-    venue: 'Gedung G',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-12',
-    date: '15 Januari 2027',
-    time: '14.00 – 16.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Campuran (GC) Semifinal 2',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap A)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-13',
-    date: '15 Januari 2027',
-    time: '14.00 – 16.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Putra (GPa) Final',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap B)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-14',
-    date: '15 Januari 2027',
-    time: '16.00 – 18.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Putri (GPi) Final',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap A)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-15',
-    date: '15 Januari 2027',
-    time: '16.00 – 18.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Lapangan — Ganda Campuran (GC) Final',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Tennis External (Lap B)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-16',
-    date: '15 Januari 2027',
-    time: '16.00 – 18.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Esport FIFA — Perebutan Juara 3 & Final',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (Esports)',
-    statusOrScore: 'Akan Datang (Break Teknis 15.30–16.00 WIB)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-17',
-    date: '15 Januari 2027',
-    time: '16.30 – 22.00 WIB',
-    category: 'seni',
-    competitionName: 'Short Movie',
-    clans: ALL_CLANS,
-    venue: 'Ruang N101-102',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-18',
-    date: '15 Januari 2027',
-    time: '19.00 – 19.30 WIB',
-    category: 'akademik',
-    competitionName: 'TM IGNITE (Babak Final)',
-    clans: ALL_CLANS,
-    venue: 'Offline (Ruang Kelas / Connecting)',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-19',
-    date: '15 Januari 2027',
-    time: '19.30 – 20.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 9 — Putra Semifinal (SF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-15-20',
-    date: '15 Januari 2027',
-    time: '20.30 – 21.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 10 — Putra Semifinal (SF)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-
-  // ======================== 16 JANUARI 2027 ========================
-  {
-    id: 'sch-16-01',
-    date: '16 Januari 2027',
-    time: '06.00 – 07.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Atletik — Lari Estafet 4×1000m',
-    clans: ALL_CLANS,
-    venue: 'STAN Loop',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-02',
-    date: '16 Januari 2027',
-    time: '07.00 – 08.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Local Pentathlon',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-03',
-    date: '16 Januari 2027',
-    time: '07.30 – 09.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Futsal — Semifinal',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Futsal Ar Royan',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-04',
-    date: '16 Januari 2027',
-    time: '07.30 – 14.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Tenis Meja — Final',
-    clans: ALL_CLANS,
-    venue: 'Ruang GYM SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-05',
-    date: '16 Januari 2027',
-    time: '08.00 – 10.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Esport Mobile Legends — Semifinal',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (Esports)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-06',
-    date: '16 Januari 2027',
-    time: '08.00 – 11.00 WIB',
-    category: 'akademik',
-    competitionName: 'IGNITE — Final',
-    clans: ALL_CLANS,
-    venue: 'Offline (Ruang Kelas / Connecting)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-07',
-    date: '16 Januari 2027',
-    time: '08.00 – 12.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Catur — Perorangan',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (Catur)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-08',
-    date: '16 Januari 2027',
-    time: '10.00 – 12.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Esport Mobile Legends — Perebutan Juara 3',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (Esports)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-09',
-    date: '16 Januari 2027',
-    time: '10.00 – 12.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Mini Soccer — Semifinal',
-    clans: ALL_CLANS,
-    venue: 'Lapangan DAF',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-10',
-    date: '16 Januari 2027',
-    time: '10.00 – 13.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Badminton — Babak Gugur (Semifinal)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-11',
-    date: '16 Januari 2027',
-    time: '12.00 – 12.30 WIB',
-    category: 'olahraga',
-    competitionName: 'Catur — Awarding Perorangan',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (Catur)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-12',
-    date: '16 Januari 2027',
-    time: '13.00 – 16.00 WIB',
-    category: 'akademik',
-    competitionName: 'Voice of Vision (VoV) — Final',
-    clans: ALL_CLANS,
-    venue: 'Offline (Ruang Kelas / Connecting)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-13',
-    date: '16 Januari 2027',
-    time: '13.30 – 16.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Esport Mobile Legends — Final',
-    clans: ALL_CLANS,
-    venue: 'Gedung J (Esports)',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-14',
-    date: '16 Januari 2027',
-    time: '15.00 – 17.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Futsal — Final',
-    clans: ALL_CLANS,
-    venue: 'Lapangan Futsal Ar Royan',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-15',
-    date: '16 Januari 2027',
-    time: '15.00 – 18.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Badminton — Babak Gugur (Final)',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-16',
-    date: '16 Januari 2027',
-    time: '18.00 – 20.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Mini Soccer — Final',
-    clans: ALL_CLANS,
-    venue: 'Lapangan DAF',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-16-17',
-    date: '16 Januari 2027',
-    time: '20.00 – 20.30 WIB',
-    category: 'seni',
-    competitionName: 'Cut-off Likes Pic, Pop, and Post',
-    clans: ALL_CLANS,
-    venue: 'Online',
-    statusOrScore: 'Akan Datang (Seluruh Klan)',
-    statusType: 'Akan Datang',
-  },
-
-  // ======================== 17 JANUARI 2027 ========================
-  {
-    id: 'sch-17-01',
-    date: '17 Januari 2027',
-    time: '08.00 – 09.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 3rd — Putri',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-17-02',
-    date: '17 Januari 2027',
-    time: '09.00 – 10.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match Final — Putri',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-17-03',
-    date: '17 Januari 2027',
-    time: '10.00 – 11.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match 3rd — Putra',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-17-04',
-    date: '17 Januari 2027',
-    time: '11.00 – 12.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Voli Match Final — Putra',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-17-05',
-    date: '17 Januari 2027',
-    time: '13.30 – 15.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Basket Putri — Juara 3 & Final',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
-  {
-    id: 'sch-17-06',
-    date: '17 Januari 2027',
-    time: '15.00 – 18.00 WIB',
-    category: 'olahraga',
-    competitionName: 'Basket Putra — Juara 3 & Final',
-    clans: ALL_CLANS,
-    venue: 'Gedung SC',
-    statusOrScore: 'Akan Datang',
-    statusType: 'Akan Datang',
-  },
+export const SCHEDULE_SHEETS: { date: string; gid: string }[] = [
+  { date: '7 Januari 2027', gid: '1209393125' },
+  { date: '8 Januari 2027', gid: '564385548' },
+  { date: '9 Januari 2027', gid: '1645767682' },
+  { date: '10 Januari 2027', gid: '2036175805' },
+  { date: '15 Januari 2027', gid: '1697445085' },
+  { date: '16 Januari 2027', gid: '1510738726' },
+  { date: '17 Januari 2027', gid: '216391163' },
 ];
+
+export function createEmptyDateRow(date: string, index: number): ScheduleItem {
+  return {
+    id: `sch-empty-${index + 1}`,
+    date,
+    time: '-',
+    category: null,
+    competitionName: '-',
+    clans: [],
+    venue: '-',
+    statusOrScore: '-',
+    statusType: null,
+  };
+}
+
+export const SCHEDULE_DATA: ScheduleItem[] = SCHEDULE_SHEETS.map((sheet, idx) =>
+  createEmptyDateRow(sheet.date, idx)
+);
+
+function parseCsvRows(csvText: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let current = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < csvText.length; i++) {
+    const ch = csvText[i];
+    if (ch === '"') {
+      if (inQuotes && csvText[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      row.push(current.trim());
+      current = '';
+    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+      if (ch === '\r' && csvText[i + 1] === '\n') i++;
+      row.push(current.trim());
+      if (row.some((cell) => cell.length > 0)) {
+        rows.push(row);
+      }
+      row = [];
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+
+  if (current.length > 0 || row.length > 0) {
+    row.push(current.trim());
+    if (row.some((cell) => cell.length > 0)) {
+      rows.push(row);
+    }
+  }
+
+  return rows;
+}
+
+function formatTimeWib(raw: string): string {
+  const match = raw.trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)$/i);
+  if (!match) return raw.trim();
+  let hour = Number.parseInt(match[1], 10);
+  const minute = match[2];
+  const period = match[3].toUpperCase();
+  if (period === 'PM' && hour !== 12) hour += 12;
+  if (period === 'AM' && hour === 12) hour = 0;
+  return `${String(hour).padStart(2, '0')}.${minute}`;
+}
+
+function extractClans(text: string): Clan['id'][] {
+  const lower = text.toLowerCase();
+  const found: Clan['id'][] = [];
+  if (lower.includes('solarix') || /\bap\b/.test(lower)) found.push('solarix');
+  if (lower.includes('patronix') || /\basp\b/.test(lower)) found.push('patronix');
+  if (lower.includes('vyridian') || /\bmap\b/.test(lower)) found.push('vyridian');
+  if (lower.includes('levastra') || /\bmkn\b/.test(lower)) found.push('levastra');
+  if (found.length === 0 && (lower.includes('seluruh klan') || lower.includes('semua klan'))) {
+    return ['solarix', 'patronix', 'vyridian', 'levastra'];
+  }
+  return found;
+}
+
+function normalizeCategory(raw: string): MainCategory {
+  const lower = raw.toLowerCase();
+  if (lower.includes('akademik')) return 'akademik';
+  if (lower.includes('seni')) return 'seni';
+  return 'olahraga';
+}
+
+function detectStatusType(text: string): ScheduleStatus {
+  const lower = text.toLowerCase();
+  if (lower.includes('selesai') || lower.includes('menang') || /\d+\s*-\s*\d+/.test(lower)) {
+    return 'Selesai';
+  }
+  if (lower.includes('berlangsung') || lower.includes('live')) {
+    return 'Berlangsung';
+  }
+  return 'Akan Datang';
+}
+
+/**
+ * Mem-parsing CSV dari Google Sheets untuk satu tab tanggal.
+ * Hanya baris yang sudah memiliki jadwal pertandingan/klan di kolom Match atau sel kegiatan yang ditampilkan;
+ * jika belum ada jadwal pertandingan pada tanggal tersebut, dikembalikan 1 baris strip (-).
+ */
+export function parseScheduleSheetCsv(
+  csvText: string,
+  dateLabel: string,
+  dateIndex: number
+): ScheduleItem[] {
+  const rows = parseCsvRows(csvText);
+  if (rows.length < 3) {
+    return [createEmptyDateRow(dateLabel, dateIndex)];
+  }
+
+  const catRow = rows[0];
+  const venueRow = rows[1];
+  const items: ScheduleItem[] = [];
+
+  for (let c = 2; c < venueRow.length; c++) {
+    const venueHeader = (venueRow[c] || '').replace(/\s+/g, ' ').trim();
+    if (!venueHeader || venueHeader.toLowerCase() === 'match') continue;
+
+    let rawCategory = '';
+    for (let k = c; k >= 2; k--) {
+      if ((catRow[k] || '').trim()) {
+        rawCategory = catRow[k].trim();
+        break;
+      }
+    }
+    const category = normalizeCategory(rawCategory);
+    const hasMatchCol =
+      c + 1 < venueRow.length && (venueRow[c + 1] || '').trim().toLowerCase() === 'match';
+
+    let r = 2;
+    while (r < rows.length) {
+      const compText = (rows[r]?.[c] || '').replace(/\s+/g, ' ').trim();
+      const matchText = hasMatchCol ? (rows[r]?.[c + 1] || '').replace(/\s+/g, ' ').trim() : '';
+
+      const detectedClans = extractClans(`${matchText} ${compText}`);
+      if (detectedClans.length > 0 && (compText || matchText)) {
+        let rEnd = r;
+        while (rEnd + 1 < rows.length) {
+          const nextComp = (rows[rEnd + 1]?.[c] || '').replace(/\s+/g, ' ').trim();
+          const nextMatch = hasMatchCol
+            ? (rows[rEnd + 1]?.[c + 1] || '').replace(/\s+/g, ' ').trim()
+            : '';
+          if (nextComp === compText && nextMatch === matchText) {
+            rEnd++;
+          } else {
+            break;
+          }
+        }
+
+        const startWib = formatTimeWib(rows[r]?.[0] || '');
+        const endWib = formatTimeWib(rows[rEnd]?.[1] || '');
+        const timeRange = startWib && endWib ? `${startWib} – ${endWib} WIB` : '-';
+        const statusText = matchText || 'Akan Datang';
+
+        items.push({
+          id: `sch-${dateIndex + 1}-${c}-${r}`,
+          date: dateLabel,
+          time: timeRange,
+          category,
+          competitionName: compText || '-',
+          clans: detectedClans,
+          venue: venueHeader,
+          statusOrScore: statusText,
+          statusType: detectStatusType(statusText),
+        });
+
+        r = rEnd + 1;
+      } else {
+        r++;
+      }
+    }
+  }
+
+  if (items.length === 0) {
+    return [createEmptyDateRow(dateLabel, dateIndex)];
+  }
+
+  return items.sort((a, b) => a.time.localeCompare(b.time));
+}

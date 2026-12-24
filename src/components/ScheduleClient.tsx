@@ -1,9 +1,14 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CLANS_DATA, Clan } from '@/data/clans';
 import { MainCategory } from '@/data/competitions';
-import { SCHEDULE_DATA, SCHEDULE_SPREADSHEET_EMBED_URL, ScheduleStatus } from '@/data/schedule';
+import {
+  SCHEDULE_DATA,
+  SCHEDULE_SPREADSHEET_EMBED_URL,
+  ScheduleItem,
+  ScheduleStatus,
+} from '@/data/schedule';
 
 const CATEGORY_LABELS: Record<'semua' | MainCategory, string> = {
   semua: 'Semua Cabang',
@@ -23,26 +28,48 @@ function getStatusBadgeStyle(status: ScheduleStatus): string {
 }
 
 export default function ScheduleClient() {
+  const [scheduleItems, setScheduleItems] = useState<ScheduleItem[]>(SCHEDULE_DATA);
   const [selectedDate, setSelectedDate] = useState<string>('semua');
   const [selectedCategory, setSelectedCategory] = useState<'semua' | MainCategory>('semua');
   const [selectedClan, setSelectedClan] = useState<'semua' | Clan['id']>('semua');
 
-  const uniqueDates = useMemo(() => {
-    return Array.from(new Set(SCHEDULE_DATA.map((item) => item.date)));
+  // Sinkronisasi otomatis jadwal terbaru dari Google Sheets saat halaman dibuka
+  useEffect(() => {
+    let cancelled = false;
+    const syncSchedule = async () => {
+      try {
+        const res = await fetch('/api/schedule', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = (await res.json()) as { items?: ScheduleItem[] };
+        if (!cancelled && Array.isArray(data.items) && data.items.length > 0) {
+          setScheduleItems(data.items);
+        }
+      } catch {
+        // Tetap tampilkan jadwal fallback jika gagal terhubung
+      }
+    };
+    void syncSchedule();
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
+  const uniqueDates = useMemo(() => {
+    return Array.from(new Set(scheduleItems.map((item) => item.date)));
+  }, [scheduleItems]);
 
   const clanMap = useMemo(() => {
     return new Map(CLANS_DATA.map((c) => [c.id, c]));
   }, []);
 
   const filteredSchedule = useMemo(() => {
-    return SCHEDULE_DATA.filter((item) => {
+    return scheduleItems.filter((item) => {
       if (selectedDate !== 'semua' && item.date !== selectedDate) return false;
       if (selectedCategory !== 'semua' && item.category !== selectedCategory) return false;
       if (selectedClan !== 'semua' && !item.clans.includes(selectedClan)) return false;
       return true;
     });
-  }, [selectedDate, selectedCategory, selectedClan]);
+  }, [scheduleItems, selectedDate, selectedCategory, selectedClan]);
 
   const handleResetFilters = () => {
     setSelectedDate('semua');
@@ -200,15 +227,19 @@ export default function ScheduleClient() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-display uppercase tracking-widest px-2.5 py-0.5 rounded-sm border border-[#C3A372]/40 bg-[#131B2E] text-[#C3A372]">
-                    {CATEGORY_LABELS[item.category]}
+                    {item.category ? CATEGORY_LABELS[item.category] : '-'}
                   </span>
-                  <span
-                    className={`text-xs font-display uppercase tracking-wider px-2.5 py-0.5 rounded-sm border ${getStatusBadgeStyle(
-                      item.statusType
-                    )}`}
-                  >
-                    {item.statusType}
-                  </span>
+                  {item.statusType ? (
+                    <span
+                      className={`text-xs font-display uppercase tracking-wider px-2.5 py-0.5 rounded-sm border ${getStatusBadgeStyle(
+                        item.statusType
+                      )}`}
+                    >
+                      {item.statusType}
+                    </span>
+                  ) : (
+                    <span className="text-xs font-display text-[#9AA7B7]">-</span>
+                  )}
                 </div>
 
                 <h2 className="font-display text-lg text-[#E7ECF3] font-bold tracking-wide">
@@ -226,27 +257,31 @@ export default function ScheduleClient() {
 
                 {/* Badge Klan */}
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  {item.clans.map((clanId) => {
-                    const clan = clanMap.get(clanId);
-                    if (!clan) return null;
-                    return (
-                      <span
-                        key={clan.id}
-                        className="inline-flex items-center gap-1.5 text-xs font-display uppercase tracking-wider px-2.5 py-1 rounded-sm border"
-                        style={{
-                          backgroundColor: `${clan.primaryColor}40`,
-                          borderColor: clan.secondaryColor,
-                          color: '#E7ECF3',
-                        }}
-                      >
+                  {item.clans.length > 0 ? (
+                    item.clans.map((clanId) => {
+                      const clan = clanMap.get(clanId);
+                      if (!clan) return null;
+                      return (
                         <span
-                          className="w-2 h-2 rounded-full"
-                          style={{ backgroundColor: clan.secondaryColor }}
-                        />
-                        {clan.name}
-                      </span>
-                    );
-                  })}
+                          key={clan.id}
+                          className="inline-flex items-center gap-1.5 text-xs font-display uppercase tracking-wider px-2.5 py-1 rounded-sm border"
+                          style={{
+                            backgroundColor: `${clan.primaryColor}40`,
+                            borderColor: clan.secondaryColor,
+                            color: '#E7ECF3',
+                          }}
+                        >
+                          <span
+                            className="w-2 h-2 rounded-full"
+                            style={{ backgroundColor: clan.secondaryColor }}
+                          />
+                          {clan.name}
+                        </span>
+                      );
+                    })
+                  ) : (
+                    <span className="text-sm font-body text-[#9AA7B7]">-</span>
+                  )}
                 </div>
 
                 <div className="pt-3 border-t border-[#444D56]/50 text-base font-body text-[#E7ECF3]">
@@ -284,47 +319,57 @@ export default function ScheduleClient() {
                         <span className="block text-base text-[#9AA7B7]">{item.time}</span>
                       </td>
                       <td className="py-4 px-4 whitespace-nowrap">
-                        <span className="text-xs font-display uppercase tracking-widest px-2.5 py-1 rounded-sm border border-[#C3A372]/40 bg-[#131B2E] text-[#C3A372]">
-                          {CATEGORY_LABELS[item.category]}
-                        </span>
+                        {item.category ? (
+                          <span className="text-xs font-display uppercase tracking-widest px-2.5 py-1 rounded-sm border border-[#C3A372]/40 bg-[#131B2E] text-[#C3A372]">
+                            {CATEGORY_LABELS[item.category]}
+                          </span>
+                        ) : (
+                          <span className="text-base text-[#9AA7B7]">-</span>
+                        )}
                       </td>
                       <td className="py-4 px-4 text-[#E7ECF3] font-semibold">
                         {item.competitionName}
                       </td>
                       <td className="py-4 px-4">
-                        <div className="flex flex-wrap gap-1.5">
-                          {item.clans.map((clanId) => {
-                            const clan = clanMap.get(clanId);
-                            if (!clan) return null;
-                            return (
-                              <span
-                                key={clan.id}
-                                className="inline-flex items-center gap-1.5 text-xs font-display uppercase tracking-wider px-2.5 py-0.5 rounded-sm border"
-                                style={{
-                                  backgroundColor: `${clan.primaryColor}40`,
-                                  borderColor: clan.secondaryColor,
-                                  color: '#E7ECF3',
-                                }}
-                              >
+                        {item.clans.length > 0 ? (
+                          <div className="flex flex-wrap gap-1.5">
+                            {item.clans.map((clanId) => {
+                              const clan = clanMap.get(clanId);
+                              if (!clan) return null;
+                              return (
                                 <span
-                                  className="w-2 h-2 rounded-full"
-                                  style={{ backgroundColor: clan.secondaryColor }}
-                                />
-                                {clan.name}
-                              </span>
-                            );
-                          })}
-                        </div>
+                                  key={clan.id}
+                                  className="inline-flex items-center gap-1.5 text-xs font-display uppercase tracking-wider px-2.5 py-0.5 rounded-sm border"
+                                  style={{
+                                    backgroundColor: `${clan.primaryColor}40`,
+                                    borderColor: clan.secondaryColor,
+                                    color: '#E7ECF3',
+                                  }}
+                                >
+                                  <span
+                                    className="w-2 h-2 rounded-full"
+                                    style={{ backgroundColor: clan.secondaryColor }}
+                                  />
+                                  {clan.name}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <span className="text-base text-[#9AA7B7]">-</span>
+                        )}
                       </td>
                       <td className="py-4 px-4 text-[#9AA7B7]">{item.venue}</td>
                       <td className="py-4 px-5">
-                        <span
-                          className={`inline-block text-[11px] font-display uppercase tracking-wider px-2 py-0.5 rounded-sm border mb-1 ${getStatusBadgeStyle(
-                            item.statusType
-                          )}`}
-                        >
-                          {item.statusType}
-                        </span>
+                        {item.statusType && (
+                          <span
+                            className={`inline-block text-[11px] font-display uppercase tracking-wider px-2 py-0.5 rounded-sm border mb-1 ${getStatusBadgeStyle(
+                              item.statusType
+                            )}`}
+                          >
+                            {item.statusType}
+                          </span>
+                        )}
                         <span className="block text-base text-[#E7ECF3]">
                           {item.statusOrScore}
                         </span>
