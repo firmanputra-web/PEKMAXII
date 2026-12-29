@@ -129,23 +129,78 @@ function detectStatusType(text: string): ScheduleStatus {
   return 'Akan Datang';
 }
 
-/**
- * Mem-parsing CSV dari Google Sheets untuk satu tab tanggal.
- * Hanya baris yang sudah memiliki jadwal pertandingan/klan di kolom Match atau sel kegiatan yang ditampilkan;
- * jika belum ada jadwal pertandingan pada tanggal tersebut, dikembalikan 1 baris strip (-).
- */
-export function parseScheduleSheetCsv(
-  csvText: string,
+function decodeHtmlEntities(text: string): string {
+  return text
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/p>\s*<p[^>]*>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number.parseInt(dec, 10)))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseHtmlTableToGrid(htmlText: string): string[][] {
+  const tbodyMatch = htmlText.match(/<tbody>([\s\S]*?)<\/tbody>/i);
+  if (!tbodyMatch) return [];
+
+  const grid: string[][] = [];
+  const rowMatches = tbodyMatch[1].match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi) ?? [];
+
+  for (let r = 0; r < rowMatches.length; r++) {
+    if (!grid[r]) grid[r] = [];
+    const cellMatches = rowMatches[r].match(/<td\b[^>]*>[\s\S]*?<\/td>/gi) ?? [];
+    let c = 0;
+
+    for (const cellHtml of cellMatches) {
+      const openTagMatch = cellHtml.match(/^<td\b([^>]*)>/i);
+      const attrs = openTagMatch?.[1] ?? '';
+      if (/freezebar-cell/i.test(attrs)) {
+        continue;
+      }
+
+      while (grid[r][c] !== undefined) {
+        c++;
+      }
+
+      const colspanMatch = attrs.match(/\bcolspan\s*=\s*["']?(\d+)/i);
+      const rowspanMatch = attrs.match(/\browspan\s*=\s*["']?(\d+)/i);
+      const colspan = colspanMatch ? Math.max(1, Number.parseInt(colspanMatch[1], 10)) : 1;
+      const rowspan = rowspanMatch ? Math.max(1, Number.parseInt(rowspanMatch[1], 10)) : 1;
+
+      const innerHtml = cellHtml.replace(/^<td\b[^>]*>/i, '').replace(/<\/td>$/i, '');
+      const value = decodeHtmlEntities(innerHtml);
+
+      for (let dr = 0; dr < rowspan; dr++) {
+        if (!grid[r + dr]) grid[r + dr] = [];
+        for (let dc = 0; dc < colspan; dc++) {
+          grid[r + dr][c + dc] = value;
+        }
+      }
+
+      c += colspan;
+    }
+  }
+
+  return grid;
+}
+
+function parseScheduleGrid(
+  rows: string[][],
   dateLabel: string,
   dateIndex: number
 ): ScheduleItem[] {
-  const rows = parseCsvRows(csvText);
   if (rows.length < 3) {
     return [createEmptyDateRow(dateLabel, dateIndex)];
   }
 
-  const catRow = rows[0];
-  const venueRow = rows[1];
+  const catRow = rows[0] ?? [];
+  const venueRow = rows[1] ?? [];
   const items: ScheduleItem[] = [];
 
   for (let c = 2; c < venueRow.length; c++) {
@@ -168,8 +223,7 @@ export function parseScheduleSheetCsv(
       const compText = (rows[r]?.[c] || '').replace(/\s+/g, ' ').trim();
       const matchText = hasMatchCol ? (rows[r]?.[c + 1] || '').replace(/\s+/g, ' ').trim() : '';
 
-      const detectedClans = extractClans(`${matchText} ${compText}`);
-      if (detectedClans.length > 0 && (compText || matchText)) {
+      if (compText || matchText) {
         let rEnd = r;
         while (rEnd + 1 < rows.length) {
           const nextComp = (rows[rEnd + 1]?.[c] || '').replace(/\s+/g, ' ').trim();
@@ -183,10 +237,11 @@ export function parseScheduleSheetCsv(
           }
         }
 
+        const detectedClans = extractClans(`${matchText} ${compText}`);
         const startWib = formatTimeWib(rows[r]?.[0] || '');
         const endWib = formatTimeWib(rows[rEnd]?.[1] || '');
         const timeRange = startWib && endWib ? `${startWib} – ${endWib} WIB` : '-';
-        const statusText = matchText || 'Akan Datang';
+        const hasMatchInfo = matchText.length > 0;
 
         items.push({
           id: `sch-${dateIndex + 1}-${c}-${r}`,
@@ -196,8 +251,8 @@ export function parseScheduleSheetCsv(
           competitionName: compText || '-',
           clans: detectedClans,
           venue: venueHeader,
-          statusOrScore: statusText,
-          statusType: detectStatusType(statusText),
+          statusOrScore: hasMatchInfo ? matchText : '-',
+          statusType: hasMatchInfo ? detectStatusType(matchText) : null,
         });
 
         r = rEnd + 1;
@@ -212,4 +267,29 @@ export function parseScheduleSheetCsv(
   }
 
   return items.sort((a, b) => a.time.localeCompare(b.time));
+}
+
+/**
+ * Mem-parsing HTML `htmlview/sheet` dari Google Sheets (mendukung sel merge rowspan/colspan secara akurat).
+ * Semua kegiatan yang sudah tertulis di spreadsheet langsung ditampilkan meski klan/status masih kosong (-).
+ */
+export function parseScheduleSheetHtml(
+  htmlText: string,
+  dateLabel: string,
+  dateIndex: number
+): ScheduleItem[] {
+  const grid = parseHtmlTableToGrid(htmlText);
+  return parseScheduleGrid(grid, dateLabel, dateIndex);
+}
+
+/**
+ * Mem-parsing CSV dari Google Sheets untuk satu tab tanggal sebagai fallback.
+ */
+export function parseScheduleSheetCsv(
+  csvText: string,
+  dateLabel: string,
+  dateIndex: number
+): ScheduleItem[] {
+  const rows = parseCsvRows(csvText);
+  return parseScheduleGrid(rows, dateLabel, dateIndex);
 }

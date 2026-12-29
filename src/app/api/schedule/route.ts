@@ -3,20 +3,27 @@ import {
   SCHEDULE_DATA,
   SCHEDULE_SHEETS,
   SCHEDULE_SPREADSHEET_ID,
-  parseScheduleSheetCsv,
+  parseScheduleSheetHtml,
 } from '@/data/schedule';
 
 export async function GET() {
   try {
+    const timestamp = Date.now();
     const perSheetItems = await Promise.all(
       SCHEDULE_SHEETS.map(async (sheet, idx) => {
-        const csvUrl = `https://docs.google.com/spreadsheets/d/${SCHEDULE_SPREADSHEET_ID}/export?format=csv&gid=${sheet.gid}`;
-        const response = await fetch(csvUrl, { cache: 'no-store' });
+        const htmlViewUrl = `https://docs.google.com/spreadsheets/d/${SCHEDULE_SPREADSHEET_ID}/htmlview/sheet?headers=false&gid=${sheet.gid}&_t=${timestamp}`;
+        const response = await fetch(htmlViewUrl, {
+          cache: 'no-store',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            Pragma: 'no-cache',
+          },
+        });
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
         }
-        const csvText = await response.text();
-        return parseScheduleSheetCsv(csvText, sheet.date, idx);
+        const htmlText = await response.text();
+        return parseScheduleSheetHtml(htmlText, sheet.date, idx);
       })
     );
 
