@@ -233,7 +233,7 @@ export const COMPETITIONS_DATA: Competition[] = [
       'Perlombaan lari estafet antarklan kategori putra, putri, dan campuran yang menguji kecepatan tim berdasarkan catatan waktu tercepat',
     dateTime: 'Kamis, 17 Desember 2026 • 06.30 – 10.30 WIB',
     venue: 'Lintasan Lari Stadion PKN STAN',
-    guidebookUrl: 'https://drive.google.com/file/d/1pIZIM6KvJg0w2i1NbCJ5oBINYl8KvA_K/view?usp=drive_link',
+    guidebookUrl: 'https://drive.google.com/file/d/1IVUzUa_6mB5gugD4FucmE8fc32zvl-oB/view?usp=drive_link',
     bracketStatus: 'Bagan pertandingan akan segera diperbarui',
   },
 
