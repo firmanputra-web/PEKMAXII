@@ -299,58 +299,13 @@ export default function ScheduleClient() {
                 aria-labelledby="filter-cabang-label"
                 className="absolute left-0 right-0 mt-1.5 z-50 rounded-md border border-[#444D56] bg-[#1E242D] shadow-2xl overflow-y-auto max-h-[380px]"
               >
-                {/* Opsi Semua Cabang */}
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={selectedCompetitionFilter === 'semua'}
-                  onClick={() => {
-                    setSelectedCompetitionFilter('semua');
-                    setIsCompetitionDropdownOpen(false);
-                  }}
-                  className="w-full px-4 py-3 text-left font-body text-sm sm:text-base text-[#E7ECF3] bg-[#1E242D] hover:bg-[#28303D] border-b border-white/10 flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <span>Semua Cabang</span>
-                  <span
-                    className={`w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center ${
-                      selectedCompetitionFilter === 'semua'
-                        ? 'border-[#C3A372]'
-                        : 'border-[#9AA7B7]'
-                    }`}
-                  >
-                    {selectedCompetitionFilter === 'semua' && (
-                      <span className="w-2 h-2 rounded-full bg-[#C3A372]" />
-                    )}
-                  </span>
-                </button>
-
                 {COMPETITION_GROUPS.map((group) => {
-                  const groupValue = `cat:${group.category}`;
-                  const isGroupSelected = selectedCompetitionFilter === groupValue;
                   return (
                     <div key={group.category}>
-                      {/* Baris Nama Cabang Lomba (Latar Crem, Rata Kiri) */}
-                      <button
-                        type="button"
-                        role="option"
-                        aria-selected={isGroupSelected}
-                        onClick={() => {
-                          setSelectedCompetitionFilter(groupValue);
-                          setIsCompetitionDropdownOpen(false);
-                        }}
-                        className="w-full px-4 py-2.5 text-left font-display text-sm sm:text-base font-bold text-[#131B2E] bg-[#C3A372] hover:bg-[#b59360] border-b border-[#856429]/40 flex items-center justify-between gap-3 cursor-pointer"
-                      >
-                        <span>{group.label}</span>
-                        <span
-                          className={`w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center ${
-                            isGroupSelected ? 'border-[#131B2E]' : 'border-[#131B2E]/65'
-                          }`}
-                        >
-                          {isGroupSelected && (
-                            <span className="w-2 h-2 rounded-full bg-[#131B2E]" />
-                          )}
-                        </span>
-                      </button>
+                      {/* Baris Nama Cabang Lomba (Latar Crem, Rata Kiri, Tanpa Tombol) */}
+                      <div className="w-full px-4 py-2.5 text-left font-display text-sm sm:text-base font-bold text-[#131B2E] bg-[#C3A372] border-b border-[#856429]/40">
+                        {group.label}
+                      </div>
 
                       {/* Daftar Mata Lomba (Menjorok ke Kanan, Tombol Radio di Kanan) */}
                       {group.items.map((opt) => {
@@ -363,7 +318,7 @@ export default function ScheduleClient() {
                             role="option"
                             aria-selected={isOptSelected}
                             onClick={() => {
-                              setSelectedCompetitionFilter(optValue);
+                              setSelectedCompetitionFilter(isOptSelected ? 'semua' : optValue);
                               setIsCompetitionDropdownOpen(false);
                             }}
                             className="w-full pl-8 pr-4 py-3 text-left font-body text-sm sm:text-base text-[#E7ECF3] bg-[#1E242D] hover:bg-[#28303D] border-b border-white/10 flex items-center justify-between gap-3 cursor-pointer"
