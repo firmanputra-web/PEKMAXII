@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CLANS_DATA, Clan } from '@/data/clans';
 import { MainCategory } from '@/data/competitions';
 import {
@@ -19,6 +19,71 @@ const CATEGORY_LABELS: Record<'semua' | MainCategory, string> = {
   seni: 'Seni',
 };
 
+interface CompetitionOption {
+  id: string;
+  label: string;
+  keywords: string[];
+}
+
+const COMPETITION_GROUPS: {
+  category: MainCategory;
+  label: string;
+  items: CompetitionOption[];
+}[] = [
+  {
+    category: 'akademik',
+    label: 'Akademik',
+    items: [
+      { id: 'vov', label: 'Voice of Vision (VoV)', keywords: ['vov', 'voice of vision'] },
+      { id: 'ignite', label: 'IGNITE', keywords: ['ignite', 'innovation'] },
+      { id: 'beyond-horizon', label: 'Beyond Horizon', keywords: ['beyond horizon'] },
+      { id: 'brainwave', label: 'Brainwave', keywords: ['brainwave'] },
+    ],
+  },
+  {
+    category: 'olahraga',
+    label: 'Olahraga',
+    items: [
+      { id: 'badminton', label: 'Badminton', keywords: ['badminton'] },
+      { id: 'basket', label: 'Basket', keywords: ['basket'] },
+      { id: 'voli', label: 'Voli', keywords: ['voli'] },
+      { id: 'futsal', label: 'Futsal', keywords: ['futsal'] },
+      { id: 'minsoc', label: 'Minsoc', keywords: ['minsoc', 'mini soccer'] },
+      { id: 'tenis-meja', label: 'Tenis Meja', keywords: ['tenis meja'] },
+      { id: 'tenis-lapangan', label: 'Tenis Lapangan', keywords: ['tenis lapangan', 'tennis'] },
+      { id: 'mlbb', label: 'Mobile Legends (MLBB)', keywords: ['mlbb', 'mobile legends'] },
+      { id: 'fifa', label: 'FIFA', keywords: ['fifa'] },
+      { id: 'catur', label: 'Catur', keywords: ['catur'] },
+      { id: 'local-pentathlon', label: 'Local Pentathlon', keywords: ['pentathlon', 'petathlon', 'pentatlon'] },
+      { id: 'atletik', label: 'Atletik', keywords: ['atletik'] },
+    ],
+  },
+  {
+    category: 'seni',
+    label: 'Seni',
+    items: [
+      { id: 'soundwave-jam', label: 'Soundwave Jam', keywords: ['soundwave'] },
+      { id: 'vocalitera-fiesta', label: 'Vocalitera Fiesta', keywords: ['vocalitera'] },
+      { id: 'music-cover', label: 'Music Cover', keywords: ['music cover'] },
+      { id: 'fusion-dance', label: 'Fusion Dance', keywords: ['fusion dance'] },
+      { id: 'flashmob', label: 'Flashmob', keywords: ['flashmob'] },
+      { id: 'kabaret', label: 'Kabaret', keywords: ['kabaret'] },
+      { id: 'short-movie', label: 'Short Movie', keywords: ['short movie'] },
+      { id: 'ior', label: 'Insignia of The Realm (IOR)', keywords: ['insignia', 'ior'] },
+      { id: 'pic-pop-post', label: 'Pic, Pop, and Post', keywords: ['pic, pop', 'pic pop'] },
+    ],
+  },
+];
+
+const COMPETITION_OPTION_MAP = new Map<
+  string,
+  { category: MainCategory; option: CompetitionOption }
+>(
+  COMPETITION_GROUPS.flatMap((group) =>
+    group.items.map((option) => [`comp:${option.id}`, { category: group.category, option }] as const)
+  )
+);
+
 function getStatusBadgeStyle(status: ScheduleStatus): string {
   if (status === 'Berlangsung') {
     return 'border-[#C3A372] bg-[#C3A372]/15 text-[#C3A372]';
@@ -32,8 +97,34 @@ function getStatusBadgeStyle(status: ScheduleStatus): string {
 export default function ScheduleClient() {
   const [scheduleItems, setScheduleItems] = useState<ScheduleItem[]>(SCHEDULE_DATA);
   const [selectedDate, setSelectedDate] = useState<string>('semua');
-  const [selectedCategory, setSelectedCategory] = useState<'semua' | MainCategory>('semua');
+  const [selectedCompetitionFilter, setSelectedCompetitionFilter] = useState<string>('semua');
+  const [isCompetitionDropdownOpen, setIsCompetitionDropdownOpen] = useState<boolean>(false);
   const [selectedClan, setSelectedClan] = useState<'semua' | Clan['id']>('semua');
+  const competitionDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent | TouchEvent) => {
+      if (
+        competitionDropdownRef.current &&
+        !competitionDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsCompetitionDropdownOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsCompetitionDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
 
   // Sinkronisasi otomatis jadwal terbaru dari Google Sheets (live polling)
   useEffect(() => {
@@ -79,18 +170,38 @@ export default function ScheduleClient() {
     return new Map(CLANS_DATA.map((c) => [c.id, c]));
   }, []);
 
+  const selectedCompetitionLabel = useMemo(() => {
+    if (selectedCompetitionFilter === 'semua') return 'Semua Cabang';
+    if (selectedCompetitionFilter.startsWith('cat:')) {
+      const cat = selectedCompetitionFilter.slice(4) as MainCategory;
+      return CATEGORY_LABELS[cat] ?? 'Semua Cabang';
+    }
+    return COMPETITION_OPTION_MAP.get(selectedCompetitionFilter)?.option.label ?? 'Semua Cabang';
+  }, [selectedCompetitionFilter]);
+
   const filteredSchedule = useMemo(() => {
     return scheduleItems.filter((item) => {
       if (selectedDate !== 'semua' && item.date !== selectedDate) return false;
-      if (selectedCategory !== 'semua' && item.category !== selectedCategory) return false;
+      if (selectedCompetitionFilter.startsWith('cat:')) {
+        const targetCat = selectedCompetitionFilter.slice(4) as MainCategory;
+        if (item.category !== targetCat) return false;
+      } else if (selectedCompetitionFilter.startsWith('comp:')) {
+        const entry = COMPETITION_OPTION_MAP.get(selectedCompetitionFilter);
+        if (entry) {
+          if (item.category !== entry.category) return false;
+          const compLower = item.competitionName.toLowerCase();
+          if (!entry.option.keywords.some((kw) => compLower.includes(kw))) return false;
+        }
+      }
       if (selectedClan !== 'semua' && !item.clans.includes(selectedClan)) return false;
       return true;
     });
-  }, [scheduleItems, selectedDate, selectedCategory, selectedClan]);
+  }, [scheduleItems, selectedDate, selectedCompetitionFilter, selectedClan]);
 
   const handleResetFilters = () => {
     setSelectedDate('semua');
-    setSelectedCategory('semua');
+    setSelectedCompetitionFilter('semua');
+    setIsCompetitionDropdownOpen(false);
     setSelectedClan('semua');
   };
 
@@ -148,25 +259,133 @@ export default function ScheduleClient() {
           </div>
 
           {/* Filter Cabang Lomba */}
-          <div>
+          <div ref={competitionDropdownRef} className="relative">
             <label
+              id="filter-cabang-label"
               htmlFor="filter-cabang"
               className="block text-xs font-display uppercase tracking-widest text-[#131B2E] font-semibold mb-2"
             >
               Cabang Lomba
             </label>
-            <select
+            <button
               id="filter-cabang"
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value as 'semua' | MainCategory)}
-              className="w-full px-3 py-2.5 rounded-sm border border-[#444D56] bg-[#131B2E] text-[#E7ECF3] font-body text-base focus:outline-none focus:border-[#C3A372]"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded={isCompetitionDropdownOpen}
+              aria-labelledby="filter-cabang-label filter-cabang"
+              onClick={() => setIsCompetitionDropdownOpen((prev) => !prev)}
+              className="w-full px-3 py-2.5 rounded-sm border border-[#444D56] bg-[#131B2E] text-[#E7ECF3] font-body text-base focus:outline-none focus:border-[#C3A372] flex items-center justify-between gap-2 cursor-pointer text-left"
             >
-              {(['semua', 'akademik', 'olahraga', 'seni'] as const).map((cat) => (
-                <option key={cat} value={cat}>
-                  {CATEGORY_LABELS[cat]}
-                </option>
-              ))}
-            </select>
+              <span className="truncate">{selectedCompetitionLabel}</span>
+              <svg
+                className={`w-4 h-4 shrink-0 text-[#E7ECF3] transition-transform duration-150 ${
+                  isCompetitionDropdownOpen ? 'rotate-180' : ''
+                }`}
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </button>
+
+            {isCompetitionDropdownOpen && (
+              <div
+                role="listbox"
+                aria-labelledby="filter-cabang-label"
+                className="absolute left-0 right-0 mt-1.5 z-50 rounded-md border border-[#444D56] bg-[#1E242D] shadow-2xl overflow-y-auto max-h-[380px]"
+              >
+                {/* Opsi Semua Cabang */}
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={selectedCompetitionFilter === 'semua'}
+                  onClick={() => {
+                    setSelectedCompetitionFilter('semua');
+                    setIsCompetitionDropdownOpen(false);
+                  }}
+                  className="w-full px-4 py-3 text-left font-body text-sm sm:text-base text-[#E7ECF3] bg-[#1E242D] hover:bg-[#28303D] border-b border-white/10 flex items-center justify-between gap-3 cursor-pointer"
+                >
+                  <span>Semua Cabang</span>
+                  <span
+                    className={`w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center ${
+                      selectedCompetitionFilter === 'semua'
+                        ? 'border-[#C3A372]'
+                        : 'border-[#9AA7B7]'
+                    }`}
+                  >
+                    {selectedCompetitionFilter === 'semua' && (
+                      <span className="w-2 h-2 rounded-full bg-[#C3A372]" />
+                    )}
+                  </span>
+                </button>
+
+                {COMPETITION_GROUPS.map((group) => {
+                  const groupValue = `cat:${group.category}`;
+                  const isGroupSelected = selectedCompetitionFilter === groupValue;
+                  return (
+                    <div key={group.category}>
+                      {/* Baris Nama Cabang Lomba (Latar Crem, Rata Kiri) */}
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={isGroupSelected}
+                        onClick={() => {
+                          setSelectedCompetitionFilter(groupValue);
+                          setIsCompetitionDropdownOpen(false);
+                        }}
+                        className="w-full px-4 py-2.5 text-left font-display text-sm sm:text-base font-bold text-[#131B2E] bg-[#C3A372] hover:bg-[#b59360] border-b border-[#856429]/40 flex items-center justify-between gap-3 cursor-pointer"
+                      >
+                        <span>{group.label}</span>
+                        <span
+                          className={`w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center ${
+                            isGroupSelected ? 'border-[#131B2E]' : 'border-[#131B2E]/65'
+                          }`}
+                        >
+                          {isGroupSelected && (
+                            <span className="w-2 h-2 rounded-full bg-[#131B2E]" />
+                          )}
+                        </span>
+                      </button>
+
+                      {/* Daftar Mata Lomba (Menjorok ke Kanan, Tombol Radio di Kanan) */}
+                      {group.items.map((opt) => {
+                        const optValue = `comp:${opt.id}`;
+                        const isOptSelected = selectedCompetitionFilter === optValue;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            role="option"
+                            aria-selected={isOptSelected}
+                            onClick={() => {
+                              setSelectedCompetitionFilter(optValue);
+                              setIsCompetitionDropdownOpen(false);
+                            }}
+                            className="w-full pl-8 pr-4 py-3 text-left font-body text-sm sm:text-base text-[#E7ECF3] bg-[#1E242D] hover:bg-[#28303D] border-b border-white/10 flex items-center justify-between gap-3 cursor-pointer"
+                          >
+                            <span>{opt.label}</span>
+                            <span
+                              className={`w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center ${
+                                isOptSelected ? 'border-[#C3A372]' : 'border-[#9AA7B7]'
+                              }`}
+                            >
+                              {isOptSelected && (
+                                <span className="w-2 h-2 rounded-full bg-[#C3A372]" />
+                              )}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Filter Klan */}
