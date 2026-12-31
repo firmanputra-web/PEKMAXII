@@ -1,9 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SCHEDULE_SHEETS, SCHEDULE_SPREADSHEET_ID } from '@/data/schedule';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
-
 const ALLOWED_GIDS = new Set(SCHEDULE_SHEETS.map((sheet) => sheet.gid));
 
 export async function GET(request: NextRequest) {

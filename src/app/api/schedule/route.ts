@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, connection } from 'next/server';
 import {
   SCHEDULE_DATA,
   SCHEDULE_SHEETS,
@@ -6,10 +6,8 @@ import {
   parseScheduleSheetHtml,
 } from '@/data/schedule';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
-
 export async function GET() {
+  await connection();
   try {
     const timestamp = Date.now();
     const perSheetItems = await Promise.all(
