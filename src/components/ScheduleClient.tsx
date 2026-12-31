@@ -242,7 +242,7 @@ export default function ScheduleClient() {
               <div
                 role="listbox"
                 aria-labelledby="filter-cabang-label"
-                className="absolute left-0 right-0 mt-1.5 z-50 rounded-md border border-[#444D56] bg-[#1E242D] shadow-2xl overflow-y-auto max-h-[380px]"
+                className="absolute left-0 right-0 mt-1.5 z-50 rounded-md border border-[#444D56] bg-[#1E242D] shadow-2xl overflow-y-auto overscroll-contain max-h-[min(360px,55vh)]"
               >
                 {SCHEDULE_COMPETITION_GROUPS.map((group) => {
                   return (
