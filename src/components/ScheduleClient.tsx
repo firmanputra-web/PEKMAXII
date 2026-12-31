@@ -4,9 +4,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CLANS_DATA, Clan } from '@/data/clans';
 import { MainCategory } from '@/data/competitions';
 import {
+  SCHEDULE_COMPETITION_GROUPS,
   SCHEDULE_DATA,
+  ScheduleCompetitionOption,
   ScheduleItem,
   ScheduleStatus,
+  matchesCompetitionOption,
 } from '@/data/schedule';
 import LiveSpreadsheetViewer from './LiveSpreadsheetViewer';
 
@@ -19,67 +22,11 @@ const CATEGORY_LABELS: Record<'semua' | MainCategory, string> = {
   seni: 'Seni',
 };
 
-interface CompetitionOption {
-  id: string;
-  label: string;
-  keywords: string[];
-}
-
-const COMPETITION_GROUPS: {
-  category: MainCategory;
-  label: string;
-  items: CompetitionOption[];
-}[] = [
-  {
-    category: 'akademik',
-    label: 'Akademik',
-    items: [
-      { id: 'vov', label: 'Voice of Vision (VoV)', keywords: ['vov', 'voice of vision'] },
-      { id: 'ignite', label: 'IGNITE', keywords: ['ignite', 'innovation'] },
-      { id: 'beyond-horizon', label: 'Beyond Horizon', keywords: ['beyond horizon'] },
-      { id: 'brainwave', label: 'Brainwave', keywords: ['brainwave'] },
-    ],
-  },
-  {
-    category: 'olahraga',
-    label: 'Olahraga',
-    items: [
-      { id: 'badminton', label: 'Badminton', keywords: ['badminton'] },
-      { id: 'basket', label: 'Basket', keywords: ['basket'] },
-      { id: 'voli', label: 'Voli', keywords: ['voli'] },
-      { id: 'futsal', label: 'Futsal', keywords: ['futsal'] },
-      { id: 'minsoc', label: 'Minsoc', keywords: ['minsoc', 'mini soccer'] },
-      { id: 'tenis-meja', label: 'Tenis Meja', keywords: ['tenis meja'] },
-      { id: 'tenis-lapangan', label: 'Tenis Lapangan', keywords: ['tenis lapangan', 'tennis'] },
-      { id: 'mlbb', label: 'Mobile Legends (MLBB)', keywords: ['mlbb', 'mobile legends'] },
-      { id: 'fifa', label: 'FIFA', keywords: ['fifa'] },
-      { id: 'catur', label: 'Catur', keywords: ['catur'] },
-      { id: 'local-pentathlon', label: 'Local Pentathlon', keywords: ['pentathlon', 'petathlon', 'pentatlon'] },
-      { id: 'atletik', label: 'Atletik', keywords: ['atletik'] },
-    ],
-  },
-  {
-    category: 'seni',
-    label: 'Seni',
-    items: [
-      { id: 'soundwave-jam', label: 'Soundwave Jam', keywords: ['soundwave'] },
-      { id: 'vocalitera-fiesta', label: 'Vocalitera Fiesta', keywords: ['vocalitera'] },
-      { id: 'music-cover', label: 'Music Cover', keywords: ['music cover'] },
-      { id: 'fusion-dance', label: 'Fusion Dance', keywords: ['fusion dance'] },
-      { id: 'flashmob', label: 'Flashmob', keywords: ['flashmob'] },
-      { id: 'kabaret', label: 'Kabaret', keywords: ['kabaret'] },
-      { id: 'short-movie', label: 'Short Movie', keywords: ['short movie'] },
-      { id: 'ior', label: 'Insignia of The Realm (IOR)', keywords: ['insignia', 'ior'] },
-      { id: 'pic-pop-post', label: 'Pic, Pop, and Post', keywords: ['pic, pop', 'pic pop'] },
-    ],
-  },
-];
-
 const COMPETITION_OPTION_MAP = new Map<
   string,
-  { category: MainCategory; option: CompetitionOption }
+  { category: MainCategory; option: ScheduleCompetitionOption }
 >(
-  COMPETITION_GROUPS.flatMap((group) =>
+  SCHEDULE_COMPETITION_GROUPS.flatMap((group) =>
     group.items.map((option) => [`comp:${option.id}`, { category: group.category, option }] as const)
   )
 );
@@ -187,10 +134,8 @@ export default function ScheduleClient() {
         if (item.category !== targetCat) return false;
       } else if (selectedCompetitionFilter.startsWith('comp:')) {
         const entry = COMPETITION_OPTION_MAP.get(selectedCompetitionFilter);
-        if (entry) {
-          if (item.category !== entry.category) return false;
-          const compLower = item.competitionName.toLowerCase();
-          if (!entry.option.keywords.some((kw) => compLower.includes(kw))) return false;
+        if (entry && !matchesCompetitionOption(item.competitionName, item.venue, entry.option)) {
+          return false;
         }
       }
       if (selectedClan !== 'semua' && !item.clans.includes(selectedClan)) return false;
@@ -299,7 +244,7 @@ export default function ScheduleClient() {
                 aria-labelledby="filter-cabang-label"
                 className="absolute left-0 right-0 mt-1.5 z-50 rounded-md border border-[#444D56] bg-[#1E242D] shadow-2xl overflow-y-auto max-h-[380px]"
               >
-                {COMPETITION_GROUPS.map((group) => {
+                {SCHEDULE_COMPETITION_GROUPS.map((group) => {
                   return (
                     <div key={group.category}>
                       {/* Baris Nama Cabang Lomba (Latar Crem, Rata Kiri, Tanpa Tombol) */}

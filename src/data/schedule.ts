@@ -118,6 +118,208 @@ function normalizeCategory(raw: string): MainCategory {
   return 'olahraga';
 }
 
+export interface ScheduleCompetitionOption {
+  id: string;
+  label: string;
+  compactTerms: string[];
+  wordRegex?: RegExp;
+  matchVenueTennis?: boolean;
+}
+
+export const SCHEDULE_COMPETITION_GROUPS: {
+  category: MainCategory;
+  label: string;
+  items: ScheduleCompetitionOption[];
+}[] = [
+  {
+    category: 'akademik',
+    label: 'Akademik',
+    items: [
+      {
+        id: 'vov',
+        label: 'Voice of Vision (VoV)',
+        compactTerms: ['voiceofvision'],
+        wordRegex: /\bvov\b/i,
+      },
+      {
+        id: 'ignite',
+        label: 'IGNITE',
+        compactTerms: ['ignite', 'innovationgrowth'],
+      },
+      {
+        id: 'beyond-horizon',
+        label: 'Beyond Horizon',
+        compactTerms: ['beyondhorizon', 'beyonhorizon'],
+      },
+      {
+        id: 'brainwave',
+        label: 'Brainwave',
+        compactTerms: ['brainwave', 'brainwaive'],
+      },
+    ],
+  },
+  {
+    category: 'olahraga',
+    label: 'Olahraga',
+    items: [
+      {
+        id: 'badminton',
+        label: 'Badminton',
+        compactTerms: ['badminton', 'badmington', 'bulutangkis'],
+      },
+      {
+        id: 'basket',
+        label: 'Basket',
+        compactTerms: ['basket'],
+      },
+      {
+        id: 'voli',
+        label: 'Voli',
+        compactTerms: ['voli', 'volley', 'volly'],
+      },
+      {
+        id: 'futsal',
+        label: 'Futsal',
+        compactTerms: ['futsal'],
+      },
+      {
+        id: 'minsoc',
+        label: 'Minsoc',
+        compactTerms: ['minsoc', 'minisoccer', 'minisoocer'],
+      },
+      {
+        id: 'tenis-meja',
+        label: 'Tenis Meja',
+        compactTerms: ['tenismeja', 'tennismeja', 'pingpong'],
+      },
+      {
+        id: 'tenis-lapangan',
+        label: 'Tenis Lapangan',
+        compactTerms: ['tenislapangan', 'tennislapangan'],
+        matchVenueTennis: true,
+      },
+      {
+        id: 'mlbb',
+        label: 'Mobile Legends (MLBB)',
+        compactTerms: ['mlbb', 'mobilelegends', 'mobilelegend'],
+      },
+      {
+        id: 'fifa',
+        label: 'FIFA',
+        compactTerms: ['fifa'],
+      },
+      {
+        id: 'catur',
+        label: 'Catur',
+        compactTerms: ['catur', 'chess'],
+      },
+      {
+        id: 'local-pentathlon',
+        label: 'Local Pentathlon',
+        compactTerms: ['pentathlon', 'petathlon', 'pentatlon', 'petatlon'],
+      },
+      {
+        id: 'atletik',
+        label: 'Atletik',
+        compactTerms: ['atletik', 'athletic', 'running'],
+      },
+    ],
+  },
+  {
+    category: 'seni',
+    label: 'Seni',
+    items: [
+      {
+        id: 'soundwave-jam',
+        label: 'Soundwave Jam',
+        compactTerms: ['soundwave'],
+      },
+      {
+        id: 'vocalitera-fiesta',
+        label: 'Vocalitera Fiesta',
+        compactTerms: ['vocalitera', 'vokalitera'],
+      },
+      {
+        id: 'music-cover',
+        label: 'Music Cover',
+        compactTerms: ['musiccover', 'coverlagu'],
+      },
+      {
+        id: 'fusion-dance',
+        label: 'Fusion Dance',
+        compactTerms: ['fusiondance', 'fushiondance'],
+      },
+      {
+        id: 'flashmob',
+        label: 'Flashmob',
+        compactTerms: ['flashmob'],
+      },
+      {
+        id: 'kabaret',
+        label: 'Kabaret',
+        compactTerms: ['kabaret', 'cabaret'],
+      },
+      {
+        id: 'short-movie',
+        label: 'Short Movie',
+        compactTerms: ['shortmovie'],
+      },
+      {
+        id: 'ior',
+        label: 'Insignia of The Realm (IOR)',
+        compactTerms: ['insignia'],
+        wordRegex: /\bior\b/i,
+      },
+      {
+        id: 'pic-pop-post',
+        label: 'Pic, Pop, and Post',
+        compactTerms: ['picpop', 'picandpost', 'pembuatanpop', 'votingpop'],
+      },
+    ],
+  },
+];
+
+function normalizeCompactText(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+export function matchesCompetitionOption(
+  competitionName: string,
+  venue: string,
+  option: ScheduleCompetitionOption
+): boolean {
+  const compactComp = normalizeCompactText(competitionName);
+  if (option.compactTerms.some((term) => compactComp.includes(term))) {
+    return true;
+  }
+  if (option.wordRegex && option.wordRegex.test(competitionName)) {
+    return true;
+  }
+  if (option.matchVenueTennis) {
+    const venueLower = venue.toLowerCase();
+    const isTennisVenue =
+      (venueLower.includes('tennis') || venueLower.includes('tenis')) &&
+      !venueLower.includes('meja');
+    if (isTennisVenue && /\b(gpa|gpi|gc)\b/i.test(competitionName)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function resolveScheduleCategory(
+  competitionName: string,
+  venue: string,
+  fallbackCategory: MainCategory
+): MainCategory {
+  for (const group of SCHEDULE_COMPETITION_GROUPS) {
+    if (group.items.some((opt) => matchesCompetitionOption(competitionName, venue, opt))) {
+      return group.category;
+    }
+  }
+  return fallbackCategory;
+}
+
 function detectStatusType(text: string): ScheduleStatus {
   const lower = text.toLowerCase();
   if (lower.includes('selesai') || lower.includes('menang') || /\d+\s*-\s*\d+/.test(lower)) {
@@ -214,7 +416,7 @@ function parseScheduleGrid(
         break;
       }
     }
-    const category = normalizeCategory(rawCategory);
+    const columnFallbackCategory = normalizeCategory(rawCategory);
     const hasMatchCol =
       c + 1 < venueRow.length && (venueRow[c + 1] || '').trim().toLowerCase() === 'match';
 
@@ -230,7 +432,10 @@ function parseScheduleGrid(
           const nextMatch = hasMatchCol
             ? (rows[rEnd + 1]?.[c + 1] || '').replace(/\s+/g, ' ').trim()
             : '';
-          if (nextComp === compText && nextMatch === matchText) {
+          if (
+            nextComp.toLowerCase() === compText.toLowerCase() &&
+            nextMatch.toLowerCase() === matchText.toLowerCase()
+          ) {
             rEnd++;
           } else {
             break;
@@ -242,12 +447,17 @@ function parseScheduleGrid(
         const endWib = formatTimeWib(rows[rEnd]?.[1] || '');
         const timeRange = startWib && endWib ? `${startWib} – ${endWib} WIB` : '-';
         const hasMatchInfo = matchText.length > 0;
+        const resolvedCategory = resolveScheduleCategory(
+          compText,
+          venueHeader,
+          columnFallbackCategory
+        );
 
         items.push({
           id: `sch-${dateIndex + 1}-${c}-${r}`,
           date: dateLabel,
           time: timeRange,
-          category,
+          category: resolvedCategory,
           competitionName: compText || '-',
           clans: detectedClans,
           venue: venueHeader,
